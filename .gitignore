@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+lessons-src/.cache/
+lessons-src/build/check-*/
+lessons-src/build/check-all/

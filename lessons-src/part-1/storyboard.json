@@ -1,0 +1,570 @@
+{
+ "scene": "graph",
+ "graph": {
+  "nodes": [
+   "00",
+   "10",
+   "20",
+   "30",
+   "01",
+   "11",
+   "21",
+   "31"
+  ],
+  "edges": [
+   [
+    "00",
+    "10",
+    2
+   ],
+   [
+    "10",
+    "20",
+    2
+   ],
+   [
+    "20",
+    "30",
+    2
+   ],
+   [
+    "01",
+    "11",
+    2
+   ],
+   [
+    "11",
+    "21",
+    2
+   ],
+   [
+    "21",
+    "31",
+    2
+   ],
+   [
+    "00",
+    "01",
+    2
+   ],
+   [
+    "10",
+    "11",
+    2
+   ],
+   [
+    "20",
+    "21",
+    2
+   ],
+   [
+    "30",
+    "31",
+    2
+   ]
+  ],
+  "groups": 2,
+  "cap": 4
+ },
+ "poses": {
+  "base": {
+   "00": [
+    230,
+    375
+   ],
+   "10": [
+    385,
+    375
+   ],
+   "20": [
+    540,
+    375
+   ],
+   "30": [
+    695,
+    375
+   ],
+   "01": [
+    230,
+    215
+   ],
+   "11": [
+    385,
+    215
+   ],
+   "21": [
+    540,
+    215
+   ],
+   "31": [
+    695,
+    215
+   ]
+  }
+ },
+ "splits": {
+  "all": "00,10,20,30,01,11,21,31"
+ },
+ "chip": {
+  "x": 150,
+  "y": 150,
+  "w": 620,
+  "h": 300
+ },
+ "cameras": {
+  "grid": [
+   462,
+   295,
+   680
+  ]
+ },
+ "initial": {
+  "pose": "base",
+  "split": "00,10,20,30,01,11,21,31",
+  "shape": "node",
+  "wires": false,
+  "dim": 1
+ },
+ "bench": {},
+ "claims": [
+  {
+   "split": "all",
+   "cut": 0
+  }
+ ],
+ "pausing": {
+  "between": 0.55,
+  "scene": 0.9,
+  "question": 1.3,
+  "tail": 2.0
+ },
+ "strings": {
+  "en": {
+   "graph": "GCell graph",
+   "cell": "GCell {n}: click to toggle visited",
+   "clickHint": "Click a GCell on the stage to mark it visited (or unmark it).",
+   "noSplitNoDeal": "No marks yet. Click a GCell on the stage to toggle it.",
+   "noSplit": "No marks yet. Click a GCell.",
+   "backMsg": "Back in the lesson. Click a GCell to try again.",
+   "yourSplit": "Your marks",
+   "cut": "frontier edges",
+   "sides": "visited | unvisited",
+   "cutsize": "frontier",
+   "perSide": "per colour",
+   "legal": "all marked",
+   "notLegal": "unmarked remain",
+   "verdictYes": "all marked",
+   "verdictNo": "marks missing",
+   "toPlace": "unmarked: {list}",
+   "paused": "Paused — try it, then press play",
+   "turn": "Your turn"
+  }
+ },
+ "pageTitle": {
+  "en": "Lesson 06 · Part 1 — From patterns to maze",
+  "fr": "Leçon 06 · Partie 1 — Des motifs au labyrinthe"
+ },
+ "eyebrow": {
+  "en": "Global routing · Lesson 06 · Part 1 of 3",
+  "fr": "Routage global · Leçon 06 · Partie 1 sur 3"
+ },
+ "title": {
+  "en": "Patterns overflow",
+  "fr": "Les motifs débordent"
+ },
+ "lede": {
+  "en": "The graph moves in time with the voice. Pause whenever you like, and click GCells to mark them visited.",
+  "fr": "Le graphe bouge au rythme de la voix. Mettez en pause quand vous voulez, cliquez sur les GCells pour les marquer."
+ },
+ "note": {
+  "en": "Bridge from Lesson 05 (L/Z pattern routing).",
+  "fr": "Pont depuis la leçon 05 (routage par motifs L/Z)."
+ },
+ "anchors": {
+  "welcome": {
+   "slide": 1,
+   "en": "Welcome",
+   "fr": "Bienvenue"
+  },
+  "blind": {
+   "slide": 1,
+   "en": "blind",
+   "fr": "aveugles"
+  },
+  "gcells": {
+   "slide": 2,
+   "en": "GCells",
+   "fr": "GCells"
+  },
+  "capacity": {
+   "slide": 2,
+   "en": "capacity",
+   "fr": "capacité"
+  },
+  "spread": {
+   "slide": 3,
+   "en": "spread",
+   "fr": "étalée"
+  },
+  "corridors": {
+   "slide": 4,
+   "en": "corridors",
+   "fr": "couloirs"
+  },
+  "usage": {
+   "slide": 4,
+   "en": "usage",
+   "fr": "usage"
+  },
+  "red": {
+   "slide": 4,
+   "en": "red",
+   "fr": "rouge"
+  },
+  "three": {
+   "slide": 5,
+   "en": "three",
+   "fr": "trois"
+  },
+  "saturated": {
+   "slide": 6,
+   "en": "saturated",
+   "fr": "saturée"
+  },
+  "maze": {
+   "slide": 6,
+   "en": "maze",
+   "fr": "labyrinthe"
+  }
+ },
+ "pauses": [
+  {
+   "after": "@gcells",
+   "sec": 1.0
+  },
+  {
+   "after": "@corridors",
+   "sec": 1.0
+  },
+  {
+   "after": "@usage",
+   "sec": 0.8
+  }
+ ],
+ "timeline": [
+  {
+   "at": "@gcells",
+   "wires": true
+  },
+  {
+   "at": "@usage",
+   "dim": 0.12
+  }
+ ],
+ "show": [
+  {
+   "show": "labels",
+   "from": "start",
+   "to": "end",
+   "stagger": 0.25
+  },
+  {
+   "show": "chip",
+   "from": "@gcells",
+   "to": "end"
+  },
+  {
+   "show": "weights",
+   "from": "@gcells",
+   "to": "end"
+  },
+  {
+   "show": "heavy",
+   "from": "@corridors",
+   "to": "@usage+2.5",
+   "edges": [
+    "00-10",
+    "10-20"
+   ]
+  },
+  {
+   "show": "pulse",
+   "from": "@usage",
+   "to": "@three+1.5",
+   "edges": [
+    "10-20"
+   ]
+  }
+ ],
+ "overlays": [
+  {
+   "from": "start+0.2",
+   "to": "@gcells",
+   "x": 4,
+   "y": 6,
+   "type": "headline",
+   "text": {
+    "en": "L and Z patterns are **blind** to congestion",
+    "fr": "Les motifs L et Z sont **aveugles** à la congestion"
+   }
+  },
+  {
+   "from": "@gcells",
+   "to": "@capacity+2.2",
+   "x": 4,
+   "y": 6,
+   "type": "term",
+   "text": {
+    "en": "GCell graph",
+    "fr": "Graphe de GCells"
+   },
+   "sub": {
+    "en": "4×2 GCells, ten edges, capacity two each",
+    "fr": "4×2 GCells, dix arêtes, capacité deux chacune"
+   }
+  },
+  {
+   "from": "@capacity",
+   "to": "@corridors",
+   "x": 66,
+   "y": 8,
+   "type": "tag",
+   "text": {
+    "en": "capacity ##2## per edge",
+    "fr": "capacité ##2## par arête"
+   }
+  },
+  {
+   "from": "@spread",
+   "to": "@corridors",
+   "x": 4,
+   "y": 6,
+   "type": "headline",
+   "text": {
+    "en": "Spread placement: six terminals",
+    "fr": "Placement étalé : six bornes"
+   }
+  },
+  {
+   "from": "@corridors",
+   "to": "@usage+1",
+   "x": 4,
+   "y": 16,
+   "type": "tag",
+   "text": {
+    "en": "L-route A–B along the bottom row",
+    "fr": "Route L de A–B le long de la rangée basse"
+   }
+  },
+  {
+   "from": "@usage",
+   "to": "@red+1",
+   "x": 40,
+   "y": 76,
+   "type": "tag",
+   "text": {
+    "en": "!!3/2!! overflow on 1,0–2,0",
+    "fr": "!!3/2!! débordement sur 1,0–2,0"
+   }
+  },
+  {
+   "from": "@three+0.3",
+   "to": "@saturated",
+   "x": 4,
+   "y": 28,
+   "type": "compare",
+   "rows": [
+    {
+     "tone": "bad",
+     "label": {
+      "en": "L-HV total",
+      "fr": "Total L-HV"
+     },
+     "value": "##3##",
+     "note": {
+      "en": "max 2 · 2 edges",
+      "fr": "max 2 · 2 arêtes"
+     }
+    },
+    {
+     "tone": "good",
+     "label": {
+      "en": "L-VH total",
+      "fr": "Total L-VH"
+     },
+     "value": "##1##",
+     "note": {
+      "en": "max 1",
+      "fr": "max 1"
+     }
+    },
+    {
+     "tone": "good",
+     "label": {
+      "en": "maze total (preview)",
+      "fr": "Total labyrinthe (aperçu)"
+     },
+     "value": "##2##",
+     "note": {
+      "en": "part 2",
+      "fr": "partie 2"
+     }
+    }
+   ]
+  },
+  {
+   "from": "@usage",
+   "to": "@red+0.6",
+   "x": 32,
+   "y": 20,
+   "type": "question",
+   "q": 0
+  },
+  {
+   "from": "@saturated",
+   "to": "end",
+   "x": 32,
+   "y": 20,
+   "type": "question"
+  }
+ ],
+ "questions": [
+  {
+   "at": "@usage",
+   "text": {
+    "en": "Edge 1,0–2,0 carries usage 3 over capacity 2. This is called…",
+    "fr": "L'arête 1,0–2,0 a un usage de 3 pour une capacité de 2. On appelle ça…"
+   },
+   "hint": {
+    "en": "The metric name from the overflow lesson.",
+    "fr": "Le nom de la métrique de la leçon sur le débordement."
+   },
+   "options": [
+    {
+     "label": {
+      "en": "Overflow",
+      "fr": "Débordement"
+     },
+     "correct": true,
+     "reply": {
+      "en": "**Overflow** — usage beyond capacity.",
+      "fr": "**Débordement** — usage au-delà de la capacité."
+     }
+    },
+    {
+     "label": {
+      "en": "Underflow",
+      "fr": "Sous-remplissage"
+     },
+     "reply": {
+      "en": "Underflow would be spare capacity.",
+      "fr": "Le sous-remplissage, ce serait de la capacité libre."
+     }
+    },
+    {
+     "label": {
+      "en": "Balance",
+      "fr": "Équilibre"
+     },
+     "reply": {
+      "en": "Balance is about split sizes, not edges.",
+      "fr": "L'équilibre concerne les tailles de coupe."
+     }
+    }
+   ]
+  }
+ ],
+ "question": {
+  "at": "@saturated",
+  "text": {
+   "en": "A saturated edge has usage above capacity. What does the maze router do with it?",
+   "fr": "Une arête saturée a un usage supérieur à la capacité. Que fait le routeur labyrinthe ?"
+  },
+  "hint": {
+   "en": "Think about the search rule you are about to see.",
+   "fr": "Pensez à la règle de recherche que vous allez voir."
+  },
+  "options": [
+   {
+    "label": {
+     "en": "Cross it at a penalty",
+     "fr": "La traverser avec une pénalité"
+    },
+    "reply": {
+     "en": "That is the legacy soft-penalty engine — ours never crosses a full edge.",
+     "fr": "C'est l'ancien moteur à pénalité douce — le nôtre ne traverse jamais une arête pleine."
+    }
+   },
+   {
+    "label": {
+     "en": "Skip it entirely",
+     "fr": "L'ignorer totalement"
+    },
+    "correct": true,
+    "reply": {
+     "en": "**Skip it.** usage ≥ capacity means the edge is never expanded.",
+     "fr": "**On l'ignore.** usage ≥ capacité : l'arête n'est jamais empruntée."
+    }
+   },
+   {
+    "label": {
+     "en": "Ignore usage completely",
+     "fr": "Ignorer l'usage"
+    },
+    "reply": {
+     "en": "No — usage is exactly what the maze reads.",
+     "fr": "Non — l'usage est exactement ce que lit le labyrinthe."
+    }
+   }
+  ]
+ },
+ "chapters": [
+  {
+   "at": "start",
+   "title": {
+    "en": "Patterns overflow",
+    "fr": "Les motifs débordent"
+   }
+  },
+  {
+   "at": "@gcells",
+   "title": {
+    "en": "The GCell graph",
+    "fr": "Le graphe de GCells"
+   }
+  },
+  {
+   "at": "@spread",
+   "title": {
+    "en": "Spread placement",
+    "fr": "Placement étalé"
+   }
+  },
+  {
+   "at": "@corridors",
+   "title": {
+    "en": "Shared corridors",
+    "fr": "Couloirs partagés"
+   }
+  },
+  {
+   "at": "@three",
+   "title": {
+    "en": "Overflow totals",
+    "fr": "Totaux de débordement"
+   }
+  },
+  {
+   "at": "@saturated",
+   "title": {
+    "en": "The question",
+    "fr": "La question"
+   }
+  }
+ ],
+ "part": 1,
+ "slides": [
+  1,
+  6
+ ]
+}

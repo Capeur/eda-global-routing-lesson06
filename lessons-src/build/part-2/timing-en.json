@@ -1,0 +1,1114 @@
+{
+ "lang": "en",
+ "slides": [
+  1,
+  6
+ ],
+ "source": "edge-tts",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "-4%",
+ "words": "exact",
+ "duration": 115.392,
+ "sentences": [
+  {
+   "slide": 1,
+   "text": "Maze routing searches the GCell graph directly.",
+   "start": 0.091,
+   "end": 3.307,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Maze",
+     "t": 0.091
+    },
+    {
+     "w": "routing",
+     "t": 0.378
+    },
+    {
+     "w": "searches",
+     "t": 0.911
+    },
+    {
+     "w": "the",
+     "t": 1.354
+    },
+    {
+     "w": "GCell",
+     "t": 1.458
+    },
+    {
+     "w": "graph",
+     "t": 2.109
+    },
+    {
+     "w": "directly",
+     "t": 2.669
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "text": "It runs a breadth-first search from the start GCell to the goal GCell.",
+   "start": 4.337,
+   "end": 8.738,
+   "pause_after": 0.8,
+   "words": [
+    {
+     "w": "It",
+     "t": 4.337
+    },
+    {
+     "w": "runs",
+     "t": 4.48
+    },
+    {
+     "w": "a",
+     "t": 4.715
+    },
+    {
+     "w": "breadth-first",
+     "t": 4.806
+    },
+    {
+     "w": "search",
+     "t": 5.587
+    },
+    {
+     "w": "from",
+     "t": 6.03
+    },
+    {
+     "w": "the",
+     "t": 6.199
+    },
+    {
+     "w": "start",
+     "t": 6.277
+    },
+    {
+     "w": "GCell",
+     "t": 6.642
+    },
+    {
+     "w": "to",
+     "t": 7.527
+    },
+    {
+     "w": "the",
+     "t": 7.631
+    },
+    {
+     "w": "goal",
+     "t": 7.736
+    },
+    {
+     "w": "GCell",
+     "t": 7.983
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "text": "The first time the search reaches the goal, the path found is a shortest feasible path.",
+   "start": 10.035,
+   "end": 14.684,
+   "pause_after": 1.4500000000000002,
+   "words": [
+    {
+     "w": "The",
+     "t": 10.035
+    },
+    {
+     "w": "first",
+     "t": 10.1
+    },
+    {
+     "w": "time",
+     "t": 10.348
+    },
+    {
+     "w": "the",
+     "t": 10.556
+    },
+    {
+     "w": "search",
+     "t": 10.647
+    },
+    {
+     "w": "reaches",
+     "t": 10.973
+    },
+    {
+     "w": "the",
+     "t": 11.337
+    },
+    {
+     "w": "goal",
+     "t": 11.402
+    },
+    {
+     "w": "the",
+     "t": 12.119
+    },
+    {
+     "w": "path",
+     "t": 12.197
+    },
+    {
+     "w": "found",
+     "t": 12.535
+    },
+    {
+     "w": "is",
+     "t": 13.056
+    },
+    {
+     "w": "a",
+     "t": 13.173
+    },
+    {
+     "w": "shortest",
+     "t": 13.225
+    },
+    {
+     "w": "feasible",
+     "t": 13.798
+    },
+    {
+     "w": "path",
+     "t": 14.15
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "text": "The rule that matters is the skip.",
+   "start": 16.608,
+   "end": 18.652,
+   "pause_after": 0.9,
+   "words": [
+    {
+     "w": "The",
+     "t": 16.608
+    },
+    {
+     "w": "rule",
+     "t": 16.686
+    },
+    {
+     "w": "that",
+     "t": 16.999
+    },
+    {
+     "w": "matters",
+     "t": 17.168
+    },
+    {
+     "w": "is",
+     "t": 17.975
+    },
+    {
+     "w": "the",
+     "t": 18.093
+    },
+    {
+     "w": "skip",
+     "t": 18.197
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "text": "Before expanding across an edge, maze reads the current usage of that edge.",
+   "start": 20.015,
+   "end": 24.572,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Before",
+     "t": 20.015
+    },
+    {
+     "w": "expanding",
+     "t": 20.289
+    },
+    {
+     "w": "across",
+     "t": 20.848
+    },
+    {
+     "w": "an",
+     "t": 21.291
+    },
+    {
+     "w": "edge",
+     "t": 21.395
+    },
+    {
+     "w": "maze",
+     "t": 22.294
+    },
+    {
+     "w": "reads",
+     "t": 22.606
+    },
+    {
+     "w": "the",
+     "t": 22.867
+    },
+    {
+     "w": "current",
+     "t": 22.971
+    },
+    {
+     "w": "usage",
+     "t": 23.361
+    },
+    {
+     "w": "of",
+     "t": 23.843
+    },
+    {
+     "w": "that",
+     "t": 23.947
+    },
+    {
+     "w": "edge",
+     "t": 24.143
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "text": "If usage is greater than or equal to capacity, the edge is skipped.",
+   "start": 25.594,
+   "end": 30.164,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "If",
+     "t": 25.594
+    },
+    {
+     "w": "usage",
+     "t": 25.711
+    },
+    {
+     "w": "is",
+     "t": 26.102
+    },
+    {
+     "w": "greater",
+     "t": 26.206
+    },
+    {
+     "w": "than",
+     "t": 26.662
+    },
+    {
+     "w": "or",
+     "t": 27.079
+    },
+    {
+     "w": "equal",
+     "t": 27.404
+    },
+    {
+     "w": "to",
+     "t": 27.704
+    },
+    {
+     "w": "capacity",
+     "t": 27.808
+    },
+    {
+     "w": "the",
+     "t": 28.836
+    },
+    {
+     "w": "edge",
+     "t": 29.045
+    },
+    {
+     "w": "is",
+     "t": 29.539
+    },
+    {
+     "w": "skipped",
+     "t": 29.644
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "text": "It is never crossed, not even once.",
+   "start": 31.184,
+   "end": 33.671,
+   "pause_after": 1.4500000000000002,
+   "words": [
+    {
+     "w": "It",
+     "t": 31.184
+    },
+    {
+     "w": "is",
+     "t": 31.249
+    },
+    {
+     "w": "never",
+     "t": 31.353
+    },
+    {
+     "w": "crossed",
+     "t": 31.731
+    },
+    {
+     "w": "not",
+     "t": 32.656
+    },
+    {
+     "w": "even",
+     "t": 32.851
+    },
+    {
+     "w": "once",
+     "t": 33.059
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "text": "Watch the wavefront expand from E in GCell 1,0 toward F in 2,0.",
+   "start": 35.61,
+   "end": 41.691,
+   "pause_after": 1.4,
+   "words": [
+    {
+     "w": "Watch",
+     "t": 35.61
+    },
+    {
+     "w": "the",
+     "t": 35.871
+    },
+    {
+     "w": "wavefront",
+     "t": 36.04
+    },
+    {
+     "w": "expand",
+     "t": 36.47
+    },
+    {
+     "w": "from",
+     "t": 37.016
+    },
+    {
+     "w": "E",
+     "t": 37.303
+    },
+    {
+     "w": "in",
+     "t": 37.641
+    },
+    {
+     "w": "GCell",
+     "t": 37.863
+    },
+    {
+     "w": "1",
+     "t": 38.54
+    },
+    {
+     "w": "0",
+     "t": 39.308
+    },
+    {
+     "w": "toward",
+     "t": 39.868
+    },
+    {
+     "w": "F",
+     "t": 40.233
+    },
+    {
+     "w": "in",
+     "t": 40.636
+    },
+    {
+     "w": "2",
+     "t": 40.792
+    },
+    {
+     "w": "0",
+     "t": 41.144
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "text": "The direct edge is saturated, so breadth-first search skips it and pours around the top.",
+   "start": 43.586,
+   "end": 49.211,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "The",
+     "t": 43.586
+    },
+    {
+     "w": "direct",
+     "t": 43.677
+    },
+    {
+     "w": "edge",
+     "t": 44.081
+    },
+    {
+     "w": "is",
+     "t": 44.719
+    },
+    {
+     "w": "saturated",
+     "t": 44.888
+    },
+    {
+     "w": "so",
+     "t": 46.086
+    },
+    {
+     "w": "breadth-first",
+     "t": 46.255
+    },
+    {
+     "w": "search",
+     "t": 46.854
+    },
+    {
+     "w": "skips",
+     "t": 47.18
+    },
+    {
+     "w": "it",
+     "t": 47.61
+    },
+    {
+     "w": "and",
+     "t": 48.0
+    },
+    {
+     "w": "pours",
+     "t": 48.117
+    },
+    {
+     "w": "around",
+     "t": 48.521
+    },
+    {
+     "w": "the",
+     "t": 48.742
+    },
+    {
+     "w": "top",
+     "t": 48.808
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "text": "Green nodes are visited; red crosses are skipped edges.",
+   "start": 50.256,
+   "end": 54.032,
+   "pause_after": 1.4500000000000002,
+   "words": [
+    {
+     "w": "Green",
+     "t": 50.256
+    },
+    {
+     "w": "nodes",
+     "t": 50.569
+    },
+    {
+     "w": "are",
+     "t": 50.907
+    },
+    {
+     "w": "visited",
+     "t": 50.985
+    },
+    {
+     "w": "red",
+     "t": 51.91
+    },
+    {
+     "w": "crosses",
+     "t": 52.157
+    },
+    {
+     "w": "are",
+     "t": 52.678
+    },
+    {
+     "w": "skipped",
+     "t": 52.873
+    },
+    {
+     "w": "edges",
+     "t": 53.459
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "text": "The wavefront reaches the goal through 1,1, then 2,1, then 3,1, down to 3,0, and back to 2,0.",
+   "start": 55.991,
+   "end": 64.52,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "The",
+     "t": 55.991
+    },
+    {
+     "w": "wavefront",
+     "t": 56.056
+    },
+    {
+     "w": "reaches",
+     "t": 56.577
+    },
+    {
+     "w": "the",
+     "t": 56.903
+    },
+    {
+     "w": "goal",
+     "t": 56.994
+    },
+    {
+     "w": "through",
+     "t": 57.28
+    },
+    {
+     "w": "1",
+     "t": 57.528
+    },
+    {
+     "w": "1",
+     "t": 58.27
+    },
+    {
+     "w": "then",
+     "t": 59.168
+    },
+    {
+     "w": "2",
+     "t": 59.351
+    },
+    {
+     "w": "1",
+     "t": 59.611
+    },
+    {
+     "w": "then",
+     "t": 60.288
+    },
+    {
+     "w": "3",
+     "t": 60.601
+    },
+    {
+     "w": "1",
+     "t": 61.056
+    },
+    {
+     "w": "down",
+     "t": 61.694
+    },
+    {
+     "w": "to",
+     "t": 61.89
+    },
+    {
+     "w": "3",
+     "t": 61.942
+    },
+    {
+     "w": "0",
+     "t": 62.384
+    },
+    {
+     "w": "and",
+     "t": 63.218
+    },
+    {
+     "w": "back",
+     "t": 63.322
+    },
+    {
+     "w": "to",
+     "t": 63.66
+    },
+    {
+     "w": "2",
+     "t": 63.765
+    },
+    {
+     "w": "0",
+     "t": 63.986
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "text": "That detour is six GCells long, but every edge on it is feasible.",
+   "start": 65.552,
+   "end": 70.813,
+   "pause_after": 1.2,
+   "words": [
+    {
+     "w": "That",
+     "t": 65.552
+    },
+    {
+     "w": "detour",
+     "t": 65.826
+    },
+    {
+     "w": "is",
+     "t": 66.555
+    },
+    {
+     "w": "six",
+     "t": 66.763
+    },
+    {
+     "w": "GCells",
+     "t": 67.479
+    },
+    {
+     "w": "long",
+     "t": 68.104
+    },
+    {
+     "w": "but",
+     "t": 68.899
+    },
+    {
+     "w": "every",
+     "t": 69.12
+    },
+    {
+     "w": "edge",
+     "t": 69.498
+    },
+    {
+     "w": "on",
+     "t": 69.901
+    },
+    {
+     "w": "it",
+     "t": 70.018
+    },
+    {
+     "w": "is",
+     "t": 70.07
+    },
+    {
+     "w": "feasible",
+     "t": 70.175
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "text": "Maze prefers a longer feasible path over a shorter overflowing one.",
+   "start": 72.499,
+   "end": 76.887,
+   "pause_after": 1.4500000000000002,
+   "words": [
+    {
+     "w": "Maze",
+     "t": 72.499
+    },
+    {
+     "w": "prefers",
+     "t": 72.694
+    },
+    {
+     "w": "a",
+     "t": 73.059
+    },
+    {
+     "w": "longer",
+     "t": 73.124
+    },
+    {
+     "w": "feasible",
+     "t": 73.736
+    },
+    {
+     "w": "path",
+     "t": 74.257
+    },
+    {
+     "w": "over",
+     "t": 74.973
+    },
+    {
+     "w": "a",
+     "t": 75.207
+    },
+    {
+     "w": "shorter",
+     "t": 75.26
+    },
+    {
+     "w": "overflowing",
+     "t": 75.885
+    },
+    {
+     "w": "one",
+     "t": 76.575
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "text": "Routing all six nets sequentially with maze deposits usage as it goes.",
+   "start": 78.821,
+   "end": 83.938,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Routing",
+     "t": 78.821
+    },
+    {
+     "w": "all",
+     "t": 79.277
+    },
+    {
+     "w": "six",
+     "t": 79.576
+    },
+    {
+     "w": "nets",
+     "t": 80.032
+    },
+    {
+     "w": "sequentially",
+     "t": 80.579
+    },
+    {
+     "w": "with",
+     "t": 81.243
+    },
+    {
+     "w": "maze",
+     "t": 81.425
+    },
+    {
+     "w": "deposits",
+     "t": 81.816
+    },
+    {
+     "w": "usage",
+     "t": 82.402
+    },
+    {
+     "w": "as",
+     "t": 83.157
+    },
+    {
+     "w": "it",
+     "t": 83.3
+    },
+    {
+     "w": "goes",
+     "t": 83.378
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "text": "On the spread placement the result is total overflow two, max one, over two edges.",
+   "start": 84.937,
+   "end": 91.2,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "On",
+     "t": 84.937
+    },
+    {
+     "w": "the",
+     "t": 85.028
+    },
+    {
+     "w": "spread",
+     "t": 85.093
+    },
+    {
+     "w": "placement",
+     "t": 85.419
+    },
+    {
+     "w": "the",
+     "t": 85.836
+    },
+    {
+     "w": "result",
+     "t": 85.927
+    },
+    {
+     "w": "is",
+     "t": 86.408
+    },
+    {
+     "w": "total",
+     "t": 86.591
+    },
+    {
+     "w": "overflow",
+     "t": 87.164
+    },
+    {
+     "w": "two",
+     "t": 88.166
+    },
+    {
+     "w": "max",
+     "t": 89.143
+    },
+    {
+     "w": "one",
+     "t": 89.494
+    },
+    {
+     "w": "over",
+     "t": 90.145
+    },
+    {
+     "w": "two",
+     "t": 90.367
+    },
+    {
+     "w": "edges",
+     "t": 90.64
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "text": "L-HV had three.",
+   "start": 92.209,
+   "end": 93.277,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "L-HV",
+     "t": 92.209
+    },
+    {
+     "w": "had",
+     "t": 92.652
+    },
+    {
+     "w": "three",
+     "t": 92.834
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "text": "Maze is not magic, but it respects capacity.",
+   "start": 94.631,
+   "end": 97.821,
+   "pause_after": 1.4500000000000002,
+   "words": [
+    {
+     "w": "Maze",
+     "t": 94.631
+    },
+    {
+     "w": "is",
+     "t": 94.879
+    },
+    {
+     "w": "not",
+     "t": 95.035
+    },
+    {
+     "w": "magic",
+     "t": 95.269
+    },
+    {
+     "w": "but",
+     "t": 96.337
+    },
+    {
+     "w": "it",
+     "t": 96.454
+    },
+    {
+     "w": "respects",
+     "t": 96.519
+    },
+    {
+     "w": "capacity",
+     "t": 97.04
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "text": "Quick check.",
+   "start": 99.742,
+   "end": 100.328,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Quick",
+     "t": 99.742
+    },
+    {
+     "w": "check",
+     "t": 99.911
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "text": "If every edge around the goal is at capacity, what does the maze router return?",
+   "start": 102.164,
+   "end": 106.93,
+   "pause_after": 1.3,
+   "words": [
+    {
+     "w": "If",
+     "t": 102.164
+    },
+    {
+     "w": "every",
+     "t": 102.425
+    },
+    {
+     "w": "edge",
+     "t": 102.802
+    },
+    {
+     "w": "around",
+     "t": 103.05
+    },
+    {
+     "w": "the",
+     "t": 103.349
+    },
+    {
+     "w": "goal",
+     "t": 103.401
+    },
+    {
+     "w": "is",
+     "t": 104.026
+    },
+    {
+     "w": "at",
+     "t": 104.156
+    },
+    {
+     "w": "capacity",
+     "t": 104.234
+    },
+    {
+     "w": "what",
+     "t": 105.419
+    },
+    {
+     "w": "does",
+     "t": 105.524
+    },
+    {
+     "w": "the",
+     "t": 105.654
+    },
+    {
+     "w": "maze",
+     "t": 105.745
+    },
+    {
+     "w": "router",
+     "t": 106.109
+    },
+    {
+     "w": "return",
+     "t": 106.474
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "text": "A random path, a path through a full edge, or nothing at all?",
+   "start": 108.72,
+   "end": 113.017,
+   "pause_after": 2.0,
+   "words": [
+    {
+     "w": "A",
+     "t": 108.72
+    },
+    {
+     "w": "random",
+     "t": 108.798
+    },
+    {
+     "w": "path",
+     "t": 109.254
+    },
+    {
+     "w": "a",
+     "t": 110.309
+    },
+    {
+     "w": "path",
+     "t": 110.361
+    },
+    {
+     "w": "through",
+     "t": 110.83
+    },
+    {
+     "w": "a",
+     "t": 111.025
+    },
+    {
+     "w": "full",
+     "t": 111.077
+    },
+    {
+     "w": "edge",
+     "t": 111.52
+    },
+    {
+     "w": "or",
+     "t": 112.249
+    },
+    {
+     "w": "nothing",
+     "t": 112.34
+    },
+    {
+     "w": "at",
+     "t": 112.652
+    },
+    {
+     "w": "all",
+     "t": 112.731
+    }
+   ]
+  }
+ ]
+}

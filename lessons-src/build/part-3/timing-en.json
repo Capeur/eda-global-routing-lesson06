@@ -1,0 +1,945 @@
+{
+ "lang": "en",
+ "slides": [
+  1,
+  5
+ ],
+ "source": "edge-tts",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "-4%",
+ "words": "exact",
+ "duration": 97.274,
+ "sentences": [
+  {
+   "slide": 1,
+   "text": "Sometimes no feasible path exists.",
+   "start": 0.104,
+   "end": 2.539,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Sometimes",
+     "t": 0.104
+    },
+    {
+     "w": "no",
+     "t": 0.677
+    },
+    {
+     "w": "feasible",
+     "t": 1.055
+    },
+    {
+     "w": "path",
+     "t": 1.536
+    },
+    {
+     "w": "exists",
+     "t": 1.888
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "text": "If every edge into the goal is at capacity, the queue empties without reaching the goal.",
+   "start": 3.582,
+   "end": 9.389,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "If",
+     "t": 3.582
+    },
+    {
+     "w": "every",
+     "t": 3.856
+    },
+    {
+     "w": "edge",
+     "t": 4.298
+    },
+    {
+     "w": "into",
+     "t": 4.962
+    },
+    {
+     "w": "the",
+     "t": 5.171
+    },
+    {
+     "w": "goal",
+     "t": 5.275
+    },
+    {
+     "w": "is",
+     "t": 5.913
+    },
+    {
+     "w": "at",
+     "t": 6.043
+    },
+    {
+     "w": "capacity",
+     "t": 6.121
+    },
+    {
+     "w": "the",
+     "t": 7.293
+    },
+    {
+     "w": "queue",
+     "t": 7.397
+    },
+    {
+     "w": "empties",
+     "t": 7.775
+    },
+    {
+     "w": "without",
+     "t": 8.218
+    },
+    {
+     "w": "reaching",
+     "t": 8.647
+    },
+    {
+     "w": "the",
+     "t": 8.947
+    },
+    {
+     "w": "goal",
+     "t": 9.025
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "text": "Maze then returns None, meaning no path.",
+   "start": 10.407,
+   "end": 13.324,
+   "pause_after": 1.2,
+   "words": [
+    {
+     "w": "Maze",
+     "t": 10.407
+    },
+    {
+     "w": "then",
+     "t": 10.668
+    },
+    {
+     "w": "returns",
+     "t": 10.811
+    },
+    {
+     "w": "None",
+     "t": 11.306
+    },
+    {
+     "w": "meaning",
+     "t": 12.178
+    },
+    {
+     "w": "no",
+     "t": 12.464
+    },
+    {
+     "w": "path",
+     "t": 12.699
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "text": "A practical router falls back to a pattern route and records the overflow.",
+   "start": 15.004,
+   "end": 19.496,
+   "pause_after": 1.4500000000000002,
+   "words": [
+    {
+     "w": "A",
+     "t": 15.004
+    },
+    {
+     "w": "practical",
+     "t": 15.069
+    },
+    {
+     "w": "router",
+     "t": 15.655
+    },
+    {
+     "w": "falls",
+     "t": 16.007
+    },
+    {
+     "w": "back",
+     "t": 16.41
+    },
+    {
+     "w": "to",
+     "t": 16.788
+    },
+    {
+     "w": "a",
+     "t": 16.918
+    },
+    {
+     "w": "pattern",
+     "t": 16.996
+    },
+    {
+     "w": "route",
+     "t": 17.413
+    },
+    {
+     "w": "and",
+     "t": 18.025
+    },
+    {
+     "w": "records",
+     "t": 18.207
+    },
+    {
+     "w": "the",
+     "t": 18.637
+    },
+    {
+     "w": "overflow",
+     "t": 18.754
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "text": "Some older engines use a soft penalty instead: a saturated edge costs more, but it can still be crossed.",
+   "start": 21.446,
+   "end": 28.503,
+   "pause_after": 0.9,
+   "words": [
+    {
+     "w": "Some",
+     "t": 21.446
+    },
+    {
+     "w": "older",
+     "t": 21.628
+    },
+    {
+     "w": "engines",
+     "t": 21.993
+    },
+    {
+     "w": "use",
+     "t": 22.384
+    },
+    {
+     "w": "a",
+     "t": 22.553
+    },
+    {
+     "w": "soft",
+     "t": 22.605
+    },
+    {
+     "w": "penalty",
+     "t": 23.048
+    },
+    {
+     "w": "instead",
+     "t": 23.556
+    },
+    {
+     "w": "a",
+     "t": 24.688
+    },
+    {
+     "w": "saturated",
+     "t": 24.74
+    },
+    {
+     "w": "edge",
+     "t": 25.509
+    },
+    {
+     "w": "costs",
+     "t": 25.847
+    },
+    {
+     "w": "more",
+     "t": 26.368
+    },
+    {
+     "w": "but",
+     "t": 27.227
+    },
+    {
+     "w": "it",
+     "t": 27.345
+    },
+    {
+     "w": "can",
+     "t": 27.41
+    },
+    {
+     "w": "still",
+     "t": 27.527
+    },
+    {
+     "w": "be",
+     "t": 27.8
+    },
+    {
+     "w": "crossed",
+     "t": 27.892
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "text": "That is the legacy behaviour, kept only as a contrast.",
+   "start": 29.858,
+   "end": 33.465,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "That",
+     "t": 29.858
+    },
+    {
+     "w": "is",
+     "t": 29.975
+    },
+    {
+     "w": "the",
+     "t": 30.093
+    },
+    {
+     "w": "legacy",
+     "t": 30.21
+    },
+    {
+     "w": "behaviour",
+     "t": 30.744
+    },
+    {
+     "w": "kept",
+     "t": 31.668
+    },
+    {
+     "w": "only",
+     "t": 32.046
+    },
+    {
+     "w": "as",
+     "t": 32.358
+    },
+    {
+     "w": "a",
+     "t": 32.462
+    },
+    {
+     "w": "contrast",
+     "t": 32.514
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "text": "Our canonical maze hard-skips, and that is what the quiz asks.",
+   "start": 34.488,
+   "end": 38.473,
+   "pause_after": 1.4500000000000002,
+   "words": [
+    {
+     "w": "Our",
+     "t": 34.488
+    },
+    {
+     "w": "canonical",
+     "t": 34.592
+    },
+    {
+     "w": "maze",
+     "t": 35.387
+    },
+    {
+     "w": "hard-skips",
+     "t": 35.66
+    },
+    {
+     "w": "and",
+     "t": 36.858
+    },
+    {
+     "w": "that",
+     "t": 36.936
+    },
+    {
+     "w": "is",
+     "t": 37.105
+    },
+    {
+     "w": "what",
+     "t": 37.223
+    },
+    {
+     "w": "the",
+     "t": 37.34
+    },
+    {
+     "w": "quiz",
+     "t": 37.418
+    },
+    {
+     "w": "asks",
+     "t": 37.782
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "text": "Use patterns first; they are instant.",
+   "start": 40.402,
+   "end": 42.915,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Use",
+     "t": 40.402
+    },
+    {
+     "w": "patterns",
+     "t": 40.65
+    },
+    {
+     "w": "first",
+     "t": 41.183
+    },
+    {
+     "w": "they",
+     "t": 42.108
+    },
+    {
+     "w": "are",
+     "t": 42.212
+    },
+    {
+     "w": "instant",
+     "t": 42.316
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "text": "When corridors saturate, run maze to detour around them.",
+   "start": 43.952,
+   "end": 48.275,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "When",
+     "t": 43.952
+    },
+    {
+     "w": "corridors",
+     "t": 44.108
+    },
+    {
+     "w": "saturate",
+     "t": 44.773
+    },
+    {
+     "w": "run",
+     "t": 45.983
+    },
+    {
+     "w": "maze",
+     "t": 46.27
+    },
+    {
+     "w": "to",
+     "t": 46.634
+    },
+    {
+     "w": "detour",
+     "t": 46.869
+    },
+    {
+     "w": "around",
+     "t": 47.65
+    },
+    {
+     "w": "them",
+     "t": 48.041
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "text": "Rip-up and reroute comes later, in its own lesson.",
+   "start": 49.289,
+   "end": 52.609,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Rip-up",
+     "t": 49.289
+    },
+    {
+     "w": "and",
+     "t": 49.862
+    },
+    {
+     "w": "reroute",
+     "t": 50.005
+    },
+    {
+     "w": "comes",
+     "t": 50.617
+    },
+    {
+     "w": "later",
+     "t": 50.943
+    },
+    {
+     "w": "in",
+     "t": 51.815
+    },
+    {
+     "w": "its",
+     "t": 51.906
+    },
+    {
+     "w": "own",
+     "t": 52.024
+    },
+    {
+     "w": "lesson",
+     "t": 52.219
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "text": "Maze belongs to the global stage.",
+   "start": 53.631,
+   "end": 55.493,
+   "pause_after": 1.4500000000000002,
+   "words": [
+    {
+     "w": "Maze",
+     "t": 53.631
+    },
+    {
+     "w": "belongs",
+     "t": 53.826
+    },
+    {
+     "w": "to",
+     "t": 54.282
+    },
+    {
+     "w": "the",
+     "t": 54.386
+    },
+    {
+     "w": "global",
+     "t": 54.477
+    },
+    {
+     "w": "stage",
+     "t": 54.855
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "text": "Every demo net so far had two pins.",
+   "start": 57.446,
+   "end": 60.324,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Every",
+     "t": 57.446
+    },
+    {
+     "w": "demo",
+     "t": 57.668
+    },
+    {
+     "w": "net",
+     "t": 57.993
+    },
+    {
+     "w": "so",
+     "t": 58.462
+    },
+    {
+     "w": "far",
+     "t": 58.839
+    },
+    {
+     "w": "had",
+     "t": 59.282
+    },
+    {
+     "w": "two",
+     "t": 59.49
+    },
+    {
+     "w": "pins",
+     "t": 59.699
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "text": "Real nets have many pins.",
+   "start": 61.356,
+   "end": 63.01,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Real",
+     "t": 61.356
+    },
+    {
+     "w": "nets",
+     "t": 61.551
+    },
+    {
+     "w": "have",
+     "t": 61.773
+    },
+    {
+     "w": "many",
+     "t": 62.007
+    },
+    {
+     "w": "pins",
+     "t": 62.359
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "text": "The next lesson builds a star tree from the bounding-box center GCell.",
+   "start": 64.055,
+   "end": 68.56,
+   "pause_after": 0.9,
+   "words": [
+    {
+     "w": "The",
+     "t": 64.055
+    },
+    {
+     "w": "next",
+     "t": 64.133
+    },
+    {
+     "w": "lesson",
+     "t": 64.433
+    },
+    {
+     "w": "builds",
+     "t": 64.967
+    },
+    {
+     "w": "a",
+     "t": 65.305
+    },
+    {
+     "w": "star",
+     "t": 65.37
+    },
+    {
+     "w": "tree",
+     "t": 65.787
+    },
+    {
+     "w": "from",
+     "t": 66.399
+    },
+    {
+     "w": "the",
+     "t": 66.555
+    },
+    {
+     "w": "bounding-box",
+     "t": 66.633
+    },
+    {
+     "w": "center",
+     "t": 67.584
+    },
+    {
+     "w": "GCell",
+     "t": 67.909
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "text": "That is Lesson seven, and two-pin maze routing does not need it.",
+   "start": 69.934,
+   "end": 73.71,
+   "pause_after": 1.4500000000000002,
+   "words": [
+    {
+     "w": "That",
+     "t": 69.934
+    },
+    {
+     "w": "is",
+     "t": 70.038
+    },
+    {
+     "w": "Lesson",
+     "t": 70.156
+    },
+    {
+     "w": "seven",
+     "t": 70.585
+    },
+    {
+     "w": "and",
+     "t": 71.327
+    },
+    {
+     "w": "two-pin",
+     "t": 71.458
+    },
+    {
+     "w": "maze",
+     "t": 71.952
+    },
+    {
+     "w": "routing",
+     "t": 72.304
+    },
+    {
+     "w": "does",
+     "t": 72.89
+    },
+    {
+     "w": "not",
+     "t": 73.033
+    },
+    {
+     "w": "need",
+     "t": 73.307
+    },
+    {
+     "w": "it",
+     "t": 73.515
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "text": "To recap: maze routing is breadth-first search on the GCell graph with one rule.",
+   "start": 75.643,
+   "end": 80.591,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "To",
+     "t": 75.643
+    },
+    {
+     "w": "recap",
+     "t": 75.708
+    },
+    {
+     "w": "maze",
+     "t": 76.711
+    },
+    {
+     "w": "routing",
+     "t": 76.984
+    },
+    {
+     "w": "is",
+     "t": 77.414
+    },
+    {
+     "w": "breadth-first",
+     "t": 77.544
+    },
+    {
+     "w": "search",
+     "t": 78.26
+    },
+    {
+     "w": "on",
+     "t": 78.703
+    },
+    {
+     "w": "the",
+     "t": 78.794
+    },
+    {
+     "w": "GCell",
+     "t": 78.872
+    },
+    {
+     "w": "graph",
+     "t": 79.354
+    },
+    {
+     "w": "with",
+     "t": 79.81
+    },
+    {
+     "w": "one",
+     "t": 79.953
+    },
+    {
+     "w": "rule",
+     "t": 80.266
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "text": "Skip any edge whose usage is at or above capacity.",
+   "start": 81.63,
+   "end": 85.185,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Skip",
+     "t": 81.63
+    },
+    {
+     "w": "any",
+     "t": 82.086
+    },
+    {
+     "w": "edge",
+     "t": 82.398
+    },
+    {
+     "w": "whose",
+     "t": 82.737
+    },
+    {
+     "w": "usage",
+     "t": 82.984
+    },
+    {
+     "w": "is",
+     "t": 83.453
+    },
+    {
+     "w": "at",
+     "t": 83.609
+    },
+    {
+     "w": "or",
+     "t": 84.052
+    },
+    {
+     "w": "above",
+     "t": 84.169
+    },
+    {
+     "w": "capacity",
+     "t": 84.495
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "text": "It finds a shortest feasible path, or None when none exists.",
+   "start": 86.236,
+   "end": 90.377,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "It",
+     "t": 86.236
+    },
+    {
+     "w": "finds",
+     "t": 86.314
+    },
+    {
+     "w": "a",
+     "t": 86.588
+    },
+    {
+     "w": "shortest",
+     "t": 86.64
+    },
+    {
+     "w": "feasible",
+     "t": 87.239
+    },
+    {
+     "w": "path",
+     "t": 87.655
+    },
+    {
+     "w": "or",
+     "t": 88.645
+    },
+    {
+     "w": "None",
+     "t": 88.775
+    },
+    {
+     "w": "when",
+     "t": 89.348
+    },
+    {
+     "w": "none",
+     "t": 89.53
+    },
+    {
+     "w": "exists",
+     "t": 89.687
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "text": "Next stop: multi-pin trees in Lesson seven.",
+   "start": 91.405,
+   "end": 94.895,
+   "pause_after": 2.0,
+   "words": [
+    {
+     "w": "Next",
+     "t": 91.405
+    },
+    {
+     "w": "stop",
+     "t": 91.613
+    },
+    {
+     "w": "multi-pin",
+     "t": 92.473
+    },
+    {
+     "w": "trees",
+     "t": 93.176
+    },
+    {
+     "w": "in",
+     "t": 94.035
+    },
+    {
+     "w": "Lesson",
+     "t": 94.166
+    },
+    {
+     "w": "seven",
+     "t": 94.465
+    }
+   ]
+  }
+ ]
+}

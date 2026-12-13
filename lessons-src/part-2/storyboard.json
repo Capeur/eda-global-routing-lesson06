@@ -1,0 +1,624 @@
+{
+ "scene": "graph",
+ "graph": {
+  "nodes": [
+   "00",
+   "10",
+   "20",
+   "30",
+   "01",
+   "11",
+   "21",
+   "31"
+  ],
+  "edges": [
+   [
+    "00",
+    "10",
+    2
+   ],
+   [
+    "10",
+    "20",
+    2
+   ],
+   [
+    "20",
+    "30",
+    2
+   ],
+   [
+    "01",
+    "11",
+    2
+   ],
+   [
+    "11",
+    "21",
+    2
+   ],
+   [
+    "21",
+    "31",
+    2
+   ],
+   [
+    "00",
+    "01",
+    2
+   ],
+   [
+    "10",
+    "11",
+    2
+   ],
+   [
+    "20",
+    "21",
+    2
+   ],
+   [
+    "30",
+    "31",
+    2
+   ]
+  ],
+  "groups": 2,
+  "cap": 4
+ },
+ "poses": {
+  "base": {
+   "00": [
+    230,
+    375
+   ],
+   "10": [
+    385,
+    375
+   ],
+   "20": [
+    540,
+    375
+   ],
+   "30": [
+    695,
+    375
+   ],
+   "01": [
+    230,
+    215
+   ],
+   "11": [
+    385,
+    215
+   ],
+   "21": [
+    540,
+    215
+   ],
+   "31": [
+    695,
+    215
+   ]
+  }
+ },
+ "splits": {
+  "all": "00,10,20,30,01,11,21,31"
+ },
+ "chip": {
+  "x": 150,
+  "y": 150,
+  "w": 620,
+  "h": 300
+ },
+ "cameras": {
+  "grid": [
+   462,
+   295,
+   680
+  ]
+ },
+ "initial": {
+  "pose": "base",
+  "split": "00,10,20,30,01,11,21,31",
+  "shape": "node",
+  "wires": false,
+  "dim": 1
+ },
+ "bench": {},
+ "claims": [
+  {
+   "split": "all",
+   "cut": 0
+  }
+ ],
+ "pausing": {
+  "between": 0.55,
+  "scene": 0.9,
+  "question": 1.3,
+  "tail": 2.0
+ },
+ "strings": {
+  "en": {
+   "graph": "GCell graph",
+   "cell": "GCell {n}: click to toggle visited",
+   "clickHint": "Click a GCell on the stage to mark it visited (or unmark it).",
+   "noSplitNoDeal": "No marks yet. Click a GCell on the stage to toggle it.",
+   "noSplit": "No marks yet. Click a GCell.",
+   "backMsg": "Back in the lesson. Click a GCell to try again.",
+   "yourSplit": "Your marks",
+   "cut": "frontier edges",
+   "sides": "visited | unvisited",
+   "cutsize": "frontier",
+   "perSide": "per colour",
+   "legal": "all marked",
+   "notLegal": "unmarked remain",
+   "verdictYes": "all marked",
+   "verdictNo": "marks missing",
+   "toPlace": "unmarked: {list}",
+   "paused": "Paused — try it, then press play",
+   "turn": "Your turn"
+  }
+ },
+ "pageTitle": {
+  "en": "Lesson 06 · Part 2 — BFS wavefront, hard skip",
+  "fr": "Leçon 06 · Partie 2 — Front d'onde BFS, saut dur"
+ },
+ "eyebrow": {
+  "en": "Global routing · Lesson 06 · Part 2 of 3",
+  "fr": "Routage global · Leçon 06 · Partie 2 sur 3"
+ },
+ "title": {
+  "en": "Maze routing: BFS on the GCell graph",
+  "fr": "Le labyrinthe : BFS sur le graphe de GCells"
+ },
+ "lede": {
+  "en": "Watch the wavefront detour around the saturated edge. Click GCells to mark them visited.",
+  "fr": "Regardez le front d'onde contourner l'arête saturée. Cliquez sur les GCells pour les marquer."
+ },
+ "note": {
+  "en": "Core scope of Lesson 06.",
+  "fr": "Cœur de la leçon 06."
+ },
+ "anchors": {
+  "maze": {
+   "slide": 1,
+   "en": "Maze",
+   "fr": "Labyrinthe"
+  },
+  "bfs": {
+   "slide": 1,
+   "en": "breadth",
+   "fr": "parcours"
+  },
+  "shortest": {
+   "slide": 1,
+   "en": "shortest",
+   "fr": "plus court"
+  },
+  "skip": {
+   "slide": 2,
+   "en": "skip",
+   "fr": "saut"
+  },
+  "usage2": {
+   "slide": 2,
+   "en": "usage",
+   "fr": "usage"
+  },
+  "cap2": {
+   "slide": 2,
+   "en": "capacity",
+   "fr": "capacité"
+  },
+  "never": {
+   "slide": 2,
+   "en": "never",
+   "fr": "jamais"
+  },
+  "wavefront": {
+   "slide": 3,
+   "en": "wavefront",
+   "fr": "front"
+  },
+  "saturated2": {
+   "slide": 3,
+   "en": "saturated",
+   "fr": "saturée"
+  },
+  "green": {
+   "slide": 3,
+   "en": "Green",
+   "fr": "Verts"
+  },
+  "detour": {
+   "slide": 4,
+   "en": "detour",
+   "fr": "détour"
+  },
+  "feasible": {
+   "slide": 4,
+   "en": "feasible",
+   "fr": "faisable"
+  },
+  "sequential": {
+   "slide": 5,
+   "en": "sequentially",
+   "fr": "séquentiellement"
+  },
+  "magic": {
+   "slide": 5,
+   "en": "magic",
+   "fr": "magie"
+  },
+  "check": {
+   "slide": 6,
+   "en": "check",
+   "fr": "vérif"
+  }
+ },
+ "pauses": [
+  {
+   "after": "@bfs",
+   "sec": 0.8
+  },
+  {
+   "after": "@skip",
+   "sec": 0.9
+  },
+  {
+   "after": "@wavefront",
+   "sec": 1.4
+  },
+  {
+   "after": "@detour",
+   "sec": 1.2
+  }
+ ],
+ "timeline": [
+  {
+   "at": "@bfs",
+   "wires": true
+  },
+  {
+   "at": "@wavefront",
+   "split": "00,20,30|10,11,01"
+  },
+  {
+   "at": "@wavefront+0.1",
+   "dim": 0.12
+  },
+  {
+   "at": "@saturated2+0.6",
+   "dim": 1
+  },
+  {
+   "at": "@green",
+   "split": "00,20|10,11,01,21,30,31"
+  },
+  {
+   "at": "@detour",
+   "split": "00|10,11,01,20,21,30,31"
+  },
+  {
+   "at": "@sequential",
+   "dim": 0.12
+  }
+ ],
+ "show": [
+  {
+   "show": "labels",
+   "from": "start",
+   "to": "end",
+   "stagger": 0.25
+  },
+  {
+   "show": "chip",
+   "from": "start",
+   "to": "end"
+  },
+  {
+   "show": "weights",
+   "from": "@bfs",
+   "to": "end"
+  },
+  {
+   "show": "flash",
+   "from": "@wavefront",
+   "to": "@green",
+   "edges": [
+    "10-11",
+    "11-01"
+   ]
+  },
+  {
+   "show": "flash",
+   "from": "@green",
+   "to": "@detour+1",
+   "edges": [
+    "11-21"
+   ]
+  },
+  {
+   "show": "flash",
+   "from": "@detour",
+   "to": "@sequential",
+   "edges": [
+    "21-31",
+    "31-30",
+    "30-20"
+   ]
+  },
+  {
+   "show": "pulse",
+   "from": "@wavefront",
+   "to": "@detour+2",
+   "edges": [
+    "10-20",
+    "10-00",
+    "01-00",
+    "21-20"
+   ]
+  },
+  {
+   "show": "heavy",
+   "from": "@detour+0.8",
+   "to": "end",
+   "edges": [
+    "10-11",
+    "11-21",
+    "21-31",
+    "31-30",
+    "30-20"
+   ]
+  }
+ ],
+ "overlays": [
+  {
+   "from": "start+0.2",
+   "to": "@skip",
+   "x": 4,
+   "y": 6,
+   "type": "headline",
+   "text": {
+    "en": "Maze = **BFS** on the GCell graph",
+    "fr": "Labyrinthe = **BFS** sur le graphe de GCells"
+   }
+  },
+  {
+   "from": "@skip",
+   "to": "@usage2+2.4",
+   "x": 4,
+   "y": 6,
+   "type": "term",
+   "text": {
+    "en": "Hard skip",
+    "fr": "Saut dur"
+   },
+   "sub": {
+    "en": "usage ≥ capacity ⇒ the edge is never crossed",
+    "fr": "usage ≥ capacité ⇒ l'arête n'est jamais empruntée"
+   }
+  },
+  {
+   "from": "@wavefront",
+   "to": "@green+0.6",
+   "x": 4,
+   "y": 6,
+   "type": "headline",
+   "text": {
+    "en": "The wavefront pours around the top",
+    "fr": "Le front d'onde passe par le haut"
+   }
+  },
+  {
+   "from": "@saturated2",
+   "to": "@green+1",
+   "x": 40,
+   "y": 76,
+   "type": "tag",
+   "text": {
+    "en": "!!skipped!! 3/2 on 1,0–2,0",
+    "fr": "!!ignorée!! 3/2 sur 1,0–2,0"
+   }
+  },
+  {
+   "from": "@detour",
+   "to": "@sequential",
+   "x": 4,
+   "y": 6,
+   "type": "headline",
+   "text": {
+    "en": "The detour: 6 GCells, **all feasible**",
+    "fr": "Le détour : 6 GCells, **toutes faisables**"
+   }
+  },
+  {
+   "from": "@sequential+0.3",
+   "to": "@check",
+   "x": 4,
+   "y": 28,
+   "type": "compare",
+   "rows": [
+    {
+     "tone": "bad",
+     "label": {
+      "en": "L-HV total",
+      "fr": "Total L-HV"
+     },
+     "value": "##3##",
+     "note": {
+      "en": "max 2 · 2 edges",
+      "fr": "max 2 · 2 arêtes"
+     }
+    },
+    {
+     "tone": "good",
+     "label": {
+      "en": "maze total",
+      "fr": "Total labyrinthe"
+     },
+     "value": "##2##",
+     "note": {
+      "en": "max 1 · 2 edges",
+      "fr": "max 1 · 2 arêtes"
+     }
+    }
+   ]
+  },
+  {
+   "from": "@wavefront",
+   "to": "@saturated2+0.6",
+   "x": 32,
+   "y": 20,
+   "type": "question",
+   "q": 0
+  },
+  {
+   "from": "@check",
+   "to": "end",
+   "x": 32,
+   "y": 20,
+   "type": "question"
+  }
+ ],
+ "questions": [
+  {
+   "at": "@wavefront+0.1",
+   "text": {
+    "en": "The direct edge 1,0–2,0 is saturated (3/2). Will the BFS cross it?",
+    "fr": "L'arête directe 1,0–2,0 est saturée (3/2). Le BFS va-t-il la traverser ?"
+   },
+   "hint": {
+    "en": "One rule decides.",
+    "fr": "Une seule règle décide."
+   },
+   "options": [
+    {
+     "label": {
+      "en": "Yes, at a high penalty",
+      "fr": "Oui, avec une forte pénalité"
+     },
+     "reply": {
+      "en": "Only the legacy soft-penalty engine does that.",
+      "fr": "Seul l'ancien moteur à pénalité douce fait ça."
+     }
+    },
+    {
+     "label": {
+      "en": "No — it is skipped",
+      "fr": "Non — elle est ignorée"
+     },
+     "correct": true,
+     "reply": {
+      "en": "**Skipped.** Watch the red cross appear on that edge.",
+      "fr": "**Ignorée.** Regardez la croix rouge sur cette arête."
+     }
+    },
+    {
+     "label": {
+      "en": "The search stops",
+      "fr": "La recherche s'arrête"
+     },
+     "reply": {
+      "en": "No — the wavefront detours around it.",
+      "fr": "Non — le front d'onde la contourne."
+     }
+    }
+   ]
+  }
+ ],
+ "question": {
+  "at": "@check",
+  "text": {
+   "en": "If every edge around the goal is at capacity, the maze router returns…",
+   "fr": "Si toutes les arêtes autour du but sont à capacité, le labyrinthe renvoie…"
+  },
+  "hint": {
+   "en": "Think about the queue emptying.",
+   "fr": "Pensez à la file qui se vide."
+  },
+  "options": [
+   {
+    "label": {
+     "en": "A random path",
+     "fr": "Un chemin au hasard"
+    },
+    "reply": {
+     "en": "No — maze never invents a path.",
+     "fr": "Non — le labyrinthe n'invente jamais de chemin."
+    }
+   },
+   {
+    "label": {
+     "en": "A path through a full edge",
+     "fr": "Un chemin par une arête pleine"
+    },
+    "reply": {
+     "en": "No — full edges are hard-skipped.",
+     "fr": "Non — les arêtes pleines sont ignorées."
+    }
+   },
+   {
+    "label": {
+     "en": "None — no feasible path",
+     "fr": "None — aucun chemin faisable"
+    },
+    "correct": true,
+    "reply": {
+     "en": "**None.** The queue empties; part 3 shows the fallback.",
+     "fr": "**None.** La file se vide ; la partie 3 montre le repli."
+    }
+   }
+  ]
+ },
+ "chapters": [
+  {
+   "at": "start",
+   "title": {
+    "en": "Maze routing",
+    "fr": "Le labyrinthe"
+   }
+  },
+  {
+   "at": "@skip",
+   "title": {
+    "en": "The hard-skip rule",
+    "fr": "La règle du saut dur"
+   }
+  },
+  {
+   "at": "@wavefront",
+   "title": {
+    "en": "The wavefront",
+    "fr": "Le front d'onde"
+   }
+  },
+  {
+   "at": "@detour",
+   "title": {
+    "en": "The detour",
+    "fr": "Le détour"
+   }
+  },
+  {
+   "at": "@sequential",
+   "title": {
+    "en": "Sequential totals",
+    "fr": "Totaux séquentiels"
+   }
+  },
+  {
+   "at": "@check",
+   "title": {
+    "en": "Pause and predict",
+    "fr": "Pause et prédiction"
+   }
+  }
+ ],
+ "part": 2,
+ "slides": [
+  1,
+  6
+ ]
+}

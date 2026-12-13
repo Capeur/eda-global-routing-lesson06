@@ -1,0 +1,529 @@
+{
+ "scene": "graph",
+ "graph": {
+  "nodes": [
+   "00",
+   "10",
+   "20",
+   "30",
+   "01",
+   "11",
+   "21",
+   "31"
+  ],
+  "edges": [
+   [
+    "00",
+    "10",
+    2
+   ],
+   [
+    "10",
+    "20",
+    2
+   ],
+   [
+    "20",
+    "30",
+    2
+   ],
+   [
+    "01",
+    "11",
+    2
+   ],
+   [
+    "11",
+    "21",
+    2
+   ],
+   [
+    "21",
+    "31",
+    2
+   ],
+   [
+    "00",
+    "01",
+    2
+   ],
+   [
+    "10",
+    "11",
+    2
+   ],
+   [
+    "20",
+    "21",
+    2
+   ],
+   [
+    "30",
+    "31",
+    2
+   ]
+  ],
+  "groups": 2,
+  "cap": 4
+ },
+ "poses": {
+  "base": {
+   "00": [
+    230,
+    375
+   ],
+   "10": [
+    385,
+    375
+   ],
+   "20": [
+    540,
+    375
+   ],
+   "30": [
+    695,
+    375
+   ],
+   "01": [
+    230,
+    215
+   ],
+   "11": [
+    385,
+    215
+   ],
+   "21": [
+    540,
+    215
+   ],
+   "31": [
+    695,
+    215
+   ]
+  }
+ },
+ "splits": {
+  "all": "00,10,20,30,01,11,21,31"
+ },
+ "chip": {
+  "x": 150,
+  "y": 150,
+  "w": 620,
+  "h": 300
+ },
+ "cameras": {
+  "grid": [
+   462,
+   295,
+   680
+  ]
+ },
+ "initial": {
+  "pose": "base",
+  "split": "00,10,20,30,01,11,21,31",
+  "shape": "node",
+  "wires": false,
+  "dim": 1
+ },
+ "bench": {},
+ "claims": [
+  {
+   "split": "all",
+   "cut": 0
+  }
+ ],
+ "pausing": {
+  "between": 0.55,
+  "scene": 0.9,
+  "question": 1.3,
+  "tail": 2.0
+ },
+ "strings": {
+  "en": {
+   "graph": "GCell graph",
+   "cell": "GCell {n}: click to toggle visited",
+   "clickHint": "Click a GCell on the stage to mark it visited (or unmark it).",
+   "noSplitNoDeal": "No marks yet. Click a GCell on the stage to toggle it.",
+   "noSplit": "No marks yet. Click a GCell.",
+   "backMsg": "Back in the lesson. Click a GCell to try again.",
+   "yourSplit": "Your marks",
+   "cut": "frontier edges",
+   "sides": "visited | unvisited",
+   "cutsize": "frontier",
+   "perSide": "per colour",
+   "legal": "all marked",
+   "notLegal": "unmarked remain",
+   "verdictYes": "all marked",
+   "verdictNo": "marks missing",
+   "toPlace": "unmarked: {list}",
+   "paused": "Paused — try it, then press play",
+   "turn": "Your turn"
+  }
+ },
+ "pageTitle": {
+  "en": "Lesson 06 · Part 3 — Failure, contrast, handoff",
+  "fr": "Leçon 06 · Partie 3 — Échec, contraste, relais"
+ },
+ "eyebrow": {
+  "en": "Global routing · Lesson 06 · Part 3 of 3",
+  "fr": "Routage global · Leçon 06 · Partie 3 sur 3"
+ },
+ "title": {
+  "en": "When maze fails — and what is next",
+  "fr": "Quand le labyrinthe échoue — et la suite"
+ },
+ "lede": {
+  "en": "None means no feasible path. The handoff to Lesson 07 multi-pin trees is on the last slides.",
+  "fr": "None signifie aucun chemin faisable. Le relais vers les arbres multi-broches de la leçon 07 est dans les dernières diapos."
+ },
+ "note": {
+  "en": "Handoff to Lesson 07 (multi-pin bbox-center star). Lessons 08-11 and detailed A*/via routing are not taught here.",
+  "fr": "Relais vers la leçon 07 (étoile au centre de la boîte englobante). Les leçons 08-11 et le routage détaillé A*/vias ne sont pas enseignés ici."
+ },
+ "anchors": {
+  "none": {
+   "slide": 1,
+   "en": "None",
+   "fr": "None"
+  },
+  "falls": {
+   "slide": 1,
+   "en": "falls",
+   "fr": "revient"
+  },
+  "soft": {
+   "slide": 2,
+   "en": "soft",
+   "fr": "douce"
+  },
+  "legacy": {
+   "slide": 2,
+   "en": "legacy",
+   "fr": "ancien"
+  },
+  "canonical": {
+   "slide": 2,
+   "en": "canonical",
+   "fr": "canonique"
+  },
+  "patterns": {
+   "slide": 3,
+   "en": "patterns",
+   "fr": "motifs"
+  },
+  "global3": {
+   "slide": 3,
+   "en": "global",
+   "fr": "global"
+  },
+  "star": {
+   "slide": 4,
+   "en": "star",
+   "fr": "étoile"
+  },
+  "seven": {
+   "slide": 4,
+   "en": "seven",
+   "fr": "sept"
+  },
+  "recap": {
+   "slide": 5,
+   "en": "recap",
+   "fr": "récap"
+  },
+  "rule": {
+   "slide": 5,
+   "en": "rule",
+   "fr": "règle"
+  }
+ },
+ "pauses": [
+  {
+   "after": "@none",
+   "sec": 1.2
+  },
+  {
+   "after": "@soft",
+   "sec": 0.9
+  },
+  {
+   "after": "@star",
+   "sec": 0.9
+  }
+ ],
+ "timeline": [
+  {
+   "at": "@none",
+   "dim": 0.12
+  }
+ ],
+ "show": [
+  {
+   "show": "labels",
+   "from": "start",
+   "to": "end",
+   "stagger": 0.25
+  },
+  {
+   "show": "chip",
+   "from": "start",
+   "to": "end"
+  },
+  {
+   "show": "weights",
+   "from": "start",
+   "to": "end"
+  },
+  {
+   "show": "pulse",
+   "from": "@none",
+   "to": "@soft",
+   "edges": [
+    "10-20",
+    "20-21",
+    "30-20"
+   ]
+  }
+ ],
+ "overlays": [
+  {
+   "from": "start+0.2",
+   "to": "@none",
+   "x": 4,
+   "y": 6,
+   "type": "headline",
+   "text": {
+    "en": "When maze fails",
+    "fr": "Quand le labyrinthe échoue"
+   }
+  },
+  {
+   "from": "@none",
+   "to": "@soft",
+   "x": 30,
+   "y": 30,
+   "type": "stamp",
+   "text": {
+    "en": "None",
+    "fr": "None"
+   }
+  },
+  {
+   "from": "@falls",
+   "to": "@soft+1",
+   "x": 4,
+   "y": 80,
+   "type": "tag",
+   "text": {
+    "en": "fallback: L-route + record the overflow",
+    "fr": "repli : route L + on enregistre le débordement"
+   }
+  },
+  {
+   "from": "@canonical+0.8",
+   "to": "@patterns",
+   "x": 4,
+   "y": 28,
+   "type": "compare",
+   "rows": [
+    {
+     "tone": "good",
+     "label": {
+      "en": "hard-skip (canonical)",
+      "fr": "saut dur (canonique)"
+     },
+     "value": {
+      "en": "never crosses",
+      "fr": "ne traverse jamais"
+     },
+     "note": {
+      "en": "usage ≥ cap ⇒ skip",
+      "fr": "usage ≥ cap ⇒ ignorée"
+     }
+    },
+    {
+     "tone": "bad",
+     "label": {
+      "en": "soft-penalty (legacy)",
+      "fr": "pénalité douce (ancien)"
+     },
+     "value": "cost ##11##",
+     "note": {
+      "en": "still crosses full edges",
+      "fr": "traverse quand même"
+     }
+    }
+   ]
+  },
+  {
+   "from": "@patterns",
+   "to": "@star",
+   "x": 4,
+   "y": 6,
+   "type": "headline",
+   "text": {
+    "en": "Patterns first — maze when corridors saturate",
+    "fr": "Les motifs d'abord — le labyrinthe quand ça sature"
+   }
+  },
+  {
+   "from": "@star",
+   "to": "@recap",
+   "x": 56,
+   "y": 10,
+   "type": "tag",
+   "text": {
+    "en": "Lesson 07: bbox-center **star** for multi-pin nets",
+    "fr": "Leçon 07 : **étoile** au centre de la boîte pour les nets multi-broches"
+   }
+  },
+  {
+   "from": "@recap",
+   "to": "end",
+   "x": 4,
+   "y": 6,
+   "type": "headline",
+   "text": {
+    "en": "Maze = BFS + **hard capacity-skip**",
+    "fr": "Labyrinthe = BFS + **saut dur de capacité**"
+   }
+  },
+  {
+   "from": "@soft",
+   "to": "@legacy+0.6",
+   "x": 32,
+   "y": 20,
+   "type": "question",
+   "q": 0
+  },
+  {
+   "from": "@rule",
+   "to": "end",
+   "x": 32,
+   "y": 20,
+   "type": "question"
+  }
+ ],
+ "questions": [
+  {
+   "at": "@soft",
+   "text": {
+    "en": "A soft-penalty maze can still cross a saturated edge. True or false?",
+    "fr": "Un labyrinthe à pénalité douce peut quand même traverser une arête saturée. Vrai ou faux ?"
+   },
+   "hint": {
+    "en": "Compare the two engines.",
+    "fr": "Comparez les deux moteurs."
+   },
+   "options": [
+    {
+     "label": {
+      "en": "True — that is the legacy contrast",
+      "fr": "Vrai — c'est le contraste ancien"
+     },
+     "correct": true,
+     "reply": {
+      "en": "**True.** Cost 11, but crossable. Ours hard-skips.",
+      "fr": "**Vrai.** Coût 11, mais traversable. Le nôtre ignore."
+     }
+    },
+    {
+     "label": {
+      "en": "False — soft also skips",
+      "fr": "Faux — la version douce ignore aussi"
+     },
+     "reply": {
+      "en": "No — soft only penalises; canonical skips.",
+      "fr": "Non — la version douce pénalise seulement ; la version canonique ignore."
+     }
+    }
+   ]
+  }
+ ],
+ "question": {
+  "at": "@rule",
+  "text": {
+   "en": "Maze routing skips edges where…",
+   "fr": "Le labyrinthe ignore les arêtes où…"
+  },
+  "hint": {
+   "en": "The quiz question of this lesson.",
+   "fr": "La question du quiz de cette leçon."
+  },
+  "options": [
+   {
+    "label": {
+     "en": "usage is at or above capacity",
+     "fr": "l'usage est ≥ à la capacité"
+    },
+    "correct": true,
+    "reply": {
+     "en": "**usage ≥ capacity.** Exactly quiz Q1.",
+     "fr": "**usage ≥ capacité.** Exactement la question 1 du quiz."
+    }
+   },
+   {
+    "label": {
+     "en": "usage is zero",
+     "fr": "l'usage est nul"
+    },
+    "reply": {
+     "en": "Empty edges are the cheapest, never skipped.",
+     "fr": "Les arêtes vides sont les moins chères, jamais ignorées."
+    }
+   },
+   {
+    "label": {
+     "en": "the pins coincide",
+     "fr": "les broches coïncident"
+    },
+    "reply": {
+     "en": "Coincident pins need no edge at all.",
+     "fr": "Des broches confondues n'ont besoin d'aucune arête."
+    }
+   }
+  ]
+ },
+ "chapters": [
+  {
+   "at": "start",
+   "title": {
+    "en": "When maze fails",
+    "fr": "Quand le labyrinthe échoue"
+   }
+  },
+  {
+   "at": "@soft",
+   "title": {
+    "en": "Hard skip vs soft penalty",
+    "fr": "Saut dur vs pénalité douce"
+   }
+  },
+  {
+   "at": "@patterns",
+   "title": {
+    "en": "When to use maze",
+    "fr": "Quand utiliser le labyrinthe"
+   }
+  },
+  {
+   "at": "@star",
+   "title": {
+    "en": "Multi-pin nets — Lesson 07",
+    "fr": "Nets multi-broches — Leçon 07"
+   }
+  },
+  {
+   "at": "@recap",
+   "title": {
+    "en": "Wrap up",
+    "fr": "Récapitulatif"
+   }
+  }
+ ],
+ "part": 3,
+ "slides": [
+  1,
+  5
+ ]
+}

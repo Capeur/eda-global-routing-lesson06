@@ -1,0 +1,1083 @@
+{
+ "lang": "en",
+ "slides": [
+  1,
+  6
+ ],
+ "source": "edge-tts",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "-4%",
+ "words": "exact",
+ "duration": 107.408,
+ "sentences": [
+  {
+   "slide": 1,
+   "text": "Welcome back from the pattern routing lessons.",
+   "start": 0.091,
+   "end": 2.279,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Welcome",
+     "t": 0.091
+    },
+    {
+     "w": "back",
+     "t": 0.378
+    },
+    {
+     "w": "from",
+     "t": 0.69
+    },
+    {
+     "w": "the",
+     "t": 0.833
+    },
+    {
+     "w": "pattern",
+     "t": 0.924
+    },
+    {
+     "w": "routing",
+     "t": 1.341
+    },
+    {
+     "w": "lessons",
+     "t": 1.68
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "text": "L-shape and Z-shape routes are fast, but they are blind to congestion.",
+   "start": 3.318,
+   "end": 7.941,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "L-shape",
+     "t": 3.318
+    },
+    {
+     "w": "and",
+     "t": 3.917
+    },
+    {
+     "w": "Z-shape",
+     "t": 4.047
+    },
+    {
+     "w": "routes",
+     "t": 4.646
+    },
+    {
+     "w": "are",
+     "t": 5.024
+    },
+    {
+     "w": "fast",
+     "t": 5.193
+    },
+    {
+     "w": "but",
+     "t": 6.222
+    },
+    {
+     "w": "they",
+     "t": 6.313
+    },
+    {
+     "w": "are",
+     "t": 6.417
+    },
+    {
+     "w": "blind",
+     "t": 6.534
+    },
+    {
+     "w": "to",
+     "t": 7.12
+    },
+    {
+     "w": "congestion",
+     "t": 7.237
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "text": "On this tiny chip, several nets can pile onto the same GCell edge.",
+   "start": 8.967,
+   "end": 13.967,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "On",
+     "t": 8.967
+    },
+    {
+     "w": "this",
+     "t": 9.084
+    },
+    {
+     "w": "tiny",
+     "t": 9.28
+    },
+    {
+     "w": "chip",
+     "t": 9.696
+    },
+    {
+     "w": "several",
+     "t": 10.478
+    },
+    {
+     "w": "nets",
+     "t": 10.894
+    },
+    {
+     "w": "can",
+     "t": 11.142
+    },
+    {
+     "w": "pile",
+     "t": 11.285
+    },
+    {
+     "w": "onto",
+     "t": 12.014
+    },
+    {
+     "w": "the",
+     "t": 12.209
+    },
+    {
+     "w": "same",
+     "t": 12.301
+    },
+    {
+     "w": "GCell",
+     "t": 12.912
+    },
+    {
+     "w": "edge",
+     "t": 13.537
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "text": "When that happens, the pattern router overflows the edge.",
+   "start": 15.015,
+   "end": 18.843,
+   "pause_after": 1.4500000000000002,
+   "words": [
+    {
+     "w": "When",
+     "t": 15.015
+    },
+    {
+     "w": "that",
+     "t": 15.08
+    },
+    {
+     "w": "happens",
+     "t": 15.237
+    },
+    {
+     "w": "the",
+     "t": 16.161
+    },
+    {
+     "w": "pattern",
+     "t": 16.278
+    },
+    {
+     "w": "router",
+     "t": 16.786
+    },
+    {
+     "w": "overflows",
+     "t": 17.437
+    },
+    {
+     "w": "the",
+     "t": 18.179
+    },
+    {
+     "w": "edge",
+     "t": 18.283
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "text": "Global routing works on a coarse grid of GCells.",
+   "start": 20.772,
+   "end": 24.079,
+   "pause_after": 1.0,
+   "words": [
+    {
+     "w": "Global",
+     "t": 20.772
+    },
+    {
+     "w": "routing",
+     "t": 21.215
+    },
+    {
+     "w": "works",
+     "t": 21.593
+    },
+    {
+     "w": "on",
+     "t": 22.074
+    },
+    {
+     "w": "a",
+     "t": 22.178
+    },
+    {
+     "w": "coarse",
+     "t": 22.27
+    },
+    {
+     "w": "grid",
+     "t": 22.712
+    },
+    {
+     "w": "of",
+     "t": 23.116
+    },
+    {
+     "w": "GCells",
+     "t": 23.194
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "text": "Our toy chip is twelve by eight units, cut into four by two GCells.",
+   "start": 25.551,
+   "end": 30.343,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Our",
+     "t": 25.551
+    },
+    {
+     "w": "toy",
+     "t": 25.694
+    },
+    {
+     "w": "chip",
+     "t": 25.929
+    },
+    {
+     "w": "is",
+     "t": 26.358
+    },
+    {
+     "w": "twelve",
+     "t": 26.476
+    },
+    {
+     "w": "by",
+     "t": 26.892
+    },
+    {
+     "w": "eight",
+     "t": 27.127
+    },
+    {
+     "w": "units",
+     "t": 27.335
+    },
+    {
+     "w": "cut",
+     "t": 28.129
+    },
+    {
+     "w": "into",
+     "t": 28.312
+    },
+    {
+     "w": "four",
+     "t": 28.494
+    },
+    {
+     "w": "by",
+     "t": 29.002
+    },
+    {
+     "w": "two",
+     "t": 29.158
+    },
+    {
+     "w": "GCells",
+     "t": 29.444
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "text": "Neighbouring GCells share an edge, and every edge has a capacity of two.",
+   "start": 31.381,
+   "end": 36.212,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Neighbouring",
+     "t": 31.381
+    },
+    {
+     "w": "GCells",
+     "t": 31.824
+    },
+    {
+     "w": "share",
+     "t": 32.644
+    },
+    {
+     "w": "an",
+     "t": 32.996
+    },
+    {
+     "w": "edge",
+     "t": 33.087
+    },
+    {
+     "w": "and",
+     "t": 33.985
+    },
+    {
+     "w": "every",
+     "t": 34.207
+    },
+    {
+     "w": "edge",
+     "t": 34.571
+    },
+    {
+     "w": "has",
+     "t": 34.871
+    },
+    {
+     "w": "a",
+     "t": 35.001
+    },
+    {
+     "w": "capacity",
+     "t": 35.053
+    },
+    {
+     "w": "of",
+     "t": 35.743
+    },
+    {
+     "w": "two",
+     "t": 35.821
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "text": "Ten edges in total.",
+   "start": 37.248,
+   "end": 38.589,
+   "pause_after": 1.4500000000000002,
+   "words": [
+    {
+     "w": "Ten",
+     "t": 37.248
+    },
+    {
+     "w": "edges",
+     "t": 37.639
+    },
+    {
+     "w": "in",
+     "t": 38.029
+    },
+    {
+     "w": "total",
+     "t": 38.147
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "text": "Six cells sit on the spread placement.",
+   "start": 40.57,
+   "end": 42.914,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Six",
+     "t": 40.57
+    },
+    {
+     "w": "cells",
+     "t": 40.844
+    },
+    {
+     "w": "sit",
+     "t": 41.325
+    },
+    {
+     "w": "on",
+     "t": 41.898
+    },
+    {
+     "w": "the",
+     "t": 42.016
+    },
+    {
+     "w": "spread",
+     "t": 42.068
+    },
+    {
+     "w": "placement",
+     "t": 42.354
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "text": "A and C are in the left column, B and D on the right, and E and F in the middle.",
+   "start": 43.952,
+   "end": 49.838,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "A",
+     "t": 43.952
+    },
+    {
+     "w": "and",
+     "t": 44.16
+    },
+    {
+     "w": "C",
+     "t": 44.278
+    },
+    {
+     "w": "are",
+     "t": 44.525
+    },
+    {
+     "w": "in",
+     "t": 44.603
+    },
+    {
+     "w": "the",
+     "t": 44.655
+    },
+    {
+     "w": "left",
+     "t": 44.746
+    },
+    {
+     "w": "column",
+     "t": 45.02
+    },
+    {
+     "w": "B",
+     "t": 45.749
+    },
+    {
+     "w": "and",
+     "t": 46.257
+    },
+    {
+     "w": "D",
+     "t": 46.53
+    },
+    {
+     "w": "on",
+     "t": 46.752
+    },
+    {
+     "w": "the",
+     "t": 46.856
+    },
+    {
+     "w": "right",
+     "t": 46.947
+    },
+    {
+     "w": "and",
+     "t": 47.806
+    },
+    {
+     "w": "E",
+     "t": 48.353
+    },
+    {
+     "w": "and",
+     "t": 48.64
+    },
+    {
+     "w": "F",
+     "t": 49.082
+    },
+    {
+     "w": "in",
+     "t": 49.343
+    },
+    {
+     "w": "the",
+     "t": 49.408
+    },
+    {
+     "w": "middle",
+     "t": 49.473
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "text": "Each terminal lands in exactly one GCell, drawn here as a node of the graph.",
+   "start": 50.873,
+   "end": 56.68,
+   "pause_after": 1.4500000000000002,
+   "words": [
+    {
+     "w": "Each",
+     "t": 50.873
+    },
+    {
+     "w": "terminal",
+     "t": 51.081
+    },
+    {
+     "w": "lands",
+     "t": 51.498
+    },
+    {
+     "w": "in",
+     "t": 52.097
+    },
+    {
+     "w": "exactly",
+     "t": 52.201
+    },
+    {
+     "w": "one",
+     "t": 53.048
+    },
+    {
+     "w": "GCell",
+     "t": 53.412
+    },
+    {
+     "w": "drawn",
+     "t": 54.441
+    },
+    {
+     "w": "here",
+     "t": 54.818
+    },
+    {
+     "w": "as",
+     "t": 55.469
+    },
+    {
+     "w": "a",
+     "t": 55.587
+    },
+    {
+     "w": "node",
+     "t": 55.613
+    },
+    {
+     "w": "of",
+     "t": 55.977
+    },
+    {
+     "w": "the",
+     "t": 56.042
+    },
+    {
+     "w": "graph",
+     "t": 56.121
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "text": "Routing net A to B with an L pattern runs straight along the bottom row.",
+   "start": 58.587,
+   "end": 63.184,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Routing",
+     "t": 58.587
+    },
+    {
+     "w": "net",
+     "t": 58.9
+    },
+    {
+     "w": "A",
+     "t": 59.277
+    },
+    {
+     "w": "to",
+     "t": 59.577
+    },
+    {
+     "w": "B",
+     "t": 59.72
+    },
+    {
+     "w": "with",
+     "t": 60.019
+    },
+    {
+     "w": "an",
+     "t": 60.176
+    },
+    {
+     "w": "L",
+     "t": 60.319
+    },
+    {
+     "w": "pattern",
+     "t": 60.553
+    },
+    {
+     "w": "runs",
+     "t": 60.957
+    },
+    {
+     "w": "straight",
+     "t": 61.23
+    },
+    {
+     "w": "along",
+     "t": 61.933
+    },
+    {
+     "w": "the",
+     "t": 62.324
+    },
+    {
+     "w": "bottom",
+     "t": 62.415
+    },
+    {
+     "w": "row",
+     "t": 62.858
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "text": "The four-pin net uses the same corridors again later.",
+   "start": 64.214,
+   "end": 67.404,
+   "pause_after": 1.0,
+   "words": [
+    {
+     "w": "The",
+     "t": 64.214
+    },
+    {
+     "w": "four-pin",
+     "t": 64.292
+    },
+    {
+     "w": "net",
+     "t": 64.826
+    },
+    {
+     "w": "uses",
+     "t": 65.152
+    },
+    {
+     "w": "the",
+     "t": 65.568
+    },
+    {
+     "w": "same",
+     "t": 65.672
+    },
+    {
+     "w": "corridors",
+     "t": 66.141
+    },
+    {
+     "w": "again",
+     "t": 66.675
+    },
+    {
+     "w": "later",
+     "t": 67.027
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "text": "The middle bottom edge then carries usage three over capacity two.",
+   "start": 68.886,
+   "end": 73.131,
+   "pause_after": 0.8,
+   "words": [
+    {
+     "w": "The",
+     "t": 68.886
+    },
+    {
+     "w": "middle",
+     "t": 68.938
+    },
+    {
+     "w": "bottom",
+     "t": 69.199
+    },
+    {
+     "w": "edge",
+     "t": 69.511
+    },
+    {
+     "w": "then",
+     "t": 70.058
+    },
+    {
+     "w": "carries",
+     "t": 70.266
+    },
+    {
+     "w": "usage",
+     "t": 70.67
+    },
+    {
+     "w": "three",
+     "t": 71.217
+    },
+    {
+     "w": "over",
+     "t": 71.894
+    },
+    {
+     "w": "capacity",
+     "t": 72.141
+    },
+    {
+     "w": "two",
+     "t": 72.753
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "text": "That is overflow, shown in red.",
+   "start": 74.414,
+   "end": 76.615,
+   "pause_after": 1.4500000000000002,
+   "words": [
+    {
+     "w": "That",
+     "t": 74.414
+    },
+    {
+     "w": "is",
+     "t": 74.531
+    },
+    {
+     "w": "overflow",
+     "t": 74.701
+    },
+    {
+     "w": "shown",
+     "t": 75.846
+    },
+    {
+     "w": "in",
+     "t": 76.159
+    },
+    {
+     "w": "red",
+     "t": 76.302
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "text": "Sequential L-HV routing of all six nets leaves total overflow three on the spread.",
+   "start": 78.552,
+   "end": 84.854,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Sequential",
+     "t": 78.552
+    },
+    {
+     "w": "L-HV",
+     "t": 79.281
+    },
+    {
+     "w": "routing",
+     "t": 79.776
+    },
+    {
+     "w": "of",
+     "t": 80.505
+    },
+    {
+     "w": "all",
+     "t": 80.74
+    },
+    {
+     "w": "six",
+     "t": 81.013
+    },
+    {
+     "w": "nets",
+     "t": 81.417
+    },
+    {
+     "w": "leaves",
+     "t": 81.99
+    },
+    {
+     "w": "total",
+     "t": 82.302
+    },
+    {
+     "w": "overflow",
+     "t": 82.81
+    },
+    {
+     "w": "three",
+     "t": 83.37
+    },
+    {
+     "w": "on",
+     "t": 84.216
+    },
+    {
+     "w": "the",
+     "t": 84.346
+    },
+    {
+     "w": "spread",
+     "t": 84.425
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "text": "L-VH leaves one.",
+   "start": 85.894,
+   "end": 87.079,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "L-VH",
+     "t": 85.894
+    },
+    {
+     "w": "leaves",
+     "t": 86.389
+    },
+    {
+     "w": "one",
+     "t": 86.715
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "text": "Patterns alone cannot fix a hot corridor, because they never look at live usage.",
+   "start": 88.303,
+   "end": 92.939,
+   "pause_after": 1.4500000000000002,
+   "words": [
+    {
+     "w": "Patterns",
+     "t": 88.303
+    },
+    {
+     "w": "alone",
+     "t": 88.655
+    },
+    {
+     "w": "cannot",
+     "t": 89.097
+    },
+    {
+     "w": "fix",
+     "t": 89.54
+    },
+    {
+     "w": "a",
+     "t": 89.892
+    },
+    {
+     "w": "hot",
+     "t": 89.918
+    },
+    {
+     "w": "corridor",
+     "t": 90.282
+    },
+    {
+     "w": "because",
+     "t": 91.09
+    },
+    {
+     "w": "they",
+     "t": 91.402
+    },
+    {
+     "w": "never",
+     "t": 91.48
+    },
+    {
+     "w": "look",
+     "t": 91.793
+    },
+    {
+     "w": "at",
+     "t": 91.975
+    },
+    {
+     "w": "live",
+     "t": 92.053
+    },
+    {
+     "w": "usage",
+     "t": 92.314
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "text": "So when a pattern route hits a saturated edge, what should the router do instead?",
+   "start": 94.852,
+   "end": 99.422,
+   "pause_after": 1.3,
+   "words": [
+    {
+     "w": "So",
+     "t": 94.852
+    },
+    {
+     "w": "when",
+     "t": 94.982
+    },
+    {
+     "w": "a",
+     "t": 95.06
+    },
+    {
+     "w": "pattern",
+     "t": 95.113
+    },
+    {
+     "w": "route",
+     "t": 95.568
+    },
+    {
+     "w": "hits",
+     "t": 95.907
+    },
+    {
+     "w": "a",
+     "t": 96.154
+    },
+    {
+     "w": "saturated",
+     "t": 96.206
+    },
+    {
+     "w": "edge",
+     "t": 96.909
+    },
+    {
+     "w": "what",
+     "t": 97.834
+    },
+    {
+     "w": "should",
+     "t": 97.977
+    },
+    {
+     "w": "the",
+     "t": 98.225
+    },
+    {
+     "w": "router",
+     "t": 98.303
+    },
+    {
+     "w": "do",
+     "t": 98.641
+    },
+    {
+     "w": "instead",
+     "t": 98.85
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "text": "Hold that thought.",
+   "start": 101.194,
+   "end": 101.858,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Hold",
+     "t": 101.194
+    },
+    {
+     "w": "that",
+     "t": 101.324
+    },
+    {
+     "w": "thought",
+     "t": 101.468
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "text": "The maze router has an answer.",
+   "start": 103.629,
+   "end": 105.035,
+   "pause_after": 2.0,
+   "words": [
+    {
+     "w": "The",
+     "t": 103.629
+    },
+    {
+     "w": "maze",
+     "t": 103.694
+    },
+    {
+     "w": "router",
+     "t": 103.981
+    },
+    {
+     "w": "has",
+     "t": 104.28
+    },
+    {
+     "w": "an",
+     "t": 104.463
+    },
+    {
+     "w": "answer",
+     "t": 104.554
+    }
+   ]
+  }
+ ]
+}

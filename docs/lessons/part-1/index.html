@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 06 · Part 1 — From patterns to maze</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script>
+/* v5.3: follow the site-wide light/dark theme (localStorage "site-theme", written by the page that frames this
+   lesson). Same-origin pages hear the "storage" event, so a toggle on the site flips this page live too. */
+try { var __t = localStorage.getItem("site-theme"); if (__t === "dark" || __t === "light") document.documentElement.dataset.theme = __t; } catch (e) {}
+window.addEventListener("storage", function (e) { if (e.key === "site-theme") document.documentElement.dataset.theme = (e.newValue === "dark" || e.newValue === "light") ? e.newValue : ""; });
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&display=swap">
+<meta name="lesson:title" content="Patterns overflow">
+<meta name="lesson:duration" content="107.4">
+<meta name="lesson:engine" content="5.4">
+<style>
+/* lesson.css — styles for the animated lesson player (lesson-engine.js).
+   Layout: one reading column. A 16:9 stage carries the lesson; captions and transport sit under it,
+   then chapters and the "your turn" bench. Group colours follow the course labs: the group holding
+   the first node name is blue, the next green, then amber and rose; cut edges are red. */
+:root {
+  --bg: #f3f5f2;
+  --surface: #ffffff;
+  --ink: #17201c;
+  --muted: #56625c;
+  --line: #d6ddd8;
+  --stage: #fbfcfa;
+  --edge: #7a8780;
+  --g0: #1d4ed8;
+  --g1: #0f6b5c;
+  --g2: #b45309;
+  --g3: #9f1239;
+  --cut: #dc2626;
+  --heavy: #b45309;
+  --copper: #a8662a;
+  --unplaced: #94a3b8;
+  --tint0: rgba(29, 78, 216, 0.07);
+  --tint1: rgba(15, 107, 92, 0.08);
+  --said: #17201c;
+  --unsaid: #9aa49f;
+  --mark: #fde68a;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1412; --surface: #151d1a; --ink: #e6ece9; --muted: #9ba7a1; --line: #2a3531;
+    --stage: #111916; --edge: #85938c; --g0: #6f8fff; --g1: #36b39b; --g2: #f59e0b; --g3: #fb7185;
+    --cut: #f87171; --heavy: #f59e0b; --copper: #d39a5c; --unplaced: #66758a;
+    --tint0: rgba(111, 143, 255, 0.10); --tint1: rgba(54, 179, 155, 0.10);
+    --said: #e6ece9; --unsaid: #5f6b66; --mark: #78350f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1412; --surface: #151d1a; --ink: #e6ece9; --muted: #9ba7a1; --line: #2a3531;
+  --stage: #111916; --edge: #85938c; --g0: #6f8fff; --g1: #36b39b; --g2: #f59e0b; --g3: #fb7185;
+  --cut: #f87171; --heavy: #f59e0b; --copper: #d39a5c; --unplaced: #66758a;
+  --tint0: rgba(111, 143, 255, 0.10); --tint1: rgba(54, 179, 155, 0.10);
+  --said: #e6ece9; --unsaid: #5f6b66; --mark: #78350f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }   /* v5.4: the canvas itself follows the theme — an embedded page never falls back to the default white in dark mode */
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 48px; margin: 0;
+}
+.wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 22px; }
+header { display: grid; gap: 6px; }
+.eyebrow { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 5vw, 46px); line-height: 1.05; margin: 0; text-wrap: balance; }
+.lede { margin: 0; color: var(--muted); max-width: 62ch; }
+.lede a, .note a { color: inherit; }
+
+/* ---------- player ---------- */
+.player { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.stage { position: relative; aspect-ratio: 16 / 9; max-width: 100%; background: var(--stage); container-type: inline-size; overflow: hidden; }
+.stage svg.scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.layer { position: absolute; inset: 0; pointer-events: none; }
+.ov { position: absolute; opacity: 0; will-change: opacity, transform; }
+.ov [data-a] { display: inline-block; opacity: 0; }
+
+.hl { font-family: var(--display); font-weight: 700; font-size: 4.3cqw; line-height: 1.08; letter-spacing: -0.01em; max-width: 60cqw; }
+.hl b, .tag b, .sub b, .qcard b { color: var(--g0); font-weight: 700; }
+.red { color: var(--cut); }
+.sub { font-family: var(--body); font-size: 2.1cqw; color: var(--muted); font-weight: 600; margin-top: .6cqw; }
+.term { display: grid; gap: .4cqw; background: var(--surface); border: 1px solid var(--line); border-radius: 1.2cqw; padding: 1.4cqw 1.8cqw; box-shadow: 0 .6cqw 2cqw rgba(0,0,0,.06); }
+.term .t { font-family: var(--display); font-size: 3.4cqw; font-weight: 700; }
+.term .d { font-size: 1.9cqw; color: var(--muted); }
+.chip { display: inline-block; font-family: var(--mono); font-size: 2.2cqw; font-weight: 500; padding: .5cqw 1.3cqw; border-radius: 99px; border: 2px solid var(--ink); background: var(--surface); }
+.tag { font-family: var(--body); font-weight: 700; font-size: 2.2cqw; background: var(--surface); border: 1px solid var(--line); border-radius: .9cqw; padding: .6cqw 1.2cqw; }
+.tags { display: grid; gap: 1cqw; justify-items: start; }
+.tag .n, .num { font-family: var(--mono); color: var(--heavy); }
+.label { font-family: var(--display); font-weight: 700; font-size: 2.8cqw; }
+.label.c0 { color: var(--g0); } .label.c1 { color: var(--g1); } .label.c2 { color: var(--g2); } .label.c3 { color: var(--g3); }
+.vocab { display: grid; gap: .8cqw; font-size: 2cqw; }
+.vocab div { background: var(--surface); border: 1px solid var(--line); border-radius: .8cqw; padding: .5cqw 1.1cqw; }
+.vocab b { font-family: var(--display); font-size: 2.3cqw; margin-right: .6cqw; }
+.eq { font-family: var(--mono); font-size: 3.4cqw; font-weight: 500; background: var(--surface); border: 1px solid var(--line); border-radius: 1cqw; padding: 1cqw 1.6cqw; white-space: nowrap; }
+.eq .red { font-weight: 700; }
+.stamp { font-family: var(--display); font-weight: 700; font-size: 6cqw; color: var(--cut); border: .45cqw solid var(--cut); border-radius: 1cqw; padding: .2cqw 1.6cqw; rotate: -9deg; letter-spacing: .06em; text-transform: uppercase; background: color-mix(in srgb, var(--stage) 80%, transparent); }
+.bigq { width: 100cqw; }
+.bigq .q { font-family: var(--display); font-size: 16cqw; font-weight: 700; line-height: 1; color: var(--muted); text-align: center; }
+.bigq .hl { max-width: none; text-align: center; font-size: 3.6cqw; }
+.cmp { display: grid; gap: 1cqw; background: var(--surface); border: 1px solid var(--line); border-radius: 1.4cqw; padding: 2cqw 2.4cqw; width: 62cqw; box-shadow: 0 .8cqw 3cqw rgba(0,0,0,.08); }
+.cmp .row { display: grid; grid-template-columns: 1.4fr .7fr 1.3fr; align-items: baseline; gap: 1.4cqw; font-size: 2.3cqw; }
+.cmp .row .k { font-family: var(--mono); font-size: 3cqw; font-weight: 500; }
+.cmp .bad .k { color: var(--cut); }
+.cmp .good .k { color: var(--g1); }
+/* v5.4 UX: the "Pause & Guess" card is centered in the stage by its overlay — .ov-question spans the whole stage
+   with 12px padding and flex-centers the card, so the storyboard's x/y can no longer push it off the frame. */
+.ov-question { inset: 0; display: flex; align-items: center; justify-content: center; padding: 12px; }
+/* while the auto-pause pins the card, ONLY the asked card (.live, set by the engine) paints above the other
+   checkpoint cards and catches the pointer (scroll a too-tall card, select text); every other card stays
+   click-through, exactly as before — before v5.5 the rule matched every .qcard, so the invisible (opacity-0)
+   later-DOM cards stacked on top of the pinned one and ate its clicks */
+.stage.asking .ov-question.live { z-index: 6; }
+.stage.asking .ov-question.live .qcard { pointer-events: auto; }
+/* v5.4 UX: the card can never be taller than the stage minus the overlay's 24px padding — it scrolls internally
+   (overflow-y) instead of clipping off the bottom edge; vertical spacing tightened a touch for 3-option cards */
+.qcard { background: var(--surface); border: 2px solid var(--ink); border-radius: 1.4cqw; padding: 1.3cqw 2cqw; width: 44cqw; display: grid; gap: .5cqw; max-height: calc(100% - 24px); overflow-y: auto; }
+.qcard .e { font-family: var(--mono); font-size: 1.7cqw; letter-spacing: .1em; text-transform: uppercase; color: var(--heavy); }
+.qcard .q { font-family: var(--display); font-size: 3.1cqw; font-weight: 700; line-height: 1.12; }
+.qcard .h { font-size: 1.8cqw; color: var(--muted); }
+.qbtns { display: none; gap: .8cqw; flex-wrap: wrap; }
+.stage.asking .ov-question.live .qbtns { display: flex; }
+.qbtns .btn { font-size: 1.8cqw; padding: .55cqw 1.2cqw; }
+.qans { color: var(--ink); font-size: 1.9cqw; }
+.qans:empty { display: none; }
+/* v5.4: after an answer the options fold away and Continue ▶ stands out — playback auto-resumes in 2.5 s */
+.qcard.answered .qbtns { display: none; }
+/* v5.4 UX: option buttons render in uniform neutral text before the guess — even if a storyboard label still
+   carried markup, nothing inside a .qbtns button may take the accent colour (the engine also escapes labels) */
+.qcard .qbtns .btn :is(b, strong, .red, .num) { color: inherit; font-weight: inherit; }
+.qrow { display: flex; gap: .9cqw; justify-content: flex-end; }
+.qcard.answered .qrow .qcont { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+/* v5.4 UX: crisp hover/focus on the checkpoint option & action buttons (Skip/Continue too, and the bench copy):
+   an ~11% accent-tinted background + accent border + 1px lift, 120ms — the vars swap, so both themes get it */
+.qbtns .btn, .qrow .btn, .bench-opts .btn { transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, transform 120ms ease; }
+.qbtns .btn:hover, .qbtns .btn:focus-visible,
+.qrow .btn:hover, .qrow .btn:focus-visible,
+.bench-opts .btn:hover, .bench-opts .btn:focus-visible {
+  background: color-mix(in srgb, var(--g0) 11%, var(--surface));
+  border-color: var(--g0); color: var(--ink); cursor: pointer; transform: translateY(-1px);
+}
+/* v5.5 UX: correct/wrong styling appears only AFTER a click (the picked option, plus the right one when the
+   pick is wrong) — before that all options are neutral; the tinted background makes the highlight unmistakable
+   and these rules sit after the hover rules, so they win the equal-specificity tie */
+.qbtns .btn.good { border-color: var(--g1); color: var(--g1); background: color-mix(in srgb, var(--g1) 14%, var(--surface)); }
+.qbtns .btn.bad { border-color: var(--cut); color: var(--cut); background: color-mix(in srgb, var(--cut) 12%, var(--surface)); }
+.thumbs { display: flex; gap: 2cqw; }
+.thumb { background: var(--surface); border: 1px solid var(--line); border-radius: 1.2cqw; padding: 1cqw; display: grid; gap: .4cqw; justify-items: center; width: 22cqw; position: relative; }
+.thumb svg { width: 100%; height: auto; display: block; }
+.thumb .c { font-family: var(--mono); font-size: 1.75cqw; font-weight: 500; white-space: nowrap; }
+.thumb.best { border: 2px solid var(--g1); }
+.thumb .ok { position: absolute; top: -1.6cqw; right: -1.2cqw; background: var(--g1); color: #fff; font-weight: 700; font-size: 1.7cqw; border-radius: 99px; padding: .3cqw 1cqw; }
+
+.counter { display: grid; justify-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 1.2cqw; padding: .9cqw 1.6cqw; min-width: 15cqw; }
+.counter .l, .balance .l { font-family: var(--mono); font-size: 1.6cqw; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.counter .v { font-family: var(--mono); font-size: 6.2cqw; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
+.counter.bad .v { color: var(--cut); }
+.counter.good .v { color: var(--g1); }
+.balance { display: grid; gap: .8cqw; background: var(--surface); border: 1px solid var(--line); border-radius: 1.2cqw; padding: 1.2cqw 1.6cqw; width: 19cqw; }
+.bars { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 1.6cqw; height: 15cqw; align-items: end; }
+.bar { background: var(--g0); border-radius: .5cqw .5cqw 0 0; height: 0; display: flex; justify-content: center; align-items: flex-start; color: #fff; font-family: var(--mono); font-size: 2cqw; padding-top: .3cqw; }
+.bar.c1 { background: var(--g1); } .bar.c2 { background: var(--g2); } .bar.c3 { background: var(--g3); }
+.cap { position: absolute; left: -.6cqw; right: -.6cqw; height: 0; border-top: .3cqw dashed var(--cut); opacity: 0; }
+.cap span { position: absolute; right: 0; top: -2.6cqw; font-family: var(--mono); font-size: 1.5cqw; color: var(--cut); }
+.verdict { font-weight: 700; font-size: 1.9cqw; min-height: 1.2em; }
+.verdict.no { color: var(--cut); }
+.verdict.yes { color: var(--g1); }
+.banner { position: absolute; left: 2cqw; top: 2cqw; display: none; gap: 1cqw; align-items: center; pointer-events: auto; font-size: 1.9cqw; }
+.stage.free .banner { display: flex; }
+.banner b { font-family: var(--display); font-size: 2.6cqw; }
+
+/* svg pieces */
+.node rect { transition: fill .45s, stroke .45s; }
+.g0 rect { fill: var(--g0); stroke: var(--g0); }
+.g1 rect { fill: var(--g1); stroke: var(--g1); }
+.g2 rect { fill: var(--g2); stroke: var(--g2); }
+.g3 rect { fill: var(--g3); stroke: var(--g3); }
+.nu rect { fill: var(--unplaced); stroke: var(--unplaced); }
+.ncell rect { fill: var(--surface); stroke: var(--copper); stroke-width: 3; }
+.node text { fill: #fff; font-family: var(--body); font-weight: 700; font-size: 21px; text-anchor: middle; dominant-baseline: central; }
+.ncell text { fill: var(--ink); }
+.node { cursor: pointer; }
+.node:focus-visible rect { stroke: var(--ink); stroke-width: 4; }
+.main { stroke: var(--edge); stroke-linecap: round; transition: stroke .35s; }
+.wire { stroke: var(--copper); stroke-width: 2.2; stroke-linecap: round; }
+.edge.cut .main { stroke: var(--cut); stroke-dasharray: 10 7; }
+.edge.heavy .main { stroke: var(--heavy); }
+.edge.pulse .main { animation: lesson-pulse 1s ease-in-out 2; }
+@keyframes lesson-pulse { 50% { stroke-width: 12; } }
+.wl rect { fill: var(--stage); stroke: var(--line); transition: fill .3s, stroke .3s; }
+.wl text { fill: var(--ink); font-family: var(--mono); font-size: 16px; font-weight: 500; text-anchor: middle; dominant-baseline: central; }
+.edge.cut .wl rect { stroke: var(--cut); }
+.edge.flash .wl rect { fill: var(--mark); stroke: var(--heavy); }
+.chipbody { fill: none; stroke: var(--copper); stroke-width: 3; }
+.pin { fill: var(--copper); }
+.divider { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 8 8; }
+.tint0 { fill: var(--tint0); }
+.tint1 { fill: var(--tint1); }
+
+/* captions */
+.captions { padding: 14px 18px; border-top: 1px solid var(--line); min-height: 3.6em; font-size: 19px; line-height: 1.45; }
+.captions span { color: var(--unsaid); transition: color .15s; }
+.captions span.said { color: var(--said); }
+.player.nocc .captions { display: none; }
+
+/* transport */
+.transport { display: grid; grid-template-columns: auto 1fr auto; gap: 10px 14px; align-items: center; padding: 12px 16px 14px; border-top: 1px solid var(--line); }
+.play { width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--ink); color: var(--bg); font-size: 18px; cursor: pointer; display: grid; place-items: center; }
+.scrub { display: grid; gap: 4px; min-width: 0; }
+.scrub input { width: 100%; accent-color: var(--g0); }
+.time { font-family: var(--mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.opts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button, .tbtn { font-family: var(--mono); font-size: 13px; padding: 6px 9px; border: 0; background: var(--surface); color: var(--ink); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.tbtn { border: 1px solid var(--line); border-radius: 8px; }
+.tbtn[aria-pressed="false"] { color: var(--muted); text-decoration: line-through; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--g0); outline-offset: 2px; }
+@media (max-width: 620px) {
+  .transport { grid-template-columns: auto 1fr; }
+  .opts { grid-column: 1 / -1; justify-content: flex-start; }
+  .captions { font-size: 16px; }
+}
+
+/* chapters + bench */
+.chapters { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.chapters button { width: 100%; display: grid; grid-template-columns: 4.5em 1fr; gap: 10px; text-align: left; background: none; border: 0; border-left: 3px solid var(--line); padding: 6px 12px; font: inherit; color: var(--muted); cursor: pointer; }
+.chapters button .ts { font-family: var(--mono); font-size: 14px; font-variant-numeric: tabular-nums; }
+.chapters button[aria-current="true"] { border-left-color: var(--g0); color: var(--ink); font-weight: 600; }
+.cols { display: grid; grid-template-columns: 1fr 1.25fr; gap: 22px; align-items: start; }
+@media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+h2 { font-family: var(--display); font-size: 24px; margin: 0 0 8px; }
+.bench { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: grid; gap: 14px; min-width: 0; }
+.bench.pulse { animation: lesson-benchin 1.2s ease 2; }
+@keyframes lesson-benchin { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--g0) 35%, transparent); } }
+.bench p { margin: 0; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.btn { font: 600 15px var(--body); padding: 8px 14px; border-radius: 9px; border: 1px solid var(--ink); background: var(--surface); color: var(--ink); cursor: pointer; }
+.btn.primary { background: var(--ink); color: var(--bg); }
+.seedbox { width: 5.5em; font: 500 15px var(--mono); padding: 7px 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.feedback { border-left: 3px solid var(--g1); padding: 4px 0 4px 12px; }
+.feedback:empty { display: none; }
+.readout { font-family: var(--mono); font-size: 14.5px; background: var(--bg); border-radius: 8px; padding: 10px 12px; font-variant-numeric: tabular-nums; }
+.note { font-size: 14px; color: var(--muted); max-width: 70ch; }
+.ok { color: var(--g1); font-weight: 700; } .no { color: var(--cut); font-weight: 700; }
+.norec .node rect, .norec .main, .norec .wl rect { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .node rect, .main, .wl rect, .captions span { transition: none !important; }
+  .edge.pulse .main, .bench.pulse { animation: none; }
+}
+
+/* ---------- floorplan scene (B*-tree + floor of blocks) ----------
+   Block colours come from the lab (one fixed colour per block id, the course's paper palette) and are set inline.
+   Tree links: left child = solid ("next door"), right child = dashed ("upstairs"). The skyline is amber. */
+:root { --sky: #d97706; --waste: rgba(220, 38, 38, 0.10); --over: rgba(220, 38, 38, 0.13); --gridline: #e3e8e4; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sky: #fbbf24; --waste: rgba(248, 113, 113, 0.14); --over: rgba(248, 113, 113, 0.16); --gridline: #1f2a26; } }
+:root[data-theme="dark"] { --sky: #fbbf24; --waste: rgba(248, 113, 113, 0.14); --over: rgba(248, 113, 113, 0.16); --gridline: #1f2a26; }
+.fp-gridlines line { stroke: var(--gridline); stroke-width: 1; }
+.fp-outline { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 9 6; opacity: .55; }
+.fp-outline-lab { font-family: var(--mono); font-size: 14px; fill: var(--muted); text-anchor: end; }
+.fp-floorline { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.fp-axis text { font-family: var(--mono); font-size: 12.5px; fill: var(--muted); text-anchor: middle; dominant-baseline: central; }
+.fp-axis .fp-axis-y { text-anchor: end; }
+.fp-overzone { fill: url(#fp-over); stroke: none; transition: opacity .3s; }
+.fp-over-line { stroke: var(--cut); stroke-width: 2.4; opacity: .55; }
+.fp-hatch-bg { fill: var(--waste); }
+.fp-hatch-line { stroke: var(--cut); stroke-width: 2; opacity: .35; }
+.fp-waste { fill: url(#fp-hatch); }
+.fpb rect { stroke-width: 2; fill-opacity: .92; }
+.fpb .fp-bid { fill: #fff; font-family: var(--body); font-weight: 700; font-size: 21px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.fpb .fp-dim { fill: #fff; font-family: var(--mono); font-size: 12.5px; text-anchor: middle; dominant-baseline: central; opacity: .9; pointer-events: none; }
+.fpb.out rect { stroke: var(--cut); stroke-width: 4; stroke-dasharray: 7 4; }
+.fpb.hl rect, .fpn.hl circle:not(.fp-ring) { stroke: var(--ink); stroke-width: 4; }
+.fp-sky { fill: none; stroke: var(--sky); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.fp-bbox { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 10 6; }
+.fp-bboxlab rect { fill: var(--surface); stroke: var(--ink); stroke-width: 1.5; }
+.fp-bboxlab text { font-family: var(--mono); font-size: 15px; font-weight: 500; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+.fp-coords circle { fill: var(--ink); }
+.fp-coords text { font-family: var(--mono); font-size: 13px; font-weight: 500; fill: var(--ink); paint-order: stroke; stroke: var(--stage); stroke-width: 4px; }
+.fp-edge { stroke: var(--edge); stroke-width: 3; stroke-linecap: round; }
+.fp-edge.right { stroke-dasharray: 8 6; }
+.fpn circle { stroke-width: 3; }
+.fpn .fp-ring { fill: none; stroke: var(--ink); stroke-width: 3; opacity: 0; }
+.fpn.hl .fp-ring { opacity: 1; }
+.fpn text { font-family: var(--body); font-weight: 700; font-size: 20px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.fpk { cursor: pointer; }
+.fpk:focus-visible { outline: none; }
+.fpk:focus-visible rect, .fpk:focus-visible circle:not(.fp-ring) { stroke: var(--ink); stroke-width: 4; }
+.fp-badges circle { fill: var(--ink); }
+.fp-badges text { fill: var(--bg); font-family: var(--mono); font-size: 12.5px; font-weight: 500; text-anchor: middle; dominant-baseline: central; }
+.fp-link rect { fill: var(--surface); stroke: var(--line); }
+.fp-link text { font-family: var(--body); font-size: 13px; font-weight: 600; fill: var(--muted); text-anchor: middle; dominant-baseline: central; }
+.fp-legal { font-family: var(--body); font-weight: 700; font-size: 1.9cqw; background: var(--surface); border: 2px solid var(--line); border-radius: .9cqw; padding: .4cqw 1.1cqw; white-space: nowrap; }
+.fp-legal.yes { color: var(--g1); border-color: var(--g1); }
+.fp-legal.no { color: var(--cut); border-color: var(--cut); }
+.fp-counter { min-width: 17cqw; }
+.fp-thumb svg { max-height: 16cqw; }
+.fp-ops .btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.norec .fp-overzone { transition: none !important; }
+
+/* ---------- placement scene (v5) ---------- */
+.pl-chip { fill: var(--tint0); stroke: none; }
+.pl-gridlines line { stroke: var(--line); stroke-width: 1; opacity: .55; }
+/* v5.1 heat grid: the GCell lattice and one tile per GCell, painted from the deposit replay */
+.pl-glines line { stroke: var(--heavy); stroke-width: 1.4; stroke-dasharray: 6 4; opacity: .6; }
+.pl-tile { stroke: none; }
+.pl-tilering { fill: none; stroke: var(--ink); stroke-width: 3; opacity: 0; }
+.pl-tilering.hl { opacity: 1; }
+.pl-wall { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 10 6; opacity: .5; transition: stroke .15s, opacity .15s; }
+.pl-wall.hit { stroke: var(--cut); opacity: 1; }
+.pl-axis text { font-family: var(--mono); font-size: 12px; fill: var(--muted); text-anchor: middle; dominant-baseline: central; }
+.pl-axis .pl-axis-y { text-anchor: end; }
+.pl-net rect { fill: var(--edge); fill-opacity: .05; stroke: var(--edge); stroke-width: 1.6; }
+.pl-net line { stroke: var(--copper); stroke-width: 2.4; stroke-linecap: round; opacity: .8; }
+.pl-net text { font-family: var(--mono); font-size: 13px; font-weight: 500; fill: var(--ink); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--stage); stroke-width: 4px; }
+.pl-net.hot rect { stroke: var(--heavy); stroke-width: 2.6; fill: var(--heavy); fill-opacity: .08; }
+.pl-trial { fill: none; stroke: var(--heavy); stroke-width: 2; stroke-dasharray: 6 5; }
+.plk { cursor: grab; outline: none; touch-action: none; }
+.plk rect { stroke: var(--surface); stroke-width: 1.5; }
+.plk text, .pl-ghost text { fill: #fff; font-family: var(--body); font-weight: 700; font-size: 16px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.plk .pl-ring { fill: none; stroke: var(--ink); stroke-width: 2.5; opacity: 0; }
+.plk.hl .pl-ring, .plk:focus-visible .pl-ring { opacity: 1; }
+.plk.pad rect:not(.pl-ring) { stroke: var(--ink); stroke-width: 2.5; }
+.pl-ghost rect { fill: var(--heavy); fill-opacity: .35; stroke: var(--heavy); stroke-width: 2; stroke-dasharray: 5 4; }
+.pl-ghost.bad rect { fill: var(--cut); stroke: var(--cut); }
+.pl-ghost text { fill: var(--ink); }
+.pl-bestpos rect { fill: none; stroke-width: 2.2; stroke-dasharray: 4 4; }
+.pl-thermo .tube { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+.pl-thermo text { font-family: var(--mono); font-size: 13px; fill: var(--muted); text-anchor: middle; }
+.pl-thermo text.v { font-size: 14px; font-weight: 500; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.pl-card text { font-family: var(--body); font-size: 18px; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.pl-card .delta { font-family: var(--mono); font-size: 21px; font-weight: 500; }
+.pl-card .delta.worse, .pl-card .verdict.no { fill: var(--cut); }
+.pl-card .delta.better, .pl-card .verdict.yes { fill: var(--g1); }
+.pl-card .delta.free, .pl-card .verdict.free { fill: var(--muted); }
+.pl-card .verdict { font-weight: 700; font-size: 22px; text-anchor: end; }
+.pl-dice .track { fill: var(--line); fill-opacity: .55; stroke: var(--edge); stroke-width: 1.2; }
+.pl-dice .pfill { fill: var(--g1); opacity: .75; }
+.pl-dice .pfill.sure { opacity: .3; }
+.pl-dice text { font-family: var(--body); font-size: 15.5px; fill: var(--muted); }
+.pl-dice text.u { font-family: var(--mono); font-size: 13.5px; text-anchor: middle; fill: var(--ink); }
+.pl-dice .marker line { stroke: var(--ink); stroke-width: 2.5; }
+.pl-dice .marker circle { fill: var(--ink); stroke: var(--surface); stroke-width: 2; }
+.pl-dice .marker.yes circle { fill: var(--g1); } .pl-dice .marker.no circle { fill: var(--cut); }
+.pl-tally text { font-family: var(--body); font-size: 17px; font-weight: 600; fill: var(--ink); font-variant-numeric: tabular-nums; white-space: pre; }
+.pl-tally text.kinds { font-size: 15px; font-weight: 400; fill: var(--muted); }
+.pl-chart .axis, .pl-spread .axis { stroke: var(--edge); stroke-width: 1.5; }
+.pl-chart .cur { fill: none; stroke: var(--g0); stroke-width: 2.4; stroke-linejoin: round; }
+.pl-chart .best { fill: none; stroke: var(--g1); stroke-width: 2; stroke-dasharray: 5 4; }
+.pl-chart .dot { fill: var(--g0); stroke: var(--surface); stroke-width: 2; }
+.pl-chart .startline { stroke: var(--edge); stroke-width: 1; stroke-dasharray: 3 5; }
+.pl-chart text, .pl-spread text { font-family: var(--mono); font-size: 12.5px; fill: var(--muted); }
+.pl-chart .tick { text-anchor: end; dominant-baseline: central; }
+.pl-chart .tick.x, .pl-spread .tick.x { text-anchor: start; dominant-baseline: auto; }
+.pl-chart .tick.x.end { text-anchor: end; } .pl-spread .tick.x.mid { text-anchor: middle; }
+.pl-chart .lab.start { text-anchor: end; }
+.pl-chart .lab.bestl { fill: var(--g1); font-weight: 500; }
+.pl-spread .d { fill: var(--edge); }
+.pl-spread .d.hot { fill: var(--heavy); stroke: var(--surface); stroke-width: 1.5; }
+.pl-spread .median { stroke: var(--g0); stroke-width: 2; stroke-dasharray: 5 4; }
+.pl-spread .lab.med { fill: var(--g0); }
+.pl-spread .lab.hot { fill: var(--heavy); font-weight: 500; font-size: 13.5px; paint-order: stroke; stroke: var(--stage); stroke-width: 4px; }
+.pl-spread .lab.endl { text-anchor: end; }
+.pl-spread .lead { stroke: var(--heavy); stroke-width: 1.2; }
+.pl-spread .scap { font-family: var(--body); font-size: 15px; fill: var(--ink); }
+.pl-counter { min-width: 17cqw; }
+.pl-ops label { display: inline-flex; gap: 6px; align-items: center; font-size: 14.5px; }
+.pl-seed { width: 5.5em; font: inherit; padding: 5px 7px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.pl-thumb svg { width: 11cqw; }
+.pl-piles rect { fill: none; stroke: var(--cut); stroke-width: 3; }
+.pl-piles circle { fill: var(--cut); stroke: var(--surface); stroke-width: 2; }
+.pl-piles text { fill: #fff; font-family: var(--mono); font-weight: 500; font-size: 13px; text-anchor: middle; dominant-baseline: central; }
+.pl-land .ground { fill: var(--tint1); stroke: none; }
+.pl-land .line { fill: none; stroke: var(--g1); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pl-land .ball { fill: var(--heavy); stroke: var(--surface); stroke-width: 2.5; }
+.pl-land .lab { font-family: var(--body); font-size: 15.5px; font-weight: 600; fill: var(--ink); text-anchor: middle; }
+
+/* ---------- inside the all-parts player ---------- */
+html.embedded body { background: transparent; padding: 0; margin: 0; }
+html.embedded .wrap { padding: 14px 16px 6px; }   /* v5.4: clean padding when framed by the player (was 0) */
+/* v5.4: the part-title header is a surface card in BOTH themes, so dark mode keeps a readable heading on a
+   dark surface instead of pale text on the transparent (white-default) canvas */
+html.embedded .wrap > header { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+html.embedded .wrap > header .eyebrow { display: none; }
+html.embedded .wrap > header h1 { font-size: clamp(20px, 2.6vw, 28px); margin-top: 0; }
+
+/* ---------- subtitles menu ---------- */
+.subsel { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.subsel select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 5px 6px; }
+.captions:lang(zh) { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif; letter-spacing: .02em; }
+
+/* ---------- sounds button ---------- */
+.sbtn { font-family: var(--mono); font-size: 13px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.sbtn[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.sbtn[aria-pressed="false"] { color: var(--muted); }
+.opts { flex-wrap: wrap; }
+
+</style>
+</head>
+<body>
+<div id="lesson-root"></div>
+<audio id="lesson-audio" preload="metadata" src="lesson-en.m4a"></audio>
+<script src="../lesson-engine.js"></script>
+<script>
+LessonEngine.mount({"sb": {"scene": "graph", "graph": {"nodes": ["00", "10", "20", "30", "01", "11", "21", "31"], "edges": [["00", "10", 2], ["10", "20", 2], ["20", "30", 2], ["01", "11", 2], ["11", "21", 2], ["21", "31", 2], ["00", "01", 2], ["10", "11", 2], ["20", "21", 2], ["30", "31", 2]], "groups": 2, "cap": 4}, "poses": {"base": {"00": [230, 375], "10": [385, 375], "20": [540, 375], "30": [695, 375], "01": [230, 215], "11": [385, 215], "21": [540, 215], "31": [695, 215]}}, "splits": {"all": "00,10,20,30,01,11,21,31"}, "chip": {"x": 150, "y": 150, "w": 620, "h": 300}, "cameras": {"grid": [462, 295, 680]}, "initial": {"pose": "base", "split": "00,10,20,30,01,11,21,31", "shape": "node", "wires": false, "dim": 1}, "bench": {}, "claims": [{"split": "all", "cut": 0}], "pausing": {"between": 0.55, "scene": 0.9, "question": 1.3, "tail": 2.0}, "strings": {"en": {"graph": "GCell graph", "cell": "GCell {n}: click to toggle visited", "clickHint": "Click a GCell on the stage to mark it visited (or unmark it).", "noSplitNoDeal": "No marks yet. Click a GCell on the stage to toggle it.", "noSplit": "No marks yet. Click a GCell.", "backMsg": "Back in the lesson. Click a GCell to try again.", "yourSplit": "Your marks", "cut": "frontier edges", "sides": "visited | unvisited", "cutsize": "frontier", "perSide": "per colour", "legal": "all marked", "notLegal": "unmarked remain", "verdictYes": "all marked", "verdictNo": "marks missing", "toPlace": "unmarked: {list}", "paused": "Paused — try it, then press play", "turn": "Your turn"}}, "pageTitle": {"en": "Lesson 06 · Part 1 — From patterns to maze", "fr": "Leçon 06 · Partie 1 — Des motifs au labyrinthe"}, "eyebrow": {"en": "Global routing · Lesson 06 · Part 1 of 3", "fr": "Routage global · Leçon 06 · Partie 1 sur 3"}, "title": {"en": "Patterns overflow", "fr": "Les motifs débordent"}, "lede": {"en": "The graph moves in time with the voice. Pause whenever you like, and click GCells to mark them visited.", "fr": "Le graphe bouge au rythme de la voix. Mettez en pause quand vous voulez, cliquez sur les GCells pour les marquer."}, "note": {"en": "Bridge from Lesson 05 (L/Z pattern routing).", "fr": "Pont depuis la leçon 05 (routage par motifs L/Z)."}, "anchors": {"welcome": {"slide": 1, "en": "Welcome", "fr": "Bienvenue"}, "blind": {"slide": 1, "en": "blind", "fr": "aveugles"}, "gcells": {"slide": 2, "en": "GCells", "fr": "GCells"}, "capacity": {"slide": 2, "en": "capacity", "fr": "capacité"}, "spread": {"slide": 3, "en": "spread", "fr": "étalée"}, "corridors": {"slide": 4, "en": "corridors", "fr": "couloirs"}, "usage": {"slide": 4, "en": "usage", "fr": "usage"}, "red": {"slide": 4, "en": "red", "fr": "rouge"}, "three": {"slide": 5, "en": "three", "fr": "trois"}, "saturated": {"slide": 6, "en": "saturated", "fr": "saturée"}, "maze": {"slide": 6, "en": "maze", "fr": "labyrinthe"}}, "pauses": [{"after": "@gcells", "sec": 1.0}, {"after": "@corridors", "sec": 1.0}, {"after": "@usage", "sec": 0.8}], "timeline": [{"at": "@gcells", "wires": true}, {"at": "@usage", "dim": 0.12}], "show": [{"show": "labels", "from": "start", "to": "end", "stagger": 0.25}, {"show": "chip", "from": "@gcells", "to": "end"}, {"show": "weights", "from": "@gcells", "to": "end"}, {"show": "heavy", "from": "@corridors", "to": "@usage+2.5", "edges": ["00-10", "10-20"]}, {"show": "pulse", "from": "@usage", "to": "@three+1.5", "edges": ["10-20"]}], "overlays": [{"from": "start+0.2", "to": "@gcells", "x": 4, "y": 6, "type": "headline", "text": {"en": "L and Z patterns are **blind** to congestion", "fr": "Les motifs L et Z sont **aveugles** à la congestion"}}, {"from": "@gcells", "to": "@capacity+2.2", "x": 4, "y": 6, "type": "term", "text": {"en": "GCell graph", "fr": "Graphe de GCells"}, "sub": {"en": "4×2 GCells, ten edges, capacity two each", "fr": "4×2 GCells, dix arêtes, capacité deux chacune"}}, {"from": "@capacity", "to": "@corridors", "x": 66, "y": 8, "type": "tag", "text": {"en": "capacity ##2## per edge", "fr": "capacité ##2## par arête"}}, {"from": "@spread", "to": "@corridors", "x": 4, "y": 6, "type": "headline", "text": {"en": "Spread placement: six terminals", "fr": "Placement étalé : six bornes"}}, {"from": "@corridors", "to": "@usage+1", "x": 4, "y": 16, "type": "tag", "text": {"en": "L-route A–B along the bottom row", "fr": "Route L de A–B le long de la rangée basse"}}, {"from": "@usage", "to": "@red+1", "x": 40, "y": 76, "type": "tag", "text": {"en": "!!3/2!! overflow on 1,0–2,0", "fr": "!!3/2!! débordement sur 1,0–2,0"}}, {"from": "@three+0.3", "to": "@saturated", "x": 4, "y": 28, "type": "compare", "rows": [{"tone": "bad", "label": {"en": "L-HV total", "fr": "Total L-HV"}, "value": "##3##", "note": {"en": "max 2 · 2 edges", "fr": "max 2 · 2 arêtes"}}, {"tone": "good", "label": {"en": "L-VH total", "fr": "Total L-VH"}, "value": "##1##", "note": {"en": "max 1", "fr": "max 1"}}, {"tone": "good", "label": {"en": "maze total (preview)", "fr": "Total labyrinthe (aperçu)"}, "value": "##2##", "note": {"en": "part 2", "fr": "partie 2"}}]}, {"from": "@usage", "to": "@red+0.6", "x": 32, "y": 20, "type": "question", "q": 0}, {"from": "@saturated", "to": "end", "x": 32, "y": 20, "type": "question"}], "questions": [{"at": "@usage", "text": {"en": "Edge 1,0–2,0 carries usage 3 over capacity 2. This is called…", "fr": "L'arête 1,0–2,0 a un usage de 3 pour une capacité de 2. On appelle ça…"}, "hint": {"en": "The metric name from the overflow lesson.", "fr": "Le nom de la métrique de la leçon sur le débordement."}, "options": [{"label": {"en": "Overflow", "fr": "Débordement"}, "correct": true, "reply": {"en": "**Overflow** — usage beyond capacity.", "fr": "**Débordement** — usage au-delà de la capacité."}}, {"label": {"en": "Underflow", "fr": "Sous-remplissage"}, "reply": {"en": "Underflow would be spare capacity.", "fr": "Le sous-remplissage, ce serait de la capacité libre."}}, {"label": {"en": "Balance", "fr": "Équilibre"}, "reply": {"en": "Balance is about split sizes, not edges.", "fr": "L'équilibre concerne les tailles de coupe."}}]}], "question": {"at": "@saturated", "text": {"en": "A saturated edge has usage above capacity. What does the maze router do with it?", "fr": "Une arête saturée a un usage supérieur à la capacité. Que fait le routeur labyrinthe ?"}, "hint": {"en": "Think about the search rule you are about to see.", "fr": "Pensez à la règle de recherche que vous allez voir."}, "options": [{"label": {"en": "Cross it at a penalty", "fr": "La traverser avec une pénalité"}, "reply": {"en": "That is the legacy soft-penalty engine — ours never crosses a full edge.", "fr": "C'est l'ancien moteur à pénalité douce — le nôtre ne traverse jamais une arête pleine."}}, {"label": {"en": "Skip it entirely", "fr": "L'ignorer totalement"}, "correct": true, "reply": {"en": "**Skip it.** usage ≥ capacity means the edge is never expanded.", "fr": "**On l'ignore.** usage ≥ capacité : l'arête n'est jamais empruntée."}}, {"label": {"en": "Ignore usage completely", "fr": "Ignorer l'usage"}, "reply": {"en": "No — usage is exactly what the maze reads.", "fr": "Non — l'usage est exactement ce que lit le labyrinthe."}}]}, "chapters": [{"at": "start", "title": {"en": "Patterns overflow", "fr": "Les motifs débordent"}}, {"at": "@gcells", "title": {"en": "The GCell graph", "fr": "Le graphe de GCells"}}, {"at": "@spread", "title": {"en": "Spread placement", "fr": "Placement étalé"}}, {"at": "@corridors", "title": {"en": "Shared corridors", "fr": "Couloirs partagés"}}, {"at": "@three", "title": {"en": "Overflow totals", "fr": "Totaux de débordement"}}, {"at": "@saturated", "title": {"en": "The question", "fr": "La question"}}], "part": 1, "slides": [1, 6]}, "timing": {"lang": "en", "slides": [1, 6], "source": "edge-tts", "voice": "en-US-AndrewMultilingualNeural", "rate": "-4%", "words": "exact", "duration": 107.408, "sentences": [{"slide": 1, "text": "Welcome back from the pattern routing lessons.", "start": 0.091, "end": 2.279, "pause_after": 0.55, "words": [{"w": "Welcome", "t": 0.091}, {"w": "back", "t": 0.378}, {"w": "from", "t": 0.69}, {"w": "the", "t": 0.833}, {"w": "pattern", "t": 0.924}, {"w": "routing", "t": 1.341}, {"w": "lessons", "t": 1.68}]}, {"slide": 1, "text": "L-shape and Z-shape routes are fast, but they are blind to congestion.", "start": 3.318, "end": 7.941, "pause_after": 0.55, "words": [{"w": "L-shape", "t": 3.318}, {"w": "and", "t": 3.917}, {"w": "Z-shape", "t": 4.047}, {"w": "routes", "t": 4.646}, {"w": "are", "t": 5.024}, {"w": "fast", "t": 5.193}, {"w": "but", "t": 6.222}, {"w": "they", "t": 6.313}, {"w": "are", "t": 6.417}, {"w": "blind", "t": 6.534}, {"w": "to", "t": 7.12}, {"w": "congestion", "t": 7.237}]}, {"slide": 1, "text": "On this tiny chip, several nets can pile onto the same GCell edge.", "start": 8.967, "end": 13.967, "pause_after": 0.55, "words": [{"w": "On", "t": 8.967}, {"w": "this", "t": 9.084}, {"w": "tiny", "t": 9.28}, {"w": "chip", "t": 9.696}, {"w": "several", "t": 10.478}, {"w": "nets", "t": 10.894}, {"w": "can", "t": 11.142}, {"w": "pile", "t": 11.285}, {"w": "onto", "t": 12.014}, {"w": "the", "t": 12.209}, {"w": "same", "t": 12.301}, {"w": "GCell", "t": 12.912}, {"w": "edge", "t": 13.537}]}, {"slide": 1, "text": "When that happens, the pattern router overflows the edge.", "start": 15.015, "end": 18.843, "pause_after": 1.4500000000000002, "words": [{"w": "When", "t": 15.015}, {"w": "that", "t": 15.08}, {"w": "happens", "t": 15.237}, {"w": "the", "t": 16.161}, {"w": "pattern", "t": 16.278}, {"w": "router", "t": 16.786}, {"w": "overflows", "t": 17.437}, {"w": "the", "t": 18.179}, {"w": "edge", "t": 18.283}]}, {"slide": 2, "text": "Global routing works on a coarse grid of GCells.", "start": 20.772, "end": 24.079, "pause_after": 1.0, "words": [{"w": "Global", "t": 20.772}, {"w": "routing", "t": 21.215}, {"w": "works", "t": 21.593}, {"w": "on", "t": 22.074}, {"w": "a", "t": 22.178}, {"w": "coarse", "t": 22.27}, {"w": "grid", "t": 22.712}, {"w": "of", "t": 23.116}, {"w": "GCells", "t": 23.194}]}, {"slide": 2, "text": "Our toy chip is twelve by eight units, cut into four by two GCells.", "start": 25.551, "end": 30.343, "pause_after": 0.55, "words": [{"w": "Our", "t": 25.551}, {"w": "toy", "t": 25.694}, {"w": "chip", "t": 25.929}, {"w": "is", "t": 26.358}, {"w": "twelve", "t": 26.476}, {"w": "by", "t": 26.892}, {"w": "eight", "t": 27.127}, {"w": "units", "t": 27.335}, {"w": "cut", "t": 28.129}, {"w": "into", "t": 28.312}, {"w": "four", "t": 28.494}, {"w": "by", "t": 29.002}, {"w": "two", "t": 29.158}, {"w": "GCells", "t": 29.444}]}, {"slide": 2, "text": "Neighbouring GCells share an edge, and every edge has a capacity of two.", "start": 31.381, "end": 36.212, "pause_after": 0.55, "words": [{"w": "Neighbouring", "t": 31.381}, {"w": "GCells", "t": 31.824}, {"w": "share", "t": 32.644}, {"w": "an", "t": 32.996}, {"w": "edge", "t": 33.087}, {"w": "and", "t": 33.985}, {"w": "every", "t": 34.207}, {"w": "edge", "t": 34.571}, {"w": "has", "t": 34.871}, {"w": "a", "t": 35.001}, {"w": "capacity", "t": 35.053}, {"w": "of", "t": 35.743}, {"w": "two", "t": 35.821}]}, {"slide": 2, "text": "Ten edges in total.", "start": 37.248, "end": 38.589, "pause_after": 1.4500000000000002, "words": [{"w": "Ten", "t": 37.248}, {"w": "edges", "t": 37.639}, {"w": "in", "t": 38.029}, {"w": "total", "t": 38.147}]}, {"slide": 3, "text": "Six cells sit on the spread placement.", "start": 40.57, "end": 42.914, "pause_after": 0.55, "words": [{"w": "Six", "t": 40.57}, {"w": "cells", "t": 40.844}, {"w": "sit", "t": 41.325}, {"w": "on", "t": 41.898}, {"w": "the", "t": 42.016}, {"w": "spread", "t": 42.068}, {"w": "placement", "t": 42.354}]}, {"slide": 3, "text": "A and C are in the left column, B and D on the right, and E and F in the middle.", "start": 43.952, "end": 49.838, "pause_after": 0.55, "words": [{"w": "A", "t": 43.952}, {"w": "and", "t": 44.16}, {"w": "C", "t": 44.278}, {"w": "are", "t": 44.525}, {"w": "in", "t": 44.603}, {"w": "the", "t": 44.655}, {"w": "left", "t": 44.746}, {"w": "column", "t": 45.02}, {"w": "B", "t": 45.749}, {"w": "and", "t": 46.257}, {"w": "D", "t": 46.53}, {"w": "on", "t": 46.752}, {"w": "the", "t": 46.856}, {"w": "right", "t": 46.947}, {"w": "and", "t": 47.806}, {"w": "E", "t": 48.353}, {"w": "and", "t": 48.64}, {"w": "F", "t": 49.082}, {"w": "in", "t": 49.343}, {"w": "the", "t": 49.408}, {"w": "middle", "t": 49.473}]}, {"slide": 3, "text": "Each terminal lands in exactly one GCell, drawn here as a node of the graph.", "start": 50.873, "end": 56.68, "pause_after": 1.4500000000000002, "words": [{"w": "Each", "t": 50.873}, {"w": "terminal", "t": 51.081}, {"w": "lands", "t": 51.498}, {"w": "in", "t": 52.097}, {"w": "exactly", "t": 52.201}, {"w": "one", "t": 53.048}, {"w": "GCell", "t": 53.412}, {"w": "drawn", "t": 54.441}, {"w": "here", "t": 54.818}, {"w": "as", "t": 55.469}, {"w": "a", "t": 55.587}, {"w": "node", "t": 55.613}, {"w": "of", "t": 55.977}, {"w": "the", "t": 56.042}, {"w": "graph", "t": 56.121}]}, {"slide": 4, "text": "Routing net A to B with an L pattern runs straight along the bottom row.", "start": 58.587, "end": 63.184, "pause_after": 0.55, "words": [{"w": "Routing", "t": 58.587}, {"w": "net", "t": 58.9}, {"w": "A", "t": 59.277}, {"w": "to", "t": 59.577}, {"w": "B", "t": 59.72}, {"w": "with", "t": 60.019}, {"w": "an", "t": 60.176}, {"w": "L", "t": 60.319}, {"w": "pattern", "t": 60.553}, {"w": "runs", "t": 60.957}, {"w": "straight", "t": 61.23}, {"w": "along", "t": 61.933}, {"w": "the", "t": 62.324}, {"w": "bottom", "t": 62.415}, {"w": "row", "t": 62.858}]}, {"slide": 4, "text": "The four-pin net uses the same corridors again later.", "start": 64.214, "end": 67.404, "pause_after": 1.0, "words": [{"w": "The", "t": 64.214}, {"w": "four-pin", "t": 64.292}, {"w": "net", "t": 64.826}, {"w": "uses", "t": 65.152}, {"w": "the", "t": 65.568}, {"w": "same", "t": 65.672}, {"w": "corridors", "t": 66.141}, {"w": "again", "t": 66.675}, {"w": "later", "t": 67.027}]}, {"slide": 4, "text": "The middle bottom edge then carries usage three over capacity two.", "start": 68.886, "end": 73.131, "pause_after": 0.8, "words": [{"w": "The", "t": 68.886}, {"w": "middle", "t": 68.938}, {"w": "bottom", "t": 69.199}, {"w": "edge", "t": 69.511}, {"w": "then", "t": 70.058}, {"w": "carries", "t": 70.266}, {"w": "usage", "t": 70.67}, {"w": "three", "t": 71.217}, {"w": "over", "t": 71.894}, {"w": "capacity", "t": 72.141}, {"w": "two", "t": 72.753}]}, {"slide": 4, "text": "That is overflow, shown in red.", "start": 74.414, "end": 76.615, "pause_after": 1.4500000000000002, "words": [{"w": "That", "t": 74.414}, {"w": "is", "t": 74.531}, {"w": "overflow", "t": 74.701}, {"w": "shown", "t": 75.846}, {"w": "in", "t": 76.159}, {"w": "red", "t": 76.302}]}, {"slide": 5, "text": "Sequential L-HV routing of all six nets leaves total overflow three on the spread.", "start": 78.552, "end": 84.854, "pause_after": 0.55, "words": [{"w": "Sequential", "t": 78.552}, {"w": "L-HV", "t": 79.281}, {"w": "routing", "t": 79.776}, {"w": "of", "t": 80.505}, {"w": "all", "t": 80.74}, {"w": "six", "t": 81.013}, {"w": "nets", "t": 81.417}, {"w": "leaves", "t": 81.99}, {"w": "total", "t": 82.302}, {"w": "overflow", "t": 82.81}, {"w": "three", "t": 83.37}, {"w": "on", "t": 84.216}, {"w": "the", "t": 84.346}, {"w": "spread", "t": 84.425}]}, {"slide": 5, "text": "L-VH leaves one.", "start": 85.894, "end": 87.079, "pause_after": 0.55, "words": [{"w": "L-VH", "t": 85.894}, {"w": "leaves", "t": 86.389}, {"w": "one", "t": 86.715}]}, {"slide": 5, "text": "Patterns alone cannot fix a hot corridor, because they never look at live usage.", "start": 88.303, "end": 92.939, "pause_after": 1.4500000000000002, "words": [{"w": "Patterns", "t": 88.303}, {"w": "alone", "t": 88.655}, {"w": "cannot", "t": 89.097}, {"w": "fix", "t": 89.54}, {"w": "a", "t": 89.892}, {"w": "hot", "t": 89.918}, {"w": "corridor", "t": 90.282}, {"w": "because", "t": 91.09}, {"w": "they", "t": 91.402}, {"w": "never", "t": 91.48}, {"w": "look", "t": 91.793}, {"w": "at", "t": 91.975}, {"w": "live", "t": 92.053}, {"w": "usage", "t": 92.314}]}, {"slide": 6, "text": "So when a pattern route hits a saturated edge, what should the router do instead?", "start": 94.852, "end": 99.422, "pause_after": 1.3, "words": [{"w": "So", "t": 94.852}, {"w": "when", "t": 94.982}, {"w": "a", "t": 95.06}, {"w": "pattern", "t": 95.113}, {"w": "route", "t": 95.568}, {"w": "hits", "t": 95.907}, {"w": "a", "t": 96.154}, {"w": "saturated", "t": 96.206}, {"w": "edge", "t": 96.909}, {"w": "what", "t": 97.834}, {"w": "should", "t": 97.977}, {"w": "the", "t": 98.225}, {"w": "router", "t": 98.303}, {"w": "do", "t": 98.641}, {"w": "instead", "t": 98.85}]}, {"slide": 6, "text": "Hold that thought.", "start": 101.194, "end": 101.858, "pause_after": 0.55, "words": [{"w": "Hold", "t": 101.194}, {"w": "that", "t": 101.324}, {"w": "thought", "t": 101.468}]}, {"slide": 6, "text": "The maze router has an answer.", "start": 103.629, "end": 105.035, "pause_after": 2.0, "words": [{"w": "The", "t": 103.629}, {"w": "maze", "t": 103.694}, {"w": "router", "t": 103.981}, {"w": "has", "t": 104.28}, {"w": "an", "t": 104.463}, {"w": "answer", "t": 104.554}]}]}, "lang": "en", "storageKey": "gr06-lesson-speed"});
+</script>
+</body>
+</html>
