@@ -13,7 +13,9 @@ SKILL = Path.home() / ".vibe/skills/lesson-animator"
 
 
 def main() -> int:
-    pages = sorted((ROOT / "docs/lessons").glob("part-*/index.html"))
+    pages = sorted((ROOT / "docs/lessons").glob("part-*/index.html")) \
+        + sorted((ROOT / "docs/fr/lessons").glob("part-*/index.html")) \
+        + sorted((ROOT / "docs/zh/lessons").glob("part-*/index.html"))
     if not pages:
         print("no built lesson pages under docs/lessons/part-*/index.html")
         return 1

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh" data-lang="zh" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="title">Lesson 06 lab — Maze routing on GCells</title>
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body>
+  <header class="lab-header">
+    <div>
+      <p class="eyebrow" data-i18n="eyebrow">Global routing · Lesson 06 · module02-05-maze-gcell-route</p>
+      <h1 data-i18n="h1">Maze routing on GCells</h1>
+      <p class="lede" data-i18n="lede">4×2 GCell graph, edge capacity 2, six nets. Route with L patterns or with the
+        canonical hard-skip BFS maze, and watch the wavefront detour around saturated edges.</p>
+    </div>
+    <button id="theme-toggle" class="btn" type="button" aria-label="Toggle light/dark theme">🌙 Dark</button>
+  </header>
+
+  <main class="lab-main">
+    <section class="stage" aria-label="Routing stage">
+      <canvas id="board" width="640" height="400"></canvas>
+      <div class="legend" id="legend"></div>
+    </section>
+
+    <aside class="panel">
+      <section class="card" id="challenge-card" aria-label="Challenges">
+        <div class="card-head">
+          <h2 data-i18n="challenges">Challenges</h2>
+          <span class="progress" id="chal-progress">0 / 8</span>
+        </div>
+        <label class="pick-label" for="chal-select" data-i18n="pickOne">Pick one</label>
+        <select id="chal-select"></select>
+        <p class="chal-prompt" id="chal-prompt"></p>
+        <div class="row">
+          <button class="btn primary" id="chal-start" type="button" data-i18n="start">Start</button>
+          <button class="btn" id="chal-check" type="button" disabled data-i18n="check">Check</button>
+          <button class="btn ghost" id="chal-hint" type="button" disabled data-i18n="hintBtn">Hint</button>
+        </div>
+        <p class="chal-status idle" id="chal-status">Idle</p>
+        <ul class="chal-missing" id="chal-missing"></ul>
+        <p class="chal-hint-text" id="chal-hint-text" hidden></p>
+      </section>
+
+      <section class="card" aria-label="Workspace">
+        <h2 data-i18n="workspace">Workspace</h2>
+        <div class="row wrap" id="cell-buttons"></div>
+        <div class="row wrap">
+          <button class="btn ghost" data-nudge="-0.5,0" type="button">←</button>
+          <button class="btn ghost" data-nudge="0.5,0" type="button">→</button>
+          <button class="btn ghost" data-nudge="0,0.5" type="button">↑</button>
+          <button class="btn ghost" data-nudge="0,-0.5" type="button">↓</button>
+          <button class="btn" id="reset-workspace" type="button" data-i18n="reset">Reset workspace</button>
+        </div>
+        <p class="hint" data-i18n="workspaceHint">Click a cell button (or a cell on the canvas) to select it, then click empty canvas
+          or use the arrows to move it. Moving clears the routes — route again.</p>
+      </section>
+
+      <section class="card" aria-label="Routers">
+        <h2 data-i18n="routers">Routers</h2>
+        <div class="row wrap">
+          <button class="btn" id="route-lhv" type="button" data-i18n="routeLhv">Route L-HV</button>
+          <button class="btn" id="route-lvh" type="button" data-i18n="routeLvh">Route L-VH</button>
+          <button class="btn primary" id="route-maze" type="button" data-i18n="routeMaze">Route maze (BFS hard-skip)</button>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="soft-toggle">
+          <span data-i18n="softToggle">Legacy soft-penalty maze (teaching contrast — crosses saturated edges)</span>
+        </label>
+      </section>
+
+      <section class="card" aria-label="BFS wavefront stepper">
+        <h2 data-i18n="waveTitle">BFS wavefront stepper</h2>
+        <div class="row wrap">
+          <label for="wave-net" data-i18n="waveNet">Net</label>
+          <select id="wave-net"></select>
+          <button class="btn" id="wave-step" type="button" data-i18n="waveStep">Step</button>
+          <button class="btn" id="wave-play" type="button" data-i18n="wavePlay">Play</button>
+          <button class="btn ghost" id="wave-reset" type="button" data-i18n="waveReset">Reset wave</button>
+        </div>
+        <p class="hint" data-i18n="waveHint">Replays the BFS for the chosen net under the usage left by the earlier nets
+          (sequential order). Red ✕ = edge skipped (usage ≥ cap). Amber = final feasible path.</p>
+        <p class="wave-state" id="wave-state">wave: idle</p>
+      </section>
+
+      <section class="card" aria-label="Metrics">
+        <h2 data-i18n="metrics">Metrics</h2>
+        <div class="metrics" id="metrics"></div>
+        <h3 data-i18n="compareTitle">L vs maze (your runs)</h3>
+        <table class="compare" id="compare-table">
+          <thead><tr><th></th><th>L-HV</th><th>L-VH</th><th data-i18n="mazeCol">maze</th></tr></thead>
+          <tbody>
+            <tr><td data-i18n="rowTotal">total overflow</td><td data-cmp="lhv:total">–</td><td data-cmp="lvh:total">–</td><td data-cmp="maze:total">–</td></tr>
+            <tr><td data-i18n="rowMax">max overflow</td><td data-cmp="lhv:max">–</td><td data-cmp="lvh:max">–</td><td data-cmp="maze:max">–</td></tr>
+            <tr><td data-i18n="rowCount">overflowed edges</td><td data-cmp="lhv:count">–</td><td data-cmp="lvh:count">–</td><td data-cmp="maze:count">–</td></tr>
+            <tr><td>HPWL</td><td data-cmp="lhv:hpwl">–</td><td data-cmp="lvh:hpwl">–</td><td data-cmp="maze:hpwl">–</td></tr>
+          </tbody>
+        </table>
+        <p class="delta" id="delta-line">–</p>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="lab-footer" data-i18n="footer">
+    Standalone Lesson 06 lab · canonical engine shared/global-routing-core.js (0-DELTA with shared/gr_core.py) · progress is not saved.
+  </footer>
+
+  <script type="module" src="lab.js"></script>
+</body>
+</html>

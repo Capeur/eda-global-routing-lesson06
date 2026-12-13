@@ -162,79 +162,95 @@
  },
  "pageTitle": {
   "en": "Lesson 06 · Part 3 — Failure, contrast, handoff",
-  "fr": "Leçon 06 · Partie 3 — Échec, contraste, relais"
+  "fr": "Leçon 06 · Partie 3 — Échec, contraste, relais",
+  "zh": "第06课 · 第3部分 — 失效、对比、交接"
  },
  "eyebrow": {
   "en": "Global routing · Lesson 06 · Part 3 of 3",
-  "fr": "Routage global · Leçon 06 · Partie 3 sur 3"
+  "fr": "Routage global · Leçon 06 · Partie 3 sur 3",
+  "zh": "全局布线 · 第06课 · 第 3/3 部分"
  },
  "title": {
   "en": "When maze fails — and what is next",
-  "fr": "Quand le labyrinthe échoue — et la suite"
+  "fr": "Quand le labyrinthe échoue — et la suite",
+  "zh": "迷宫失效时——以及后续"
  },
  "lede": {
   "en": "None means no feasible path. The handoff to Lesson 07 multi-pin trees is on the last slides.",
-  "fr": "None signifie aucun chemin faisable. Le relais vers les arbres multi-broches de la leçon 07 est dans les dernières diapos."
+  "fr": "None signifie aucun chemin faisable. Le relais vers les arbres multi-broches de la leçon 07 est dans les dernières diapos.",
+  "zh": "None 表示没有可行路径。交接给第07课多引脚树的内容在最后几页。"
  },
  "note": {
   "en": "Handoff to Lesson 07 (multi-pin bbox-center star). Lessons 08-11 and detailed A*/via routing are not taught here.",
-  "fr": "Relais vers la leçon 07 (étoile au centre de la boîte englobante). Les leçons 08-11 et le routage détaillé A*/vias ne sont pas enseignés ici."
+  "fr": "Relais vers la leçon 07 (étoile au centre de la boîte englobante). Les leçons 08-11 et le routage détaillé A*/vias ne sont pas enseignés ici.",
+  "zh": "交接给第07课（多引脚包围盒中心星形树）。第08-11课和详细 A*/过孔布线不在此讲授。"
  },
  "anchors": {
   "none": {
    "slide": 1,
    "en": "None",
-   "fr": "None"
+   "fr": "None",
+   "zh": "None"
   },
   "falls": {
    "slide": 1,
    "en": "falls",
-   "fr": "revient"
+   "fr": "retombe",
+   "zh": "回退"
   },
   "soft": {
    "slide": 2,
    "en": "soft",
-   "fr": "douce"
+   "fr": "douce",
+   "zh": "软"
   },
   "legacy": {
    "slide": 2,
    "en": "legacy",
-   "fr": "ancien"
+   "fr": "ancien",
+   "zh": "旧版"
   },
   "canonical": {
    "slide": 2,
    "en": "canonical",
-   "fr": "canonique"
+   "fr": "canonique",
+   "zh": "标准"
   },
   "patterns": {
    "slide": 3,
    "en": "patterns",
-   "fr": "motifs"
+   "fr": "motifs",
+   "zh": "模式"
   },
   "global3": {
    "slide": 3,
    "en": "global",
-   "fr": "global"
+   "fr": "global",
+   "zh": "全局"
   },
   "star": {
    "slide": 4,
    "en": "star",
-   "fr": "étoile"
+   "fr": "étoile",
+   "zh": "星形"
   },
   "seven": {
    "slide": 4,
    "en": "seven",
-   "fr": "sept"
+   "fr": "sept",
+   "zh": "第七课"
   },
   "recap": {
    "slide": 5,
    "en": "recap",
-   "fr": "récap"
+   "fr": "récap",
+   "zh": "小结"
   },
   "rule": {
    "slide": 5,
    "en": "rule",
-   "fr": "règle"
+   "fr": "règle",
+   "zh": "规则"
   }
  },
  "pauses": [
@@ -294,7 +310,8 @@
    "type": "headline",
    "text": {
     "en": "When maze fails",
-    "fr": "Quand le labyrinthe échoue"
+    "fr": "Quand le labyrinthe échoue",
+    "zh": "迷宫失效时"
    }
   },
   {
@@ -305,7 +322,8 @@
    "type": "stamp",
    "text": {
     "en": "None",
-    "fr": "None"
+    "fr": "None",
+    "zh": "None"
    }
   },
   {
@@ -316,7 +334,8 @@
    "type": "tag",
    "text": {
     "en": "fallback: L-route + record the overflow",
-    "fr": "repli : route L + on enregistre le débordement"
+    "fr": "repli : route L + on enregistre le débordement",
+    "zh": "回退：L 路线 + 记录溢出"
    }
   },
   {
@@ -330,27 +349,32 @@
      "tone": "good",
      "label": {
       "en": "hard-skip (canonical)",
-      "fr": "saut dur (canonique)"
+      "fr": "saut dur (canonique)",
+      "zh": "硬跳过（标准）"
      },
      "value": {
       "en": "never crosses",
-      "fr": "ne traverse jamais"
+      "fr": "ne traverse jamais",
+      "zh": "绝不穿过"
      },
      "note": {
       "en": "usage ≥ cap ⇒ skip",
-      "fr": "usage ≥ cap ⇒ ignorée"
+      "fr": "usage ≥ cap ⇒ ignorée",
+      "zh": "用量 ≥ 容量 ⇒ 跳过"
      }
     },
     {
      "tone": "bad",
      "label": {
       "en": "soft-penalty (legacy)",
-      "fr": "pénalité douce (ancien)"
+      "fr": "pénalité douce (ancien)",
+      "zh": "软惩罚（旧版）"
      },
      "value": "cost ##11##",
      "note": {
       "en": "still crosses full edges",
-      "fr": "traverse quand même"
+      "fr": "traverse quand même",
+      "zh": "仍会穿过满边"
      }
     }
    ]
@@ -363,7 +387,8 @@
    "type": "headline",
    "text": {
     "en": "Patterns first — maze when corridors saturate",
-    "fr": "Les motifs d'abord — le labyrinthe quand ça sature"
+    "fr": "Les motifs d'abord — le labyrinthe quand ça sature",
+    "zh": "先用模式——走廊饱和时用迷宫"
    }
   },
   {
@@ -374,7 +399,8 @@
    "type": "tag",
    "text": {
     "en": "Lesson 07: bbox-center **star** for multi-pin nets",
-    "fr": "Leçon 07 : **étoile** au centre de la boîte pour les nets multi-broches"
+    "fr": "Leçon 07 : **étoile** au centre de la boîte pour les nets multi-broches",
+    "zh": "第07课：多引脚网的包围盒中心**星形树**"
    }
   },
   {
@@ -385,12 +411,13 @@
    "type": "headline",
    "text": {
     "en": "Maze = BFS + **hard capacity-skip**",
-    "fr": "Labyrinthe = BFS + **saut dur de capacité**"
+    "fr": "Labyrinthe = BFS + **saut dur de capacité**",
+    "zh": "迷宫 = BFS + **容量硬跳过**"
    }
   },
   {
    "from": "@soft",
-   "to": "@legacy+0.6",
+   "to": "@canonical+1.0",
    "x": 32,
    "y": 20,
    "type": "question",
@@ -409,32 +436,38 @@
    "at": "@soft",
    "text": {
     "en": "A soft-penalty maze can still cross a saturated edge. True or false?",
-    "fr": "Un labyrinthe à pénalité douce peut quand même traverser une arête saturée. Vrai ou faux ?"
+    "fr": "Un labyrinthe à pénalité douce peut quand même traverser une arête saturée. Vrai ou faux ?",
+    "zh": "软惩罚迷宫仍然可以穿过饱和边。对还是错？"
    },
    "hint": {
     "en": "Compare the two engines.",
-    "fr": "Comparez les deux moteurs."
+    "fr": "Comparez les deux moteurs.",
+    "zh": "比较两种引擎。"
    },
    "options": [
     {
      "label": {
       "en": "True — that is the legacy contrast",
-      "fr": "Vrai — c'est le contraste ancien"
+      "fr": "Vrai — c'est le contraste ancien",
+      "zh": "对——这就是旧版对比"
      },
      "correct": true,
      "reply": {
       "en": "**True.** Cost 11, but crossable. Ours hard-skips.",
-      "fr": "**Vrai.** Coût 11, mais traversable. Le nôtre ignore."
+      "fr": "**Vrai.** Coût 11, mais traversable. Le nôtre ignore.",
+      "zh": "**正确。** 代价 11，但可穿过。我们的标准版本硬跳过。"
      }
     },
     {
      "label": {
       "en": "False — soft also skips",
-      "fr": "Faux — la version douce ignore aussi"
+      "fr": "Faux — la version douce ignore aussi",
+      "zh": "错——软版本也会跳过"
      },
      "reply": {
       "en": "No — soft only penalises; canonical skips.",
-      "fr": "Non — la version douce pénalise seulement ; la version canonique ignore."
+      "fr": "Non — la version douce pénalise seulement ; la version canonique ignore.",
+      "zh": "不——软版本只惩罚；标准版本会跳过。"
      }
     }
    ]
@@ -444,42 +477,50 @@
   "at": "@rule",
   "text": {
    "en": "Maze routing skips edges where…",
-   "fr": "Le labyrinthe ignore les arêtes où…"
+   "fr": "Le labyrinthe ignore les arêtes où…",
+   "zh": "迷宫布线会跳过……的边"
   },
   "hint": {
    "en": "The quiz question of this lesson.",
-   "fr": "La question du quiz de cette leçon."
+   "fr": "La question du quiz de cette leçon.",
+   "zh": "本课的测验题。"
   },
   "options": [
    {
     "label": {
      "en": "usage is at or above capacity",
-     "fr": "l'usage est ≥ à la capacité"
+     "fr": "l'usage est ≥ à la capacité",
+     "zh": "用量大于等于容量"
     },
     "correct": true,
     "reply": {
      "en": "**usage ≥ capacity.** Exactly quiz Q1.",
-     "fr": "**usage ≥ capacité.** Exactement la question 1 du quiz."
+     "fr": "**usage ≥ capacité.** Exactement la question 1 du quiz.",
+     "zh": "**用量 ≥ 容量。** 正是测验第1题。"
     }
    },
    {
     "label": {
      "en": "usage is zero",
-     "fr": "l'usage est nul"
+     "fr": "l'usage est nul",
+     "zh": "用量为零"
     },
     "reply": {
      "en": "Empty edges are the cheapest, never skipped.",
-     "fr": "Les arêtes vides sont les moins chères, jamais ignorées."
+     "fr": "Les arêtes vides sont les moins chères, jamais ignorées.",
+     "zh": "空边最便宜，绝不会被跳过。"
     }
    },
    {
     "label": {
      "en": "the pins coincide",
-     "fr": "les broches coïncident"
+     "fr": "les broches coïncident",
+     "zh": "引脚重合"
     },
     "reply": {
      "en": "Coincident pins need no edge at all.",
-     "fr": "Des broches confondues n'ont besoin d'aucune arête."
+     "fr": "Des broches confondues n'ont besoin d'aucune arête.",
+     "zh": "重合的引脚根本不需要边。"
     }
    }
   ]
@@ -489,35 +530,40 @@
    "at": "start",
    "title": {
     "en": "When maze fails",
-    "fr": "Quand le labyrinthe échoue"
+    "fr": "Quand le labyrinthe échoue",
+    "zh": "迷宫失效时"
    }
   },
   {
    "at": "@soft",
    "title": {
     "en": "Hard skip vs soft penalty",
-    "fr": "Saut dur vs pénalité douce"
+    "fr": "Saut dur vs pénalité douce",
+    "zh": "硬跳过 vs 软惩罚"
    }
   },
   {
    "at": "@patterns",
    "title": {
     "en": "When to use maze",
-    "fr": "Quand utiliser le labyrinthe"
+    "fr": "Quand utiliser le labyrinthe",
+    "zh": "何时使用迷宫"
    }
   },
   {
    "at": "@star",
    "title": {
     "en": "Multi-pin nets — Lesson 07",
-    "fr": "Nets multi-broches — Leçon 07"
+    "fr": "Nets multi-broches — Leçon 07",
+    "zh": "多引脚网——第07课"
    }
   },
   {
    "at": "@recap",
    "title": {
     "en": "Wrap up",
-    "fr": "Récapitulatif"
+    "fr": "Récapitulatif",
+    "zh": "小结"
    }
   }
  ],

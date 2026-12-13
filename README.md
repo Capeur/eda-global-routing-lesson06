@@ -27,15 +27,19 @@ WHAT_CHANGED.md                 every parity fix, anti-gaming fix, visual upgrad
 
 ## Run
 
+Trilingual: EN at `docs/`, FR at `docs/fr/`, ZH at `docs/zh/` (language switcher in the header,
+theme synced via `localStorage["site-theme"]`). Lesson engine is lesson-animator **v5.6**
+(Questions toggle + logarithmic volume/boost slider — see WHAT_CHANGED.md).
+
 ```bash
 # local preview of the Pages tree
 python3 -m http.server 8080 --directory docs
-# open http://127.0.0.1:8080/
+# open http://127.0.0.1:8080/  (EN)   /fr/  (FR)   /zh/  (中文)
 
 # verification
 python3 tests/test_core_parity.py     # 0 DELTA JS vs Python
-python3 check_lesson.py               # 0 errors on all built lesson pages
-python3 tests/test_site.py           # Playwright: console errors, autoload, checkpoints, theme, lab
+python3 check_lesson.py               # 0 errors, 0 warnings on all 9 lesson pages
+python3 tests/test_site.py            # Playwright: 8 tests over the 3 languages
 ```
 
 ## Boundaries (respected)

@@ -1,0 +1,1171 @@
+{
+ "lang": "fr",
+ "slides": [
+  1,
+  6
+ ],
+ "source": "edge-tts",
+ "voice": "fr-FR-HenriNeural",
+ "rate": "-4%",
+ "words": "exact",
+ "duration": 109.712,
+ "sentences": [
+  {
+   "slide": 1,
+   "text": "Bienvenue après les leçons de routage par motifs.",
+   "start": 0.102,
+   "end": 2.784,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Bienvenue",
+     "t": 0.102
+    },
+    {
+     "w": "après",
+     "t": 0.753
+    },
+    {
+     "w": "les",
+     "t": 1.027
+    },
+    {
+     "w": "leçons",
+     "t": 1.118
+    },
+    {
+     "w": "de",
+     "t": 1.456
+    },
+    {
+     "w": "routage",
+     "t": 1.586
+    },
+    {
+     "w": "par",
+     "t": 1.99
+    },
+    {
+     "w": "motifs",
+     "t": 2.159
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "text": "Les routes en L et en Z sont rapides, mais elles sont aveugles à la congestion.",
+   "start": 4.348,
+   "end": 8.15,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Les",
+     "t": 4.348
+    },
+    {
+     "w": "routes",
+     "t": 4.569
+    },
+    {
+     "w": "en",
+     "t": 4.817
+    },
+    {
+     "w": "L",
+     "t": 4.921
+    },
+    {
+     "w": "et",
+     "t": 5.064
+    },
+    {
+     "w": "en",
+     "t": 5.142
+    },
+    {
+     "w": "Z",
+     "t": 5.247
+    },
+    {
+     "w": "sont",
+     "t": 5.494
+    },
+    {
+     "w": "rapides",
+     "t": 5.65
+    },
+    {
+     "w": "mais",
+     "t": 6.471
+    },
+    {
+     "w": "elles",
+     "t": 6.588
+    },
+    {
+     "w": "sont",
+     "t": 6.744
+    },
+    {
+     "w": "aveugles",
+     "t": 6.9
+    },
+    {
+     "w": "à",
+     "t": 7.343
+    },
+    {
+     "w": "la",
+     "t": 7.382
+    },
+    {
+     "w": "congestion",
+     "t": 7.473
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "text": "Sur cette petite puce, plusieurs nets peuvent s'empiler sur la même arête de GCell.",
+   "start": 9.722,
+   "end": 14.006,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Sur",
+     "t": 9.722
+    },
+    {
+     "w": "cette",
+     "t": 9.996
+    },
+    {
+     "w": "petite",
+     "t": 10.191
+    },
+    {
+     "w": "puce",
+     "t": 10.503
+    },
+    {
+     "w": "plusieurs",
+     "t": 11.167
+    },
+    {
+     "w": "nets",
+     "t": 11.584
+    },
+    {
+     "w": "peuvent",
+     "t": 11.845
+    },
+    {
+     "w": "s'empiler",
+     "t": 12.079
+    },
+    {
+     "w": "sur",
+     "t": 12.548
+    },
+    {
+     "w": "la",
+     "t": 12.717
+    },
+    {
+     "w": "même",
+     "t": 12.821
+    },
+    {
+     "w": "arête",
+     "t": 13.042
+    },
+    {
+     "w": "de",
+     "t": 13.303
+    },
+    {
+     "w": "GCell",
+     "t": 13.446
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "text": "Quand cela arrive, le routeur par motif fait déborder l'arête.",
+   "start": 15.576,
+   "end": 19.118,
+   "pause_after": 1.4500000000000002,
+   "words": [
+    {
+     "w": "Quand",
+     "t": 15.576
+    },
+    {
+     "w": "cela",
+     "t": 15.81
+    },
+    {
+     "w": "arrive",
+     "t": 16.084
+    },
+    {
+     "w": "le",
+     "t": 16.852
+    },
+    {
+     "w": "routeur",
+     "t": 16.943
+    },
+    {
+     "w": "par",
+     "t": 17.347
+    },
+    {
+     "w": "motif",
+     "t": 17.529
+    },
+    {
+     "w": "fait",
+     "t": 17.933
+    },
+    {
+     "w": "déborder",
+     "t": 18.102
+    },
+    {
+     "w": "l'arête",
+     "t": 18.558
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "text": "Le routage global travaille sur une grille grossière de GCells.",
+   "start": 21.586,
+   "end": 24.815,
+   "pause_after": 1.0,
+   "words": [
+    {
+     "w": "Le",
+     "t": 21.586
+    },
+    {
+     "w": "routage",
+     "t": 21.794
+    },
+    {
+     "w": "global",
+     "t": 22.185
+    },
+    {
+     "w": "travaille",
+     "t": 22.576
+    },
+    {
+     "w": "sur",
+     "t": 23.018
+    },
+    {
+     "w": "une",
+     "t": 23.201
+    },
+    {
+     "w": "grille",
+     "t": 23.318
+    },
+    {
+     "w": "grossière",
+     "t": 23.565
+    },
+    {
+     "w": "de",
+     "t": 23.995
+    },
+    {
+     "w": "GCells",
+     "t": 24.151
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "text": "Notre puce jouet fait douze sur huit unités, découpée en quatre fois deux GCells.",
+   "start": 26.834,
+   "end": 31.326,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Notre",
+     "t": 26.834
+    },
+    {
+     "w": "puce",
+     "t": 27.251
+    },
+    {
+     "w": "jouet",
+     "t": 27.511
+    },
+    {
+     "w": "fait",
+     "t": 27.772
+    },
+    {
+     "w": "douze",
+     "t": 27.967
+    },
+    {
+     "w": "sur",
+     "t": 28.201
+    },
+    {
+     "w": "huit",
+     "t": 28.384
+    },
+    {
+     "w": "unités",
+     "t": 28.54
+    },
+    {
+     "w": "découpée",
+     "t": 29.386
+    },
+    {
+     "w": "en",
+     "t": 29.868
+    },
+    {
+     "w": "quatre",
+     "t": 29.959
+    },
+    {
+     "w": "fois",
+     "t": 30.311
+    },
+    {
+     "w": "deux",
+     "t": 30.532
+    },
+    {
+     "w": "GCells",
+     "t": 30.701
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "text": "Les GCells voisines partagent une arête, et chaque arête a une capacité de deux.",
+   "start": 32.88,
+   "end": 37.047,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Les",
+     "t": 32.88
+    },
+    {
+     "w": "GCells",
+     "t": 33.101
+    },
+    {
+     "w": "voisines",
+     "t": 33.557
+    },
+    {
+     "w": "partagent",
+     "t": 33.948
+    },
+    {
+     "w": "une",
+     "t": 34.378
+    },
+    {
+     "w": "arête",
+     "t": 34.508
+    },
+    {
+     "w": "et",
+     "t": 35.159
+    },
+    {
+     "w": "chaque",
+     "t": 35.25
+    },
+    {
+     "w": "arête",
+     "t": 35.51
+    },
+    {
+     "w": "a",
+     "t": 35.81
+    },
+    {
+     "w": "une",
+     "t": 35.875
+    },
+    {
+     "w": "capacité",
+     "t": 36.031
+    },
+    {
+     "w": "de",
+     "t": 36.643
+    },
+    {
+     "w": "deux",
+     "t": 36.786
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "text": "Dix arêtes au total.",
+   "start": 38.614,
+   "end": 39.838,
+   "pause_after": 1.4500000000000002,
+   "words": [
+    {
+     "w": "Dix",
+     "t": 38.614
+    },
+    {
+     "w": "arêtes",
+     "t": 38.848
+    },
+    {
+     "w": "au",
+     "t": 39.226
+    },
+    {
+     "w": "total",
+     "t": 39.278
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "text": "Six cellules sont sur le placement étalé.",
+   "start": 42.296,
+   "end": 44.314,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Six",
+     "t": 42.296
+    },
+    {
+     "w": "cellules",
+     "t": 42.557
+    },
+    {
+     "w": "sont",
+     "t": 42.908
+    },
+    {
+     "w": "sur",
+     "t": 43.116
+    },
+    {
+     "w": "le",
+     "t": 43.312
+    },
+    {
+     "w": "placement",
+     "t": 43.416
+    },
+    {
+     "w": "étalé",
+     "t": 43.82
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "text": "A et C sont dans la colonne de gauche, B et D à droite.",
+   "start": 45.87,
+   "end": 48.969,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "A",
+     "t": 45.87
+    },
+    {
+     "w": "et",
+     "t": 46.052
+    },
+    {
+     "w": "C",
+     "t": 46.144
+    },
+    {
+     "w": "sont",
+     "t": 46.313
+    },
+    {
+     "w": "dans",
+     "t": 46.482
+    },
+    {
+     "w": "la",
+     "t": 46.599
+    },
+    {
+     "w": "colonne",
+     "t": 46.703
+    },
+    {
+     "w": "de",
+     "t": 47.055
+    },
+    {
+     "w": "gauche",
+     "t": 47.198
+    },
+    {
+     "w": "B",
+     "t": 47.836
+    },
+    {
+     "w": "et",
+     "t": 48.071
+    },
+    {
+     "w": "D",
+     "t": 48.149
+    },
+    {
+     "w": "à",
+     "t": 48.305
+    },
+    {
+     "w": "droite",
+     "t": 48.383
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "text": "E et F sont au milieu, et chaque borne tombe dans une seule GCell, dessinée ici comme un nœud du graphe.",
+   "start": 50.524,
+   "end": 56.149,
+   "pause_after": 1.4500000000000002,
+   "words": [
+    {
+     "w": "E",
+     "t": 50.524
+    },
+    {
+     "w": "et",
+     "t": 50.706
+    },
+    {
+     "w": "F",
+     "t": 50.811
+    },
+    {
+     "w": "sont",
+     "t": 50.954
+    },
+    {
+     "w": "au",
+     "t": 51.123
+    },
+    {
+     "w": "milieu",
+     "t": 51.279
+    },
+    {
+     "w": "et",
+     "t": 51.969
+    },
+    {
+     "w": "chaque",
+     "t": 52.087
+    },
+    {
+     "w": "borne",
+     "t": 52.347
+    },
+    {
+     "w": "tombe",
+     "t": 52.62
+    },
+    {
+     "w": "dans",
+     "t": 52.855
+    },
+    {
+     "w": "une",
+     "t": 52.985
+    },
+    {
+     "w": "seule",
+     "t": 53.18
+    },
+    {
+     "w": "GCell",
+     "t": 53.402
+    },
+    {
+     "w": "dessinée",
+     "t": 54.3
+    },
+    {
+     "w": "ici",
+     "t": 54.743
+    },
+    {
+     "w": "comme",
+     "t": 55.042
+    },
+    {
+     "w": "un",
+     "t": 55.29
+    },
+    {
+     "w": "nœud",
+     "t": 55.355
+    },
+    {
+     "w": "du",
+     "t": 55.472
+    },
+    {
+     "w": "graphe",
+     "t": 55.602
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "text": "Router le net A vers B avec un motif en L suit la rangée du bas.",
+   "start": 58.622,
+   "end": 61.903,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Router",
+     "t": 58.622
+    },
+    {
+     "w": "le",
+     "t": 59.039
+    },
+    {
+     "w": "net",
+     "t": 59.169
+    },
+    {
+     "w": "A",
+     "t": 59.403
+    },
+    {
+     "w": "vers",
+     "t": 59.468
+    },
+    {
+     "w": "B",
+     "t": 59.703
+    },
+    {
+     "w": "avec",
+     "t": 59.872
+    },
+    {
+     "w": "un",
+     "t": 60.133
+    },
+    {
+     "w": "motif",
+     "t": 60.211
+    },
+    {
+     "w": "en",
+     "t": 60.614
+    },
+    {
+     "w": "L",
+     "t": 60.731
+    },
+    {
+     "w": "suit",
+     "t": 60.875
+    },
+    {
+     "w": "la",
+     "t": 61.031
+    },
+    {
+     "w": "rangée",
+     "t": 61.161
+    },
+    {
+     "w": "du",
+     "t": 61.487
+    },
+    {
+     "w": "bas",
+     "t": 61.617
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "text": "Le net à quatre broches réutilise les mêmes couloirs plus tard.",
+   "start": 63.468,
+   "end": 66.723,
+   "pause_after": 1.0,
+   "words": [
+    {
+     "w": "Le",
+     "t": 63.468
+    },
+    {
+     "w": "net",
+     "t": 63.676
+    },
+    {
+     "w": "à",
+     "t": 63.924
+    },
+    {
+     "w": "quatre",
+     "t": 64.002
+    },
+    {
+     "w": "broches",
+     "t": 64.354
+    },
+    {
+     "w": "réutilise",
+     "t": 64.679
+    },
+    {
+     "w": "les",
+     "t": 65.304
+    },
+    {
+     "w": "mêmes",
+     "t": 65.434
+    },
+    {
+     "w": "couloirs",
+     "t": 65.682
+    },
+    {
+     "w": "plus",
+     "t": 66.059
+    },
+    {
+     "w": "tard",
+     "t": 66.255
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "text": "L'arête du bas au milieu porte alors un usage de trois pour une capacité de deux.",
+   "start": 68.74,
+   "end": 72.62,
+   "pause_after": 0.8,
+   "words": [
+    {
+     "w": "L'arête",
+     "t": 68.74
+    },
+    {
+     "w": "du",
+     "t": 69.144
+    },
+    {
+     "w": "bas",
+     "t": 69.287
+    },
+    {
+     "w": "au",
+     "t": 69.469
+    },
+    {
+     "w": "milieu",
+     "t": 69.56
+    },
+    {
+     "w": "porte",
+     "t": 69.873
+    },
+    {
+     "w": "alors",
+     "t": 70.159
+    },
+    {
+     "w": "un",
+     "t": 70.407
+    },
+    {
+     "w": "usage",
+     "t": 70.472
+    },
+    {
+     "w": "de",
+     "t": 70.849
+    },
+    {
+     "w": "trois",
+     "t": 70.993
+    },
+    {
+     "w": "pour",
+     "t": 71.279
+    },
+    {
+     "w": "une",
+     "t": 71.461
+    },
+    {
+     "w": "capacité",
+     "t": 71.579
+    },
+    {
+     "w": "de",
+     "t": 72.191
+    },
+    {
+     "w": "deux",
+     "t": 72.347
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "text": "C'est du débordement, montré en rouge.",
+   "start": 74.436,
+   "end": 76.715,
+   "pause_after": 1.4500000000000002,
+   "words": [
+    {
+     "w": "C'est",
+     "t": 74.436
+    },
+    {
+     "w": "du",
+     "t": 74.71
+    },
+    {
+     "w": "débordement",
+     "t": 74.84
+    },
+    {
+     "w": "montré",
+     "t": 75.829
+    },
+    {
+     "w": "en",
+     "t": 76.168
+    },
+    {
+     "w": "rouge",
+     "t": 76.259
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "text": "Le routage séquentiel L-HV des six nets laisse un débordement total de trois sur le placement étalé.",
+   "start": 79.174,
+   "end": 84.278,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Le",
+     "t": 79.174
+    },
+    {
+     "w": "routage",
+     "t": 79.369
+    },
+    {
+     "w": "séquentiel",
+     "t": 79.76
+    },
+    {
+     "w": "L-HV",
+     "t": 80.32
+    },
+    {
+     "w": "des",
+     "t": 80.75
+    },
+    {
+     "w": "six",
+     "t": 80.906
+    },
+    {
+     "w": "nets",
+     "t": 81.088
+    },
+    {
+     "w": "laisse",
+     "t": 81.349
+    },
+    {
+     "w": "un",
+     "t": 81.609
+    },
+    {
+     "w": "débordement",
+     "t": 81.687
+    },
+    {
+     "w": "total",
+     "t": 82.26
+    },
+    {
+     "w": "de",
+     "t": 82.664
+    },
+    {
+     "w": "trois",
+     "t": 82.807
+    },
+    {
+     "w": "sur",
+     "t": 83.08
+    },
+    {
+     "w": "le",
+     "t": 83.263
+    },
+    {
+     "w": "placement",
+     "t": 83.38
+    },
+    {
+     "w": "étalé",
+     "t": 83.77
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "text": "L-VH en laisse un.",
+   "start": 85.844,
+   "end": 86.938,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "L-VH",
+     "t": 85.844
+    },
+    {
+     "w": "en",
+     "t": 86.43
+    },
+    {
+     "w": "laisse",
+     "t": 86.521
+    },
+    {
+     "w": "un",
+     "t": 86.769
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "text": "Les motifs seuls ne réparent pas un couloir chaud, car ils ne regardent jamais l'usage en direct.",
+   "start": 88.506,
+   "end": 93.428,
+   "pause_after": 1.4500000000000002,
+   "words": [
+    {
+     "w": "Les",
+     "t": 88.506
+    },
+    {
+     "w": "motifs",
+     "t": 88.714
+    },
+    {
+     "w": "seuls",
+     "t": 89.092
+    },
+    {
+     "w": "ne",
+     "t": 89.3
+    },
+    {
+     "w": "réparent",
+     "t": 89.418
+    },
+    {
+     "w": "pas",
+     "t": 89.769
+    },
+    {
+     "w": "un",
+     "t": 89.912
+    },
+    {
+     "w": "couloir",
+     "t": 90.069
+    },
+    {
+     "w": "chaud",
+     "t": 90.485
+    },
+    {
+     "w": "car",
+     "t": 91.123
+    },
+    {
+     "w": "ils",
+     "t": 91.358
+    },
+    {
+     "w": "ne",
+     "t": 91.462
+    },
+    {
+     "w": "regardent",
+     "t": 91.579
+    },
+    {
+     "w": "jamais",
+     "t": 91.996
+    },
+    {
+     "w": "l'usage",
+     "t": 92.334
+    },
+    {
+     "w": "en",
+     "t": 92.738
+    },
+    {
+     "w": "direct",
+     "t": 92.803
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "text": "Quand une route par motif heurte une arête saturée, que doit faire le routeur ?",
+   "start": 95.884,
+   "end": 99.725,
+   "pause_after": 1.3,
+   "words": [
+    {
+     "w": "Quand",
+     "t": 95.884
+    },
+    {
+     "w": "une",
+     "t": 96.079
+    },
+    {
+     "w": "route",
+     "t": 96.275
+    },
+    {
+     "w": "par",
+     "t": 96.522
+    },
+    {
+     "w": "motif",
+     "t": 96.717
+    },
+    {
+     "w": "heurte",
+     "t": 97.095
+    },
+    {
+     "w": "une",
+     "t": 97.303
+    },
+    {
+     "w": "arête",
+     "t": 97.434
+    },
+    {
+     "w": "saturée",
+     "t": 97.694
+    },
+    {
+     "w": "que",
+     "t": 98.527
+    },
+    {
+     "w": "doit",
+     "t": 98.671
+    },
+    {
+     "w": "faire",
+     "t": 98.84
+    },
+    {
+     "w": "le",
+     "t": 99.048
+    },
+    {
+     "w": "routeur",
+     "t": 99.139
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "text": "Retenez cette pensée.",
+   "start": 102.032,
+   "end": 103.204,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Retenez",
+     "t": 102.032
+    },
+    {
+     "w": "cette",
+     "t": 102.514
+    },
+    {
+     "w": "pensée",
+     "t": 102.722
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "text": "Le routeur labyrinthe a une réponse.",
+   "start": 104.766,
+   "end": 106.797,
+   "pause_after": 2.0,
+   "words": [
+    {
+     "w": "Le",
+     "t": 104.766
+    },
+    {
+     "w": "routeur",
+     "t": 104.974
+    },
+    {
+     "w": "labyrinthe",
+     "t": 105.339
+    },
+    {
+     "w": "a",
+     "t": 105.873
+    },
+    {
+     "w": "une",
+     "t": 105.938
+    },
+    {
+     "w": "réponse",
+     "t": 106.094
+    }
+   ]
+  }
+ ]
+}

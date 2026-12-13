@@ -16,7 +16,7 @@
  * (no jumps). window.__lesson exposes the internals the checker uses.
  *
  * Layout of this file: helpers · mount() = the core (timing, anchors, tracks, show windows, overlays, captions,
- * transport, question, diagnostics) · SCENES.graph · SCENES.floorplan · SCENES.placement. A scene gets a context object `cx` from the
+ * transport, question, diagnostics, v5.6 controls) · SCENES.graph · SCENES.floorplan · SCENES.placement. A scene gets a context object `cx` from the
  * core and returns hooks (see "scene contract" in mount).
  *
  * v5.1 (2026-11-23), placement scene: the optional "heat" block paints a congestion heat grid over the chip floor
@@ -67,6 +67,7 @@
   const I18N = {
     en: {
       play: "Play", pause: "Pause", position: "Position in the lesson", speed: "Playback speed", captions: "CC",
+      questions: "Questions", vol: "Volume", mute: "Mute", unmute: "Unmute",  // v5.6
       chapters: "Chapters", yourSplit: "Your split", back: "Back to the lesson", subtitles: "Subtitles", subsOff: "Off", sfx: "Sounds",
       paused: "Paused. You are building your own split.", turn: "Pause and guess",
       cont: "Continue ▶", skip: "Skip",
@@ -96,6 +97,7 @@
     },
     fr: {
       play: "Lecture", pause: "Pause", position: "Position dans la leçon", speed: "Vitesse de lecture", captions: "ST",
+      questions: "Questions", vol: "Volume", mute: "Muet", unmute: "Activer le son",  // v5.6
       chapters: "Chapitres", yourSplit: "Votre partition", back: "Revenir à la leçon", subtitles: "Sous-titres", subsOff: "Aucun", sfx: "Sons",
       paused: "En pause. Vous construisez votre propre partition.", turn: "Faites une pause et devinez",
       cont: "Continuer ▶", skip: "Passer",
@@ -125,6 +127,7 @@
     },
     zh: {   // v5.4: Chinese voice + slide texts (missing keys fall back to en, see T below)
       play: "播放", pause: "暂停", position: "课程中的位置", speed: "播放速度", captions: "字幕",
+      questions: "提问", vol: "音量", mute: "静音", unmute: "取消静音",  // v5.6
       chapters: "章节", yourSplit: "你的划分", back: "返回课程", subtitles: "字幕", subsOff: "关闭", sfx: "音效",
       paused: "已暂停。你正在自己尝试。", turn: "暂停并猜一猜",
       cont: "继续 ▶", skip: "跳过",
@@ -355,7 +358,7 @@
     <div class="transport">
       <button class="play" type="button" aria-label="${esc(T.play)}">▶</button>
       <div class="scrub"><input type="range" min="0" max="${DUR}" step="0.01" value="0" aria-label="${esc(T.position)}"><div class="time">0:00 / ${fmt(DUR)}</div></div>
-      <div class="opts"><div class="seg" role="group" aria-label="${esc(T.speed)}"></div>${cfg.subs ? `<label class="subsel"><span>${esc(T.subtitles)}</span><select></select></label>` : `<button class="tbtn" type="button" aria-pressed="true">${esc(T.captions)}</button>`}<button class="sbtn" type="button" data-snd="sfx" aria-pressed="true">${esc(T.sfx)}</button></div>
+      <div class="opts"><div class="seg" role="group" aria-label="${esc(T.speed)}"></div>${cfg.subs ? `<label class="subsel"><span>${esc(T.subtitles)}</span><select></select></label>` : `<button class="tbtn" type="button" aria-pressed="true">${esc(T.captions)}</button>`}<button class="tbtn qbtn" type="button" data-act="qtoggle" aria-pressed="true" title="${esc(T.questions)}">${esc(T.questions)}</button><span class="volbox"><button class="vbtn" type="button" data-act="mute" aria-pressed="false" aria-label="${esc(T.mute)}">🔊</button><input class="vol" type="range" min="0" max="150" step="1" value="100" aria-label="${esc(T.vol)}"><span class="volval">100</span></span><button class="sbtn" type="button" data-snd="sfx" aria-pressed="true">${esc(T.sfx)}</button></div>
     </div>
   </section>
   <div class="cols">
@@ -507,6 +510,29 @@
     let askIdx = -1, raf = 0;
     const QT = QTS.length ? QTS[QTS.length - 1] : null;   // legacy diagnostic: the last question's pause
 
+    /* ---------------- v5.6: Questions on/off toggle (persisted, synced across parts) ---------------- */
+    const QKEY = "lesson-questions";
+    let questionsOn = true;
+    try { const v = localStorage.getItem(QKEY); questionsOn = v == null ? true : v === "1"; } catch (e) { /* storage blocked */ }
+    const qbtn = $(".qbtn");
+    function syncQBtn() { if (qbtn) qbtn.setAttribute("aria-pressed", String(questionsOn)); }
+    function setQuestions(on) {
+      questionsOn = !!on;
+      try { localStorage.setItem(QKEY, questionsOn ? "1" : "0"); } catch (e) { /* storage blocked */ }
+      syncQBtn();
+      // toggling OFF while a checkpoint card is open: dismiss it at once and resume playback
+      if (!questionsOn && stage.classList.contains("asking")) { dismissAsk(); play(); }
+    }
+    if (qbtn) qbtn.addEventListener("click", () => setQuestions(!questionsOn));
+    window.addEventListener("storage", (e) => {
+      if (e.key !== QKEY) return;
+      questionsOn = e.newValue == null ? true : e.newValue === "1";
+      syncQBtn();
+      if (!questionsOn && stage.classList.contains("asking")) { dismissAsk(); play(); }
+    });
+    syncQBtn();
+    window.__lessonQuestions = { get on() { return questionsOn; }, set: setQuestions };
+
     /* ---------------- sounds (made by the browser: no audio file, nothing to download) ----------------
      * Two kinds, like in a game. (1) Cues tied to what the picture does while the lesson plays: scene.cues() gives
      * [{ t, type }], the core adds a whoosh for camera moves, a pop for a new headline or stamp and a chime for the
@@ -619,7 +645,9 @@
     cx.sfx = (type, force = true, arg) => { SND.unlock(); SND.fire(type, force, arg); };
     function loop() {
       // v5.3: pause at the first not-yet-asked question whose time has come (mid-part checkpoints included)
-      if (!au.paused) for (let i = 0; i < QTS.length; i++) {
+      // v5.6: the Questions toggle switches checkpoints off; while OFF nothing is marked asked, so they
+      // still fire if the toggle is switched back on
+      if (questionsOn && !au.paused) for (let i = 0; i < QTS.length; i++) {
         if (!asked[i] && au.currentTime >= QTS[i]) {
           asked[i] = true; askIdx = i; au.pause(); au.currentTime = QTS[i];
           stage.classList.add("asking");
@@ -738,6 +766,89 @@
       try { localStorage.setItem(KEY, String(r)); } catch (e) { /* storage blocked */ }
     }
     setRate(rate);
+
+    /* ---------------- v5.6: logarithmic volume slider (0-150) + mute + louder boost ----------------
+     * Human-hearing curve in dB: 1..100 maps linearly from -40 dB to 0 dB (50% ≈ -20 dB ≈ 0.10 linear),
+     * 100..150 boosts linearly from 0 dB to +8 dB (≈ 2.5x). Web Audio chain: MediaElementSource -> Gain ->
+     * DynamicsCompressor (safety limiter against clipping on boost) -> destination. Falls back to
+     * audio.volume (clamped 0..1) when Web Audio is unavailable. */
+    const VOL = (function () {
+      const K_VOL = "lesson-volume", K_MUT = "lesson-muted";
+      const load = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } };
+      const save = (k, v) => { try { localStorage.setItem(k, String(v)); } catch (e) { /* storage blocked */ } };
+      let vol = clamp(parseInt(load(K_VOL, "100"), 10) || 0, 0, 150);
+      let muted = load(K_MUT, "0") === "1";
+      let lastVol = vol > 0 ? vol : 100;
+      function gainOf(v) {
+        if (v <= 0) return 0;
+        if (v <= 100) { const db = ((v - 100) / 100) * 40; return Math.pow(10, db / 20); }   // -40..0 dB
+        const db = ((v - 100) / 50) * 8; return Math.pow(10, db / 20);                      // 0..+8 dB boost
+      }
+      let ac = null, gain = null, webaudio = false;
+      function ensure() {
+        if (webaudio) return true;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return false;
+        try {
+          ac = new AC();
+          const src = ac.createMediaElementSource(au);
+          gain = ac.createGain();
+          const comp = ac.createDynamicsCompressor();   // gentle limiter: no clipping when boosting
+          comp.threshold.value = -3; comp.knee.value = 6; comp.ratio.value = 12;
+          comp.attack.value = 0.002; comp.release.value = 0.24;
+          src.connect(gain); gain.connect(comp); comp.connect(ac.destination);
+          au.volume = 1;                                  // gain node owns the level now
+          webaudio = true;
+        } catch (e) { ac = null; gain = null; webaudio = false; }
+        return webaudio;
+      }
+      function unlock() { if (webaudio && ac && ac.state === "suspended") ac.resume(); }
+      function effective() { return muted ? 0 : gainOf(vol); }
+      function apply() {
+        const g = effective();
+        if (webaudio && gain) gain.gain.value = g;
+        else au.volume = clamp(g, 0, 1);                // graceful fallback
+        const slider = root.querySelector(".vol"), val = root.querySelector(".volval"), mb = root.querySelector(".vbtn");
+        if (slider) slider.value = String(muted ? 0 : vol);
+        if (val) val.textContent = muted ? "0" : String(vol);
+        if (mb) {
+          mb.setAttribute("aria-pressed", String(muted));
+          mb.textContent = muted ? "🔇" : (vol > 100 ? "📢" : "🔊");
+          mb.setAttribute("aria-label", muted ? T.unmute : T.mute);
+        }
+      }
+      function setVolume(v) {
+        v = clamp(Math.round(+v || 0), 0, 150);
+        if (v > 0) { lastVol = v; if (muted) { muted = false; save(K_MUT, "0"); } }  // dragging above 0 auto-unmutes
+        vol = v; save(K_VOL, String(vol));
+        ensure(); apply();
+      }
+      function toggleMute() {
+        muted = !muted;
+        if (!muted && vol === 0) { vol = lastVol || 100; save(K_VOL, String(vol)); }  // restore last non-zero
+        if (vol > 0) lastVol = vol;
+        save(K_MUT, muted ? "1" : "0");
+        ensure(); apply();
+      }
+      const mb = root.querySelector(".vbtn"), slider = root.querySelector(".vol");
+      if (mb) mb.addEventListener("click", () => { unlock(); toggleMute(); });
+      if (slider) slider.addEventListener("input", () => { unlock(); setVolume(+slider.value); });
+      window.addEventListener("storage", (e) => {
+        if (e.key === K_VOL) { const v = clamp(parseInt(e.newValue, 10) || 0, 0, 150); if (v > 0) lastVol = v; vol = v; }
+        else if (e.key === K_MUT) muted = e.newValue === "1";
+        else return;
+        apply();
+      });
+      au.addEventListener("play", unlock);
+      root.addEventListener("pointerdown", unlock, true);
+      ensure(); apply();
+      return {
+        gainOf, effective, apply, setVolume, toggleMute, unlock,
+        get state() { return { vol, muted, gain: effective(), webaudio }; },
+        get gainNode() { return gain; },
+      };
+    })();
+    window.__lessonAudio = VOL;   // test hook
     au.addEventListener("loadedmetadata", () => setRate(rate));
     const ccBtn = $(".tbtn"), playerEl = $(".player"), subSel = $(".subsel select");
     if (ccBtn) ccBtn.addEventListener("click", () => { const on = ccBtn.getAttribute("aria-pressed") !== "true"; ccBtn.setAttribute("aria-pressed", String(on)); playerEl.classList.toggle("nocc", !on); });

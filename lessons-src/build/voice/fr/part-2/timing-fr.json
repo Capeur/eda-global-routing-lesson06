@@ -1,0 +1,1170 @@
+{
+ "lang": "fr",
+ "slides": [
+  1,
+  6
+ ],
+ "source": "edge-tts",
+ "voice": "fr-FR-HenriNeural",
+ "rate": "-4%",
+ "words": "exact",
+ "duration": 116.822,
+ "sentences": [
+  {
+   "slide": 1,
+   "text": "Le routage labyrinthe explore directement le graphe de GCells.",
+   "start": 0.102,
+   "end": 3.435,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Le",
+     "t": 0.102
+    },
+    {
+     "w": "routage",
+     "t": 0.297
+    },
+    {
+     "w": "labyrinthe",
+     "t": 0.714
+    },
+    {
+     "w": "explore",
+     "t": 1.196
+    },
+    {
+     "w": "directement",
+     "t": 1.599
+    },
+    {
+     "w": "le",
+     "t": 2.211
+    },
+    {
+     "w": "graphe",
+     "t": 2.329
+    },
+    {
+     "w": "de",
+     "t": 2.628
+    },
+    {
+     "w": "GCells",
+     "t": 2.771
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "text": "Il lance une recherche en largeur depuis la GCell de départ jusqu'à la GCell d'arrivée.",
+   "start": 5.02,
+   "end": 9.447,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Il",
+     "t": 5.02
+    },
+    {
+     "w": "lance",
+     "t": 5.228
+    },
+    {
+     "w": "une",
+     "t": 5.476
+    },
+    {
+     "w": "recherche",
+     "t": 5.606
+    },
+    {
+     "w": "en",
+     "t": 6.088
+    },
+    {
+     "w": "largeur",
+     "t": 6.179
+    },
+    {
+     "w": "depuis",
+     "t": 6.648
+    },
+    {
+     "w": "la",
+     "t": 6.96
+    },
+    {
+     "w": "GCell",
+     "t": 7.077
+    },
+    {
+     "w": "de",
+     "t": 7.533
+    },
+    {
+     "w": "départ",
+     "t": 7.663
+    },
+    {
+     "w": "jusqu'à",
+     "t": 8.015
+    },
+    {
+     "w": "la",
+     "t": 8.366
+    },
+    {
+     "w": "GCell",
+     "t": 8.484
+    },
+    {
+     "w": "d'arrivée",
+     "t": 8.887
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "text": "La première fois que la recherche atteint le but, le chemin trouvé est un plus court chemin faisable.",
+   "start": 11.018,
+   "end": 15.836,
+   "pause_after": 1.4500000000000002,
+   "words": [
+    {
+     "w": "La",
+     "t": 11.018
+    },
+    {
+     "w": "première",
+     "t": 11.226
+    },
+    {
+     "w": "fois",
+     "t": 11.591
+    },
+    {
+     "w": "que",
+     "t": 11.825
+    },
+    {
+     "w": "la",
+     "t": 11.956
+    },
+    {
+     "w": "recherche",
+     "t": 12.06
+    },
+    {
+     "w": "atteint",
+     "t": 12.529
+    },
+    {
+     "w": "le",
+     "t": 12.789
+    },
+    {
+     "w": "but",
+     "t": 12.919
+    },
+    {
+     "w": "le",
+     "t": 13.427
+    },
+    {
+     "w": "chemin",
+     "t": 13.583
+    },
+    {
+     "w": "trouvé",
+     "t": 13.857
+    },
+    {
+     "w": "est",
+     "t": 14.247
+    },
+    {
+     "w": "un",
+     "t": 14.312
+    },
+    {
+     "w": "plus",
+     "t": 14.469
+    },
+    {
+     "w": "court",
+     "t": 14.664
+    },
+    {
+     "w": "chemin",
+     "t": 14.924
+    },
+    {
+     "w": "faisable",
+     "t": 15.224
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "text": "La règle qui compte est le saut.",
+   "start": 18.3,
+   "end": 19.824,
+   "pause_after": 0.9,
+   "words": [
+    {
+     "w": "La",
+     "t": 18.3
+    },
+    {
+     "w": "règle",
+     "t": 18.508
+    },
+    {
+     "w": "qui",
+     "t": 18.834
+    },
+    {
+     "w": "compte",
+     "t": 19.003
+    },
+    {
+     "w": "est",
+     "t": 19.29
+    },
+    {
+     "w": "le",
+     "t": 19.342
+    },
+    {
+     "w": "saut",
+     "t": 19.485
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "text": "Avant de s'étendre sur une arête, le labyrinthe lit l'usage courant de cette arête.",
+   "start": 21.744,
+   "end": 26.08,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Avant",
+     "t": 21.744
+    },
+    {
+     "w": "de",
+     "t": 22.07
+    },
+    {
+     "w": "s'étendre",
+     "t": 22.213
+    },
+    {
+     "w": "sur",
+     "t": 22.721
+    },
+    {
+     "w": "une",
+     "t": 22.916
+    },
+    {
+     "w": "arête",
+     "t": 23.046
+    },
+    {
+     "w": "le",
+     "t": 23.775
+    },
+    {
+     "w": "labyrinthe",
+     "t": 23.853
+    },
+    {
+     "w": "lit",
+     "t": 24.361
+    },
+    {
+     "w": "l'usage",
+     "t": 24.505
+    },
+    {
+     "w": "courant",
+     "t": 24.908
+    },
+    {
+     "w": "de",
+     "t": 25.234
+    },
+    {
+     "w": "cette",
+     "t": 25.377
+    },
+    {
+     "w": "arête",
+     "t": 25.572
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "text": "Si l'usage est supérieur ou égal à la capacité, l'arête est ignorée.",
+   "start": 27.646,
+   "end": 31.526,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Si",
+     "t": 27.646
+    },
+    {
+     "w": "l'usage",
+     "t": 27.907
+    },
+    {
+     "w": "est",
+     "t": 28.297
+    },
+    {
+     "w": "supérieur",
+     "t": 28.375
+    },
+    {
+     "w": "ou",
+     "t": 28.948
+    },
+    {
+     "w": "égal",
+     "t": 29.026
+    },
+    {
+     "w": "à",
+     "t": 29.339
+    },
+    {
+     "w": "la",
+     "t": 29.378
+    },
+    {
+     "w": "capacité",
+     "t": 29.482
+    },
+    {
+     "w": "l'arête",
+     "t": 30.524
+    },
+    {
+     "w": "est",
+     "t": 30.888
+    },
+    {
+     "w": "ignorée",
+     "t": 30.94
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "text": "Elle n'est jamais traversée, même une seule fois.",
+   "start": 33.092,
+   "end": 35.592,
+   "pause_after": 1.4500000000000002,
+   "words": [
+    {
+     "w": "Elle",
+     "t": 33.092
+    },
+    {
+     "w": "n'est",
+     "t": 33.287
+    },
+    {
+     "w": "jamais",
+     "t": 33.431
+    },
+    {
+     "w": "traversée",
+     "t": 33.756
+    },
+    {
+     "w": "même",
+     "t": 34.681
+    },
+    {
+     "w": "une",
+     "t": 34.876
+    },
+    {
+     "w": "seule",
+     "t": 35.019
+    },
+    {
+     "w": "fois",
+     "t": 35.227
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "text": "Regardez le front d'onde s'étendre depuis E en GCell 1,0 vers F en 2,0.",
+   "start": 38.046,
+   "end": 42.916,
+   "pause_after": 1.4,
+   "words": [
+    {
+     "w": "Regardez",
+     "t": 38.046
+    },
+    {
+     "w": "le",
+     "t": 38.58
+    },
+    {
+     "w": "front",
+     "t": 38.723
+    },
+    {
+     "w": "d'onde",
+     "t": 38.931
+    },
+    {
+     "w": "s'étendre",
+     "t": 39.205
+    },
+    {
+     "w": "depuis",
+     "t": 39.661
+    },
+    {
+     "w": "E",
+     "t": 39.999
+    },
+    {
+     "w": "en",
+     "t": 40.077
+    },
+    {
+     "w": "GCell",
+     "t": 40.169
+    },
+    {
+     "w": "1,0",
+     "t": 40.637
+    },
+    {
+     "w": "vers",
+     "t": 41.419
+    },
+    {
+     "w": "F",
+     "t": 41.666
+    },
+    {
+     "w": "en",
+     "t": 41.835
+    },
+    {
+     "w": "2,0",
+     "t": 41.939
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "text": "L'arête directe est saturée, donc la recherche en largeur l'ignore et passe par le haut.",
+   "start": 45.35,
+   "end": 49.803,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "L'arête",
+     "t": 45.35
+    },
+    {
+     "w": "directe",
+     "t": 45.754
+    },
+    {
+     "w": "est",
+     "t": 46.209
+    },
+    {
+     "w": "saturée",
+     "t": 46.288
+    },
+    {
+     "w": "donc",
+     "t": 47.199
+    },
+    {
+     "w": "la",
+     "t": 47.459
+    },
+    {
+     "w": "recherche",
+     "t": 47.577
+    },
+    {
+     "w": "en",
+     "t": 48.058
+    },
+    {
+     "w": "largeur",
+     "t": 48.137
+    },
+    {
+     "w": "l'ignore",
+     "t": 48.566
+    },
+    {
+     "w": "et",
+     "t": 48.957
+    },
+    {
+     "w": "passe",
+     "t": 49.022
+    },
+    {
+     "w": "par",
+     "t": 49.282
+    },
+    {
+     "w": "le",
+     "t": 49.478
+    },
+    {
+     "w": "haut",
+     "t": 49.569
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "text": "Les nœuds verts sont visités ; les croix rouges sont les arêtes ignorées.",
+   "start": 51.372,
+   "end": 54.758,
+   "pause_after": 1.4500000000000002,
+   "words": [
+    {
+     "w": "Les",
+     "t": 51.372
+    },
+    {
+     "w": "nœuds",
+     "t": 51.58
+    },
+    {
+     "w": "verts",
+     "t": 51.763
+    },
+    {
+     "w": "sont",
+     "t": 51.997
+    },
+    {
+     "w": "visités",
+     "t": 52.14
+    },
+    {
+     "w": "les",
+     "t": 52.974
+    },
+    {
+     "w": "croix",
+     "t": 53.091
+    },
+    {
+     "w": "rouges",
+     "t": 53.351
+    },
+    {
+     "w": "sont",
+     "t": 53.638
+    },
+    {
+     "w": "les",
+     "t": 53.781
+    },
+    {
+     "w": "arêtes",
+     "t": 53.885
+    },
+    {
+     "w": "ignorées",
+     "t": 54.211
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "text": "Le front d'onde atteint le but par 1,1, puis 2,1, puis 3,1, descend à 3,0, et revient à 2,0.",
+   "start": 57.214,
+   "end": 65.3,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Le",
+     "t": 57.214
+    },
+    {
+     "w": "front",
+     "t": 57.448
+    },
+    {
+     "w": "d'onde",
+     "t": 57.657
+    },
+    {
+     "w": "atteint",
+     "t": 57.904
+    },
+    {
+     "w": "le",
+     "t": 58.152
+    },
+    {
+     "w": "but",
+     "t": 58.295
+    },
+    {
+     "w": "par",
+     "t": 58.49
+    },
+    {
+     "w": "1,1",
+     "t": 58.712
+    },
+    {
+     "w": "puis",
+     "t": 59.636
+    },
+    {
+     "w": "2,1",
+     "t": 59.831
+    },
+    {
+     "w": "puis",
+     "t": 60.821
+    },
+    {
+     "w": "3,1",
+     "t": 61.003
+    },
+    {
+     "w": "descend",
+     "t": 62.045
+    },
+    {
+     "w": "à",
+     "t": 62.396
+    },
+    {
+     "w": "3,0",
+     "t": 62.474
+    },
+    {
+     "w": "et",
+     "t": 63.738
+    },
+    {
+     "w": "revient",
+     "t": 63.79
+    },
+    {
+     "w": "à",
+     "t": 64.232
+    },
+    {
+     "w": "2,0",
+     "t": 64.323
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "text": "Ce détour fait six GCells, mais chaque arête est faisable.",
+   "start": 66.86,
+   "end": 70.102,
+   "pause_after": 1.2,
+   "words": [
+    {
+     "w": "Ce",
+     "t": 66.86
+    },
+    {
+     "w": "détour",
+     "t": 67.094
+    },
+    {
+     "w": "fait",
+     "t": 67.472
+    },
+    {
+     "w": "six",
+     "t": 67.641
+    },
+    {
+     "w": "GCells",
+     "t": 67.824
+    },
+    {
+     "w": "mais",
+     "t": 68.748
+    },
+    {
+     "w": "chaque",
+     "t": 68.904
+    },
+    {
+     "w": "arête",
+     "t": 69.204
+    },
+    {
+     "w": "est",
+     "t": 69.464
+    },
+    {
+     "w": "faisable",
+     "t": 69.529
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "text": "Le labyrinthe préfère un chemin faisable plus long à un chemin plus court qui déborde.",
+   "start": 72.308,
+   "end": 76.527,
+   "pause_after": 1.4500000000000002,
+   "words": [
+    {
+     "w": "Le",
+     "t": 72.308
+    },
+    {
+     "w": "labyrinthe",
+     "t": 72.503
+    },
+    {
+     "w": "préfère",
+     "t": 72.959
+    },
+    {
+     "w": "un",
+     "t": 73.415
+    },
+    {
+     "w": "chemin",
+     "t": 73.506
+    },
+    {
+     "w": "faisable",
+     "t": 73.832
+    },
+    {
+     "w": "plus",
+     "t": 74.352
+    },
+    {
+     "w": "long",
+     "t": 74.561
+    },
+    {
+     "w": "à",
+     "t": 74.73
+    },
+    {
+     "w": "un",
+     "t": 74.821
+    },
+    {
+     "w": "chemin",
+     "t": 74.899
+    },
+    {
+     "w": "plus",
+     "t": 75.251
+    },
+    {
+     "w": "court",
+     "t": 75.459
+    },
+    {
+     "w": "qui",
+     "t": 75.733
+    },
+    {
+     "w": "déborde",
+     "t": 75.876
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "text": "Router les six nets séquentiellement avec le labyrinthe dépose l'usage au fur et à mesure.",
+   "start": 78.99,
+   "end": 83.248,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Router",
+     "t": 78.99
+    },
+    {
+     "w": "les",
+     "t": 79.42
+    },
+    {
+     "w": "six",
+     "t": 79.55
+    },
+    {
+     "w": "nets",
+     "t": 79.719
+    },
+    {
+     "w": "séquentiellement",
+     "t": 79.941
+    },
+    {
+     "w": "avec",
+     "t": 80.605
+    },
+    {
+     "w": "le",
+     "t": 80.865
+    },
+    {
+     "w": "labyrinthe",
+     "t": 80.956
+    },
+    {
+     "w": "dépose",
+     "t": 81.425
+    },
+    {
+     "w": "l'usage",
+     "t": 81.79
+    },
+    {
+     "w": "au",
+     "t": 82.193
+    },
+    {
+     "w": "fur",
+     "t": 82.284
+    },
+    {
+     "w": "et",
+     "t": 82.584
+    },
+    {
+     "w": "à",
+     "t": 82.662
+    },
+    {
+     "w": "mesure",
+     "t": 82.727
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "text": "Sur le placement étalé, le résultat est un débordement total de deux, max un, sur deux arêtes.",
+   "start": 84.82,
+   "end": 90.562,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Sur",
+     "t": 84.82
+    },
+    {
+     "w": "le",
+     "t": 85.081
+    },
+    {
+     "w": "placement",
+     "t": 85.198
+    },
+    {
+     "w": "étalé",
+     "t": 85.588
+    },
+    {
+     "w": "le",
+     "t": 86.37
+    },
+    {
+     "w": "résultat",
+     "t": 86.487
+    },
+    {
+     "w": "est",
+     "t": 86.995
+    },
+    {
+     "w": "un",
+     "t": 87.06
+    },
+    {
+     "w": "débordement",
+     "t": 87.216
+    },
+    {
+     "w": "total",
+     "t": 87.776
+    },
+    {
+     "w": "de",
+     "t": 88.179
+    },
+    {
+     "w": "deux",
+     "t": 88.336
+    },
+    {
+     "w": "max",
+     "t": 88.87
+    },
+    {
+     "w": "un",
+     "t": 89.247
+    },
+    {
+     "w": "sur",
+     "t": 89.625
+    },
+    {
+     "w": "deux",
+     "t": 89.833
+    },
+    {
+     "w": "arêtes",
+     "t": 89.989
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "text": "L-HV avait trois.",
+   "start": 92.138,
+   "end": 93.31,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "L-HV",
+     "t": 92.138
+    },
+    {
+     "w": "avait",
+     "t": 92.685
+    },
+    {
+     "w": "trois",
+     "t": 92.893
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "text": "Le labyrinthe n'est pas magique, mais il respecte la capacité.",
+   "start": 94.872,
+   "end": 98.166,
+   "pause_after": 1.4500000000000002,
+   "words": [
+    {
+     "w": "Le",
+     "t": 94.872
+    },
+    {
+     "w": "labyrinthe",
+     "t": 95.041
+    },
+    {
+     "w": "n'est",
+     "t": 95.536
+    },
+    {
+     "w": "pas",
+     "t": 95.679
+    },
+    {
+     "w": "magique",
+     "t": 95.823
+    },
+    {
+     "w": "mais",
+     "t": 96.604
+    },
+    {
+     "w": "il",
+     "t": 96.721
+    },
+    {
+     "w": "respecte",
+     "t": 96.851
+    },
+    {
+     "w": "la",
+     "t": 97.32
+    },
+    {
+     "w": "capacité",
+     "t": 97.411
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "text": "Vérification rapide.",
+   "start": 100.618,
+   "end": 102.011,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Vérification",
+     "t": 100.618
+    },
+    {
+     "w": "rapide",
+     "t": 101.425
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "text": "Si toutes les arêtes autour du but sont à capacité, que renvoie le routeur labyrinthe ?",
+   "start": 103.592,
+   "end": 108.006,
+   "pause_after": 1.3,
+   "words": [
+    {
+     "w": "Si",
+     "t": 103.592
+    },
+    {
+     "w": "toutes",
+     "t": 103.853
+    },
+    {
+     "w": "les",
+     "t": 104.1
+    },
+    {
+     "w": "arêtes",
+     "t": 104.191
+    },
+    {
+     "w": "autour",
+     "t": 104.556
+    },
+    {
+     "w": "du",
+     "t": 104.829
+    },
+    {
+     "w": "but",
+     "t": 104.972
+    },
+    {
+     "w": "sont",
+     "t": 105.168
+    },
+    {
+     "w": "à",
+     "t": 105.324
+    },
+    {
+     "w": "capacité",
+     "t": 105.467
+    },
+    {
+     "w": "que",
+     "t": 106.496
+    },
+    {
+     "w": "renvoie",
+     "t": 106.639
+    },
+    {
+     "w": "le",
+     "t": 106.951
+    },
+    {
+     "w": "routeur",
+     "t": 107.043
+    },
+    {
+     "w": "labyrinthe",
+     "t": 107.368
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "text": "Un chemin au hasard, un chemin par une arête pleine, ou rien du tout ?",
+   "start": 110.316,
+   "end": 113.923,
+   "pause_after": 2.0,
+   "words": [
+    {
+     "w": "Un",
+     "t": 110.316
+    },
+    {
+     "w": "chemin",
+     "t": 110.498
+    },
+    {
+     "w": "au",
+     "t": 110.85
+    },
+    {
+     "w": "hasard",
+     "t": 110.941
+    },
+    {
+     "w": "un",
+     "t": 111.67
+    },
+    {
+     "w": "chemin",
+     "t": 111.774
+    },
+    {
+     "w": "par",
+     "t": 112.087
+    },
+    {
+     "w": "une",
+     "t": 112.256
+    },
+    {
+     "w": "arête",
+     "t": 112.399
+    },
+    {
+     "w": "pleine",
+     "t": 112.647
+    },
+    {
+     "w": "ou",
+     "t": 113.246
+    },
+    {
+     "w": "rien",
+     "t": 113.285
+    },
+    {
+     "w": "du",
+     "t": 113.493
+    },
+    {
+     "w": "tout",
+     "t": 113.649
+    }
+   ]
+  }
+ ]
+}

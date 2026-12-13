@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第06课 · 第2部分 — BFS 波前与硬跳过</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script>
+/* v5.3: follow the site-wide light/dark theme (localStorage "site-theme", written by the page that frames this
+   lesson). Same-origin pages hear the "storage" event, so a toggle on the site flips this page live too. */
+try { var __t = localStorage.getItem("site-theme"); if (__t === "dark" || __t === "light") document.documentElement.dataset.theme = __t; } catch (e) {}
+window.addEventListener("storage", function (e) { if (e.key === "site-theme") document.documentElement.dataset.theme = (e.newValue === "dark" || e.newValue === "light") ? e.newValue : ""; });
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&display=swap">
+<meta name="lesson:title" content="迷宫布线：GCell 网格上的 BFS">
+<meta name="lesson:duration" content="120.6">
+<meta name="lesson:engine" content="5.6">
+<style>
+/* lesson.css — styles for the animated lesson player (lesson-engine.js).
+   Layout: one reading column. A 16:9 stage carries the lesson; captions and transport sit under it,
+   then chapters and the "your turn" bench. Group colours follow the course labs: the group holding
+   the first node name is blue, the next green, then amber and rose; cut edges are red. */
+:root {
+  --bg: #f3f5f2;
+  --surface: #ffffff;
+  --ink: #17201c;
+  --muted: #56625c;
+  --line: #d6ddd8;
+  --stage: #fbfcfa;
+  --edge: #7a8780;
+  --g0: #1d4ed8;
+  --g1: #0f6b5c;
+  --g2: #b45309;
+  --g3: #9f1239;
+  --cut: #dc2626;
+  --heavy: #b45309;
+  --copper: #a8662a;
+  --unplaced: #94a3b8;
+  --tint0: rgba(29, 78, 216, 0.07);
+  --tint1: rgba(15, 107, 92, 0.08);
+  --said: #17201c;
+  --unsaid: #9aa49f;
+  --mark: #fde68a;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1412; --surface: #151d1a; --ink: #e6ece9; --muted: #9ba7a1; --line: #2a3531;
+    --stage: #111916; --edge: #85938c; --g0: #6f8fff; --g1: #36b39b; --g2: #f59e0b; --g3: #fb7185;
+    --cut: #f87171; --heavy: #f59e0b; --copper: #d39a5c; --unplaced: #66758a;
+    --tint0: rgba(111, 143, 255, 0.10); --tint1: rgba(54, 179, 155, 0.10);
+    --said: #e6ece9; --unsaid: #5f6b66; --mark: #78350f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1412; --surface: #151d1a; --ink: #e6ece9; --muted: #9ba7a1; --line: #2a3531;
+  --stage: #111916; --edge: #85938c; --g0: #6f8fff; --g1: #36b39b; --g2: #f59e0b; --g3: #fb7185;
+  --cut: #f87171; --heavy: #f59e0b; --copper: #d39a5c; --unplaced: #66758a;
+  --tint0: rgba(111, 143, 255, 0.10); --tint1: rgba(54, 179, 155, 0.10);
+  --said: #e6ece9; --unsaid: #5f6b66; --mark: #78350f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }   /* v5.4: the canvas itself follows the theme — an embedded page never falls back to the default white in dark mode */
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 48px; margin: 0;
+}
+.wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 22px; }
+header { display: grid; gap: 6px; }
+.eyebrow { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 5vw, 46px); line-height: 1.05; margin: 0; text-wrap: balance; }
+.lede { margin: 0; color: var(--muted); max-width: 62ch; }
+.lede a, .note a { color: inherit; }
+
+/* ---------- player ---------- */
+.player { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.stage { position: relative; aspect-ratio: 16 / 9; max-width: 100%; background: var(--stage); container-type: inline-size; overflow: hidden; }
+.stage svg.scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.layer { position: absolute; inset: 0; pointer-events: none; }
+.ov { position: absolute; opacity: 0; will-change: opacity, transform; }
+.ov [data-a] { display: inline-block; opacity: 0; }
+
+.hl { font-family: var(--display); font-weight: 700; font-size: 4.3cqw; line-height: 1.08; letter-spacing: -0.01em; max-width: 60cqw; }
+.hl b, .tag b, .sub b, .qcard b { color: var(--g0); font-weight: 700; }
+.red { color: var(--cut); }
+.sub { font-family: var(--body); font-size: 2.1cqw; color: var(--muted); font-weight: 600; margin-top: .6cqw; }
+.term { display: grid; gap: .4cqw; background: var(--surface); border: 1px solid var(--line); border-radius: 1.2cqw; padding: 1.4cqw 1.8cqw; box-shadow: 0 .6cqw 2cqw rgba(0,0,0,.06); }
+.term .t { font-family: var(--display); font-size: 3.4cqw; font-weight: 700; }
+.term .d { font-size: 1.9cqw; color: var(--muted); }
+.chip { display: inline-block; font-family: var(--mono); font-size: 2.2cqw; font-weight: 500; padding: .5cqw 1.3cqw; border-radius: 99px; border: 2px solid var(--ink); background: var(--surface); }
+.tag { font-family: var(--body); font-weight: 700; font-size: 2.2cqw; background: var(--surface); border: 1px solid var(--line); border-radius: .9cqw; padding: .6cqw 1.2cqw; }
+.tags { display: grid; gap: 1cqw; justify-items: start; }
+.tag .n, .num { font-family: var(--mono); color: var(--heavy); }
+.label { font-family: var(--display); font-weight: 700; font-size: 2.8cqw; }
+.label.c0 { color: var(--g0); } .label.c1 { color: var(--g1); } .label.c2 { color: var(--g2); } .label.c3 { color: var(--g3); }
+.vocab { display: grid; gap: .8cqw; font-size: 2cqw; }
+.vocab div { background: var(--surface); border: 1px solid var(--line); border-radius: .8cqw; padding: .5cqw 1.1cqw; }
+.vocab b { font-family: var(--display); font-size: 2.3cqw; margin-right: .6cqw; }
+.eq { font-family: var(--mono); font-size: 3.4cqw; font-weight: 500; background: var(--surface); border: 1px solid var(--line); border-radius: 1cqw; padding: 1cqw 1.6cqw; white-space: nowrap; }
+.eq .red { font-weight: 700; }
+.stamp { font-family: var(--display); font-weight: 700; font-size: 6cqw; color: var(--cut); border: .45cqw solid var(--cut); border-radius: 1cqw; padding: .2cqw 1.6cqw; rotate: -9deg; letter-spacing: .06em; text-transform: uppercase; background: color-mix(in srgb, var(--stage) 80%, transparent); }
+.bigq { width: 100cqw; }
+.bigq .q { font-family: var(--display); font-size: 16cqw; font-weight: 700; line-height: 1; color: var(--muted); text-align: center; }
+.bigq .hl { max-width: none; text-align: center; font-size: 3.6cqw; }
+.cmp { display: grid; gap: 1cqw; background: var(--surface); border: 1px solid var(--line); border-radius: 1.4cqw; padding: 2cqw 2.4cqw; width: 62cqw; box-shadow: 0 .8cqw 3cqw rgba(0,0,0,.08); }
+.cmp .row { display: grid; grid-template-columns: 1.4fr .7fr 1.3fr; align-items: baseline; gap: 1.4cqw; font-size: 2.3cqw; }
+.cmp .row .k { font-family: var(--mono); font-size: 3cqw; font-weight: 500; }
+.cmp .bad .k { color: var(--cut); }
+.cmp .good .k { color: var(--g1); }
+/* v5.4 UX: the "Pause & Guess" card is centered in the stage by its overlay — .ov-question spans the whole stage
+   with 12px padding and flex-centers the card, so the storyboard's x/y can no longer push it off the frame. */
+.ov-question { inset: 0; display: flex; align-items: center; justify-content: center; padding: 12px; }
+/* while the auto-pause pins the card, ONLY the asked card (.live, set by the engine) paints above the other
+   checkpoint cards and catches the pointer (scroll a too-tall card, select text); every other card stays
+   click-through, exactly as before — before v5.5 the rule matched every .qcard, so the invisible (opacity-0)
+   later-DOM cards stacked on top of the pinned one and ate its clicks */
+.stage.asking .ov-question.live { z-index: 6; }
+.stage.asking .ov-question.live .qcard { pointer-events: auto; }
+/* v5.4 UX: the card can never be taller than the stage minus the overlay's 24px padding — it scrolls internally
+   (overflow-y) instead of clipping off the bottom edge; vertical spacing tightened a touch for 3-option cards */
+.qcard { background: var(--surface); border: 2px solid var(--ink); border-radius: 1.4cqw; padding: 1.3cqw 2cqw; width: 44cqw; display: grid; gap: .5cqw; max-height: calc(100% - 24px); overflow-y: auto; }
+.qcard .e { font-family: var(--mono); font-size: 1.7cqw; letter-spacing: .1em; text-transform: uppercase; color: var(--heavy); }
+.qcard .q { font-family: var(--display); font-size: 3.1cqw; font-weight: 700; line-height: 1.12; }
+.qcard .h { font-size: 1.8cqw; color: var(--muted); }
+.qbtns { display: none; gap: .8cqw; flex-wrap: wrap; }
+.stage.asking .ov-question.live .qbtns { display: flex; }
+.qbtns .btn { font-size: 1.8cqw; padding: .55cqw 1.2cqw; }
+.qans { color: var(--ink); font-size: 1.9cqw; }
+.qans:empty { display: none; }
+/* v5.4: after an answer the options fold away and Continue ▶ stands out — playback auto-resumes in 2.5 s */
+.qcard.answered .qbtns { display: none; }
+/* v5.4 UX: option buttons render in uniform neutral text before the guess — even if a storyboard label still
+   carried markup, nothing inside a .qbtns button may take the accent colour (the engine also escapes labels) */
+.qcard .qbtns .btn :is(b, strong, .red, .num) { color: inherit; font-weight: inherit; }
+.qrow { display: flex; gap: .9cqw; justify-content: flex-end; }
+.qcard.answered .qrow .qcont { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+/* v5.4 UX: crisp hover/focus on the checkpoint option & action buttons (Skip/Continue too, and the bench copy):
+   an ~11% accent-tinted background + accent border + 1px lift, 120ms — the vars swap, so both themes get it */
+.qbtns .btn, .qrow .btn, .bench-opts .btn { transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, transform 120ms ease; }
+.qbtns .btn:hover, .qbtns .btn:focus-visible,
+.qrow .btn:hover, .qrow .btn:focus-visible,
+.bench-opts .btn:hover, .bench-opts .btn:focus-visible {
+  background: color-mix(in srgb, var(--g0) 11%, var(--surface));
+  border-color: var(--g0); color: var(--ink); cursor: pointer; transform: translateY(-1px);
+}
+/* v5.5 UX: correct/wrong styling appears only AFTER a click (the picked option, plus the right one when the
+   pick is wrong) — before that all options are neutral; the tinted background makes the highlight unmistakable
+   and these rules sit after the hover rules, so they win the equal-specificity tie */
+.qbtns .btn.good { border-color: var(--g1); color: var(--g1); background: color-mix(in srgb, var(--g1) 14%, var(--surface)); }
+.qbtns .btn.bad { border-color: var(--cut); color: var(--cut); background: color-mix(in srgb, var(--cut) 12%, var(--surface)); }
+.thumbs { display: flex; gap: 2cqw; }
+.thumb { background: var(--surface); border: 1px solid var(--line); border-radius: 1.2cqw; padding: 1cqw; display: grid; gap: .4cqw; justify-items: center; width: 22cqw; position: relative; }
+.thumb svg { width: 100%; height: auto; display: block; }
+.thumb .c { font-family: var(--mono); font-size: 1.75cqw; font-weight: 500; white-space: nowrap; }
+.thumb.best { border: 2px solid var(--g1); }
+.thumb .ok { position: absolute; top: -1.6cqw; right: -1.2cqw; background: var(--g1); color: #fff; font-weight: 700; font-size: 1.7cqw; border-radius: 99px; padding: .3cqw 1cqw; }
+
+.counter { display: grid; justify-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 1.2cqw; padding: .9cqw 1.6cqw; min-width: 15cqw; }
+.counter .l, .balance .l { font-family: var(--mono); font-size: 1.6cqw; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.counter .v { font-family: var(--mono); font-size: 6.2cqw; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
+.counter.bad .v { color: var(--cut); }
+.counter.good .v { color: var(--g1); }
+.balance { display: grid; gap: .8cqw; background: var(--surface); border: 1px solid var(--line); border-radius: 1.2cqw; padding: 1.2cqw 1.6cqw; width: 19cqw; }
+.bars { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 1.6cqw; height: 15cqw; align-items: end; }
+.bar { background: var(--g0); border-radius: .5cqw .5cqw 0 0; height: 0; display: flex; justify-content: center; align-items: flex-start; color: #fff; font-family: var(--mono); font-size: 2cqw; padding-top: .3cqw; }
+.bar.c1 { background: var(--g1); } .bar.c2 { background: var(--g2); } .bar.c3 { background: var(--g3); }
+.cap { position: absolute; left: -.6cqw; right: -.6cqw; height: 0; border-top: .3cqw dashed var(--cut); opacity: 0; }
+.cap span { position: absolute; right: 0; top: -2.6cqw; font-family: var(--mono); font-size: 1.5cqw; color: var(--cut); }
+.verdict { font-weight: 700; font-size: 1.9cqw; min-height: 1.2em; }
+.verdict.no { color: var(--cut); }
+.verdict.yes { color: var(--g1); }
+.banner { position: absolute; left: 2cqw; top: 2cqw; display: none; gap: 1cqw; align-items: center; pointer-events: auto; font-size: 1.9cqw; }
+.stage.free .banner { display: flex; }
+.banner b { font-family: var(--display); font-size: 2.6cqw; }
+
+/* svg pieces */
+.node rect { transition: fill .45s, stroke .45s; }
+.g0 rect { fill: var(--g0); stroke: var(--g0); }
+.g1 rect { fill: var(--g1); stroke: var(--g1); }
+.g2 rect { fill: var(--g2); stroke: var(--g2); }
+.g3 rect { fill: var(--g3); stroke: var(--g3); }
+.nu rect { fill: var(--unplaced); stroke: var(--unplaced); }
+.ncell rect { fill: var(--surface); stroke: var(--copper); stroke-width: 3; }
+.node text { fill: #fff; font-family: var(--body); font-weight: 700; font-size: 21px; text-anchor: middle; dominant-baseline: central; }
+.ncell text { fill: var(--ink); }
+.node { cursor: pointer; }
+.node:focus-visible rect { stroke: var(--ink); stroke-width: 4; }
+.main { stroke: var(--edge); stroke-linecap: round; transition: stroke .35s; }
+.wire { stroke: var(--copper); stroke-width: 2.2; stroke-linecap: round; }
+.edge.cut .main { stroke: var(--cut); stroke-dasharray: 10 7; }
+.edge.heavy .main { stroke: var(--heavy); }
+.edge.pulse .main { animation: lesson-pulse 1s ease-in-out 2; }
+@keyframes lesson-pulse { 50% { stroke-width: 12; } }
+.wl rect { fill: var(--stage); stroke: var(--line); transition: fill .3s, stroke .3s; }
+.wl text { fill: var(--ink); font-family: var(--mono); font-size: 16px; font-weight: 500; text-anchor: middle; dominant-baseline: central; }
+.edge.cut .wl rect { stroke: var(--cut); }
+.edge.flash .wl rect { fill: var(--mark); stroke: var(--heavy); }
+.chipbody { fill: none; stroke: var(--copper); stroke-width: 3; }
+.pin { fill: var(--copper); }
+.divider { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 8 8; }
+.tint0 { fill: var(--tint0); }
+.tint1 { fill: var(--tint1); }
+
+/* captions */
+.captions { padding: 14px 18px; border-top: 1px solid var(--line); min-height: 3.6em; font-size: 19px; line-height: 1.45; }
+.captions span { color: var(--unsaid); transition: color .15s; }
+.captions span.said { color: var(--said); }
+.player.nocc .captions { display: none; }
+
+/* transport */
+.transport { display: grid; grid-template-columns: auto 1fr auto; gap: 10px 14px; align-items: center; padding: 12px 16px 14px; border-top: 1px solid var(--line); }
+.play { width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--ink); color: var(--bg); font-size: 18px; cursor: pointer; display: grid; place-items: center; }
+.scrub { display: grid; gap: 4px; min-width: 0; }
+.scrub input { width: 100%; accent-color: var(--g0); }
+.time { font-family: var(--mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.opts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button, .tbtn { font-family: var(--mono); font-size: 13px; padding: 6px 9px; border: 0; background: var(--surface); color: var(--ink); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.tbtn { border: 1px solid var(--line); border-radius: 8px; }
+.tbtn[aria-pressed="false"] { color: var(--muted); text-decoration: line-through; }
+/* v5.6: questions toggle + volume cluster */
+.qbtn[aria-pressed="false"] { color: var(--muted); text-decoration: line-through; }
+.volbox { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); border-radius: 8px; padding: 2px 8px; background: var(--surface); }
+.volbox .vbtn { border: 0; background: none; cursor: pointer; font-size: 14px; padding: 4px 2px; line-height: 1; }
+.volbox .vol { width: 90px; accent-color: var(--g0); }
+.volval { font-family: var(--mono); font-size: 12px; color: var(--muted); min-width: 3ch; text-align: right; font-variant-numeric: tabular-nums; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--g0); outline-offset: 2px; }
+@media (max-width: 620px) {
+  .transport { grid-template-columns: auto 1fr; }
+  .opts { grid-column: 1 / -1; justify-content: flex-start; }
+  .captions { font-size: 16px; }
+}
+
+/* chapters + bench */
+.chapters { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.chapters button { width: 100%; display: grid; grid-template-columns: 4.5em 1fr; gap: 10px; text-align: left; background: none; border: 0; border-left: 3px solid var(--line); padding: 6px 12px; font: inherit; color: var(--muted); cursor: pointer; }
+.chapters button .ts { font-family: var(--mono); font-size: 14px; font-variant-numeric: tabular-nums; }
+.chapters button[aria-current="true"] { border-left-color: var(--g0); color: var(--ink); font-weight: 600; }
+.cols { display: grid; grid-template-columns: 1fr 1.25fr; gap: 22px; align-items: start; }
+@media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+h2 { font-family: var(--display); font-size: 24px; margin: 0 0 8px; }
+.bench { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: grid; gap: 14px; min-width: 0; }
+.bench.pulse { animation: lesson-benchin 1.2s ease 2; }
+@keyframes lesson-benchin { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--g0) 35%, transparent); } }
+.bench p { margin: 0; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.btn { font: 600 15px var(--body); padding: 8px 14px; border-radius: 9px; border: 1px solid var(--ink); background: var(--surface); color: var(--ink); cursor: pointer; }
+.btn.primary { background: var(--ink); color: var(--bg); }
+.seedbox { width: 5.5em; font: 500 15px var(--mono); padding: 7px 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.feedback { border-left: 3px solid var(--g1); padding: 4px 0 4px 12px; }
+.feedback:empty { display: none; }
+.readout { font-family: var(--mono); font-size: 14.5px; background: var(--bg); border-radius: 8px; padding: 10px 12px; font-variant-numeric: tabular-nums; }
+.note { font-size: 14px; color: var(--muted); max-width: 70ch; }
+.ok { color: var(--g1); font-weight: 700; } .no { color: var(--cut); font-weight: 700; }
+.norec .node rect, .norec .main, .norec .wl rect { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .node rect, .main, .wl rect, .captions span { transition: none !important; }
+  .edge.pulse .main, .bench.pulse { animation: none; }
+}
+
+/* ---------- floorplan scene (B*-tree + floor of blocks) ----------
+   Block colours come from the lab (one fixed colour per block id, the course's paper palette) and are set inline.
+   Tree links: left child = solid ("next door"), right child = dashed ("upstairs"). The skyline is amber. */
+:root { --sky: #d97706; --waste: rgba(220, 38, 38, 0.10); --over: rgba(220, 38, 38, 0.13); --gridline: #e3e8e4; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sky: #fbbf24; --waste: rgba(248, 113, 113, 0.14); --over: rgba(248, 113, 113, 0.16); --gridline: #1f2a26; } }
+:root[data-theme="dark"] { --sky: #fbbf24; --waste: rgba(248, 113, 113, 0.14); --over: rgba(248, 113, 113, 0.16); --gridline: #1f2a26; }
+.fp-gridlines line { stroke: var(--gridline); stroke-width: 1; }
+.fp-outline { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 9 6; opacity: .55; }
+.fp-outline-lab { font-family: var(--mono); font-size: 14px; fill: var(--muted); text-anchor: end; }
+.fp-floorline { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.fp-axis text { font-family: var(--mono); font-size: 12.5px; fill: var(--muted); text-anchor: middle; dominant-baseline: central; }
+.fp-axis .fp-axis-y { text-anchor: end; }
+.fp-overzone { fill: url(#fp-over); stroke: none; transition: opacity .3s; }
+.fp-over-line { stroke: var(--cut); stroke-width: 2.4; opacity: .55; }
+.fp-hatch-bg { fill: var(--waste); }
+.fp-hatch-line { stroke: var(--cut); stroke-width: 2; opacity: .35; }
+.fp-waste { fill: url(#fp-hatch); }
+.fpb rect { stroke-width: 2; fill-opacity: .92; }
+.fpb .fp-bid { fill: #fff; font-family: var(--body); font-weight: 700; font-size: 21px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.fpb .fp-dim { fill: #fff; font-family: var(--mono); font-size: 12.5px; text-anchor: middle; dominant-baseline: central; opacity: .9; pointer-events: none; }
+.fpb.out rect { stroke: var(--cut); stroke-width: 4; stroke-dasharray: 7 4; }
+.fpb.hl rect, .fpn.hl circle:not(.fp-ring) { stroke: var(--ink); stroke-width: 4; }
+.fp-sky { fill: none; stroke: var(--sky); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.fp-bbox { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 10 6; }
+.fp-bboxlab rect { fill: var(--surface); stroke: var(--ink); stroke-width: 1.5; }
+.fp-bboxlab text { font-family: var(--mono); font-size: 15px; font-weight: 500; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+.fp-coords circle { fill: var(--ink); }
+.fp-coords text { font-family: var(--mono); font-size: 13px; font-weight: 500; fill: var(--ink); paint-order: stroke; stroke: var(--stage); stroke-width: 4px; }
+.fp-edge { stroke: var(--edge); stroke-width: 3; stroke-linecap: round; }
+.fp-edge.right { stroke-dasharray: 8 6; }
+.fpn circle { stroke-width: 3; }
+.fpn .fp-ring { fill: none; stroke: var(--ink); stroke-width: 3; opacity: 0; }
+.fpn.hl .fp-ring { opacity: 1; }
+.fpn text { font-family: var(--body); font-weight: 700; font-size: 20px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.fpk { cursor: pointer; }
+.fpk:focus-visible { outline: none; }
+.fpk:focus-visible rect, .fpk:focus-visible circle:not(.fp-ring) { stroke: var(--ink); stroke-width: 4; }
+.fp-badges circle { fill: var(--ink); }
+.fp-badges text { fill: var(--bg); font-family: var(--mono); font-size: 12.5px; font-weight: 500; text-anchor: middle; dominant-baseline: central; }
+.fp-link rect { fill: var(--surface); stroke: var(--line); }
+.fp-link text { font-family: var(--body); font-size: 13px; font-weight: 600; fill: var(--muted); text-anchor: middle; dominant-baseline: central; }
+.fp-legal { font-family: var(--body); font-weight: 700; font-size: 1.9cqw; background: var(--surface); border: 2px solid var(--line); border-radius: .9cqw; padding: .4cqw 1.1cqw; white-space: nowrap; }
+.fp-legal.yes { color: var(--g1); border-color: var(--g1); }
+.fp-legal.no { color: var(--cut); border-color: var(--cut); }
+.fp-counter { min-width: 17cqw; }
+.fp-thumb svg { max-height: 16cqw; }
+.fp-ops .btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.norec .fp-overzone { transition: none !important; }
+
+/* ---------- placement scene (v5) ---------- */
+.pl-chip { fill: var(--tint0); stroke: none; }
+.pl-gridlines line { stroke: var(--line); stroke-width: 1; opacity: .55; }
+/* v5.1 heat grid: the GCell lattice and one tile per GCell, painted from the deposit replay */
+.pl-glines line { stroke: var(--heavy); stroke-width: 1.4; stroke-dasharray: 6 4; opacity: .6; }
+.pl-tile { stroke: none; }
+.pl-tilering { fill: none; stroke: var(--ink); stroke-width: 3; opacity: 0; }
+.pl-tilering.hl { opacity: 1; }
+.pl-wall { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 10 6; opacity: .5; transition: stroke .15s, opacity .15s; }
+.pl-wall.hit { stroke: var(--cut); opacity: 1; }
+.pl-axis text { font-family: var(--mono); font-size: 12px; fill: var(--muted); text-anchor: middle; dominant-baseline: central; }
+.pl-axis .pl-axis-y { text-anchor: end; }
+.pl-net rect { fill: var(--edge); fill-opacity: .05; stroke: var(--edge); stroke-width: 1.6; }
+.pl-net line { stroke: var(--copper); stroke-width: 2.4; stroke-linecap: round; opacity: .8; }
+.pl-net text { font-family: var(--mono); font-size: 13px; font-weight: 500; fill: var(--ink); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--stage); stroke-width: 4px; }
+.pl-net.hot rect { stroke: var(--heavy); stroke-width: 2.6; fill: var(--heavy); fill-opacity: .08; }
+.pl-trial { fill: none; stroke: var(--heavy); stroke-width: 2; stroke-dasharray: 6 5; }
+.plk { cursor: grab; outline: none; touch-action: none; }
+.plk rect { stroke: var(--surface); stroke-width: 1.5; }
+.plk text, .pl-ghost text { fill: #fff; font-family: var(--body); font-weight: 700; font-size: 16px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.plk .pl-ring { fill: none; stroke: var(--ink); stroke-width: 2.5; opacity: 0; }
+.plk.hl .pl-ring, .plk:focus-visible .pl-ring { opacity: 1; }
+.plk.pad rect:not(.pl-ring) { stroke: var(--ink); stroke-width: 2.5; }
+.pl-ghost rect { fill: var(--heavy); fill-opacity: .35; stroke: var(--heavy); stroke-width: 2; stroke-dasharray: 5 4; }
+.pl-ghost.bad rect { fill: var(--cut); stroke: var(--cut); }
+.pl-ghost text { fill: var(--ink); }
+.pl-bestpos rect { fill: none; stroke-width: 2.2; stroke-dasharray: 4 4; }
+.pl-thermo .tube { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+.pl-thermo text { font-family: var(--mono); font-size: 13px; fill: var(--muted); text-anchor: middle; }
+.pl-thermo text.v { font-size: 14px; font-weight: 500; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.pl-card text { font-family: var(--body); font-size: 18px; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.pl-card .delta { font-family: var(--mono); font-size: 21px; font-weight: 500; }
+.pl-card .delta.worse, .pl-card .verdict.no { fill: var(--cut); }
+.pl-card .delta.better, .pl-card .verdict.yes { fill: var(--g1); }
+.pl-card .delta.free, .pl-card .verdict.free { fill: var(--muted); }
+.pl-card .verdict { font-weight: 700; font-size: 22px; text-anchor: end; }
+.pl-dice .track { fill: var(--line); fill-opacity: .55; stroke: var(--edge); stroke-width: 1.2; }
+.pl-dice .pfill { fill: var(--g1); opacity: .75; }
+.pl-dice .pfill.sure { opacity: .3; }
+.pl-dice text { font-family: var(--body); font-size: 15.5px; fill: var(--muted); }
+.pl-dice text.u { font-family: var(--mono); font-size: 13.5px; text-anchor: middle; fill: var(--ink); }
+.pl-dice .marker line { stroke: var(--ink); stroke-width: 2.5; }
+.pl-dice .marker circle { fill: var(--ink); stroke: var(--surface); stroke-width: 2; }
+.pl-dice .marker.yes circle { fill: var(--g1); } .pl-dice .marker.no circle { fill: var(--cut); }
+.pl-tally text { font-family: var(--body); font-size: 17px; font-weight: 600; fill: var(--ink); font-variant-numeric: tabular-nums; white-space: pre; }
+.pl-tally text.kinds { font-size: 15px; font-weight: 400; fill: var(--muted); }
+.pl-chart .axis, .pl-spread .axis { stroke: var(--edge); stroke-width: 1.5; }
+.pl-chart .cur { fill: none; stroke: var(--g0); stroke-width: 2.4; stroke-linejoin: round; }
+.pl-chart .best { fill: none; stroke: var(--g1); stroke-width: 2; stroke-dasharray: 5 4; }
+.pl-chart .dot { fill: var(--g0); stroke: var(--surface); stroke-width: 2; }
+.pl-chart .startline { stroke: var(--edge); stroke-width: 1; stroke-dasharray: 3 5; }
+.pl-chart text, .pl-spread text { font-family: var(--mono); font-size: 12.5px; fill: var(--muted); }
+.pl-chart .tick { text-anchor: end; dominant-baseline: central; }
+.pl-chart .tick.x, .pl-spread .tick.x { text-anchor: start; dominant-baseline: auto; }
+.pl-chart .tick.x.end { text-anchor: end; } .pl-spread .tick.x.mid { text-anchor: middle; }
+.pl-chart .lab.start { text-anchor: end; }
+.pl-chart .lab.bestl { fill: var(--g1); font-weight: 500; }
+.pl-spread .d { fill: var(--edge); }
+.pl-spread .d.hot { fill: var(--heavy); stroke: var(--surface); stroke-width: 1.5; }
+.pl-spread .median { stroke: var(--g0); stroke-width: 2; stroke-dasharray: 5 4; }
+.pl-spread .lab.med { fill: var(--g0); }
+.pl-spread .lab.hot { fill: var(--heavy); font-weight: 500; font-size: 13.5px; paint-order: stroke; stroke: var(--stage); stroke-width: 4px; }
+.pl-spread .lab.endl { text-anchor: end; }
+.pl-spread .lead { stroke: var(--heavy); stroke-width: 1.2; }
+.pl-spread .scap { font-family: var(--body); font-size: 15px; fill: var(--ink); }
+.pl-counter { min-width: 17cqw; }
+.pl-ops label { display: inline-flex; gap: 6px; align-items: center; font-size: 14.5px; }
+.pl-seed { width: 5.5em; font: inherit; padding: 5px 7px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.pl-thumb svg { width: 11cqw; }
+.pl-piles rect { fill: none; stroke: var(--cut); stroke-width: 3; }
+.pl-piles circle { fill: var(--cut); stroke: var(--surface); stroke-width: 2; }
+.pl-piles text { fill: #fff; font-family: var(--mono); font-weight: 500; font-size: 13px; text-anchor: middle; dominant-baseline: central; }
+.pl-land .ground { fill: var(--tint1); stroke: none; }
+.pl-land .line { fill: none; stroke: var(--g1); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pl-land .ball { fill: var(--heavy); stroke: var(--surface); stroke-width: 2.5; }
+.pl-land .lab { font-family: var(--body); font-size: 15.5px; font-weight: 600; fill: var(--ink); text-anchor: middle; }
+
+/* ---------- inside the all-parts player ---------- */
+html.embedded body { background: transparent; padding: 0; margin: 0; }
+html.embedded .wrap { padding: 14px 16px 6px; }   /* v5.4: clean padding when framed by the player (was 0) */
+/* v5.4: the part-title header is a surface card in BOTH themes, so dark mode keeps a readable heading on a
+   dark surface instead of pale text on the transparent (white-default) canvas */
+html.embedded .wrap > header { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+html.embedded .wrap > header .eyebrow { display: none; }
+html.embedded .wrap > header h1 { font-size: clamp(20px, 2.6vw, 28px); margin-top: 0; }
+
+/* ---------- subtitles menu ---------- */
+.subsel { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.subsel select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 5px 6px; }
+.captions:lang(zh) { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif; letter-spacing: .02em; }
+
+/* ---------- sounds button ---------- */
+.sbtn { font-family: var(--mono); font-size: 13px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.sbtn[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.sbtn[aria-pressed="false"] { color: var(--muted); }
+.opts { flex-wrap: wrap; }
+
+</style>
+</head>
+<body>
+<div id="lesson-root"></div>
+<audio id="lesson-audio" preload="metadata" src="lesson-zh.m4a"></audio>
+<script src="../lesson-engine.js"></script>
+<script>
+LessonEngine.mount({"sb": {"scene": "graph", "graph": {"nodes": ["00", "10", "20", "30", "01", "11", "21", "31"], "edges": [["00", "10", 2], ["10", "20", 2], ["20", "30", 2], ["01", "11", 2], ["11", "21", 2], ["21", "31", 2], ["00", "01", 2], ["10", "11", 2], ["20", "21", 2], ["30", "31", 2]], "groups": 2, "cap": 4}, "poses": {"base": {"00": [230, 375], "10": [385, 375], "20": [540, 375], "30": [695, 375], "01": [230, 215], "11": [385, 215], "21": [540, 215], "31": [695, 215]}}, "splits": {"all": "00,10,20,30,01,11,21,31"}, "chip": {"x": 150, "y": 150, "w": 620, "h": 300}, "cameras": {"grid": [462, 295, 680]}, "initial": {"pose": "base", "split": "00,10,20,30,01,11,21,31", "shape": "node", "wires": false, "dim": 1}, "bench": {}, "claims": [{"split": "all", "cut": 0}], "pausing": {"between": 0.55, "scene": 0.9, "question": 1.3, "tail": 2.0}, "strings": {"en": {"graph": "GCell graph", "cell": "GCell {n}: click to toggle visited", "clickHint": "Click a GCell on the stage to mark it visited (or unmark it).", "noSplitNoDeal": "No marks yet. Click a GCell on the stage to toggle it.", "noSplit": "No marks yet. Click a GCell.", "backMsg": "Back in the lesson. Click a GCell to try again.", "yourSplit": "Your marks", "cut": "frontier edges", "sides": "visited | unvisited", "cutsize": "frontier", "perSide": "per colour", "legal": "all marked", "notLegal": "unmarked remain", "verdictYes": "all marked", "verdictNo": "marks missing", "toPlace": "unmarked: {list}", "paused": "Paused — try it, then press play", "turn": "Your turn"}}, "pageTitle": {"en": "Lesson 06 · Part 2 — BFS wavefront, hard skip", "fr": "Leçon 06 · Partie 2 — Front d'onde BFS, saut dur", "zh": "第06课 · 第2部分 — BFS 波前与硬跳过"}, "eyebrow": {"en": "Global routing · Lesson 06 · Part 2 of 3", "fr": "Routage global · Leçon 06 · Partie 2 sur 3", "zh": "全局布线 · 第06课 · 第 2/3 部分"}, "title": {"en": "Maze routing: BFS on the GCell graph", "fr": "Le labyrinthe : BFS sur le graphe de GCells", "zh": "迷宫布线：GCell 网格上的 BFS"}, "lede": {"en": "Watch the wavefront detour around the saturated edge. Click GCells to mark them visited.", "fr": "Regardez le front d'onde contourner l'arête saturée. Cliquez sur les GCells pour les marquer.", "zh": "看波前绕开饱和边。点击 GCell 可标记为已访问。"}, "note": {"en": "Core scope of Lesson 06.", "fr": "Cœur de la leçon 06.", "zh": "第06课的核心内容。"}, "anchors": {"maze": {"slide": 1, "en": "Maze", "fr": "Labyrinthe", "zh": "迷宫"}, "bfs": {"slide": 1, "en": "breadth", "fr": "largeur", "zh": "广度"}, "shortest": {"slide": 1, "en": "shortest", "fr": "plus court", "zh": "最短"}, "skip": {"slide": 2, "en": "skip", "fr": "saut", "zh": "跳过"}, "usage2": {"slide": 2, "en": "usage", "fr": "usage", "zh": "用量"}, "cap2": {"slide": 2, "en": "capacity", "fr": "capacité", "zh": "容量"}, "never": {"slide": 2, "en": "never", "fr": "jamais", "zh": "绝不"}, "wavefront": {"slide": 3, "en": "wavefront", "fr": "front", "zh": "波前"}, "saturated2": {"slide": 3, "en": "saturated", "fr": "saturée", "zh": "饱和"}, "green": {"slide": 3, "en": "Green", "fr": "Verts", "zh": "绿色"}, "detour": {"slide": 4, "en": "detour", "fr": "détour", "zh": "绕行"}, "feasible": {"slide": 4, "en": "feasible", "fr": "faisable", "zh": "可行"}, "sequential": {"slide": 5, "en": "sequentially", "fr": "séquentiellement", "zh": "顺序"}, "magic": {"slide": 5, "en": "magic", "fr": "magique", "zh": "魔法"}, "check": {"slide": 6, "en": "check", "fr": "vérif", "zh": "检查"}}, "pauses": [{"after": "@bfs", "sec": 0.8}, {"after": "@skip", "sec": 0.9}, {"after": "@wavefront", "sec": 1.4}, {"after": "@detour", "sec": 1.2}], "timeline": [{"at": "@bfs", "wires": true}, {"at": "@wavefront", "split": "00,20,30|10,11,01"}, {"at": "@wavefront+0.1", "dim": 0.12}, {"at": "@saturated2+0.6", "dim": 1}, {"at": "@green", "split": "00,20|10,11,01,21,30,31"}, {"at": "@detour", "split": "00,20|10,11,01,21,30,31"}, {"at": "@sequential", "dim": 0.12}], "show": [{"show": "labels", "from": "start", "to": "end", "stagger": 0.25}, {"show": "chip", "from": "start", "to": "end"}, {"show": "weights", "from": "@bfs", "to": "end"}, {"show": "flash", "from": "@wavefront", "to": "@green", "edges": ["10-11", "11-01"]}, {"show": "flash", "from": "@green", "to": "@detour+1", "edges": ["11-21"]}, {"show": "flash", "from": "@detour", "to": "@sequential", "edges": ["21-31", "31-30", "30-20"]}, {"show": "pulse", "from": "@wavefront", "to": "@detour+2", "edges": ["10-20", "10-00", "01-00", "21-20"]}, {"show": "heavy", "from": "@detour+0.8", "to": "end", "edges": ["10-11", "11-21", "21-31", "31-30", "30-20"]}], "overlays": [{"from": "start+0.2", "to": "@skip", "x": 4, "y": 6, "type": "headline", "text": {"en": "Maze = **BFS** on the GCell graph", "fr": "Labyrinthe = **BFS** sur le graphe de GCells", "zh": "迷宫 = GCell 网格上的 **BFS**"}}, {"from": "@skip", "to": "@usage2+2.4", "x": 4, "y": 6, "type": "term", "text": {"en": "Hard skip", "fr": "Saut dur", "zh": "硬跳过"}, "sub": {"en": "usage ≥ capacity ⇒ the edge is never crossed", "fr": "usage ≥ capacité ⇒ l'arête n'est jamais empruntée", "zh": "用量 ≥ 容量 ⇒ 该边绝不被穿过"}}, {"from": "@wavefront", "to": "@green+0.6", "x": 4, "y": 6, "type": "headline", "text": {"en": "The wavefront pours around the top", "fr": "Le front d'onde passe par le haut", "zh": "波前从上方绕行"}}, {"from": "@saturated2", "to": "@green+1", "x": 40, "y": 76, "type": "tag", "text": {"en": "!!skipped!! 3/2 on 1,0–2,0", "fr": "!!ignorée!! 3/2 sur 1,0–2,0", "zh": "!!已跳过!! 1,0–2,0 边为 3/2"}}, {"from": "@detour", "to": "@sequential", "x": 4, "y": 6, "type": "headline", "text": {"en": "The detour: 6 GCells, **all feasible**", "fr": "Le détour : 6 GCells, **toutes faisables**", "zh": "绕行路径：6 个 GCell，**全部可行**"}}, {"from": "@sequential+0.3", "to": "@check", "x": 4, "y": 28, "type": "compare", "rows": [{"tone": "bad", "label": {"en": "L-HV total", "fr": "Total L-HV", "zh": "L-HV 总计"}, "value": "##3##", "note": {"en": "max 2 · 2 edges", "fr": "max 2 · 2 arêtes", "zh": "最大 2 · 2 条边"}}, {"tone": "good", "label": {"en": "maze total", "fr": "Total labyrinthe", "zh": "迷宫总计"}, "value": "##2##", "note": {"en": "max 1 · 2 edges", "fr": "max 1 · 2 arêtes", "zh": "最大 1 · 2 条边"}}]}, {"from": "@wavefront", "to": "@saturated2+0.6", "x": 32, "y": 20, "type": "question", "q": 0}, {"from": "@check", "to": "end", "x": 32, "y": 20, "type": "question"}], "questions": [{"at": "@wavefront+0.1", "text": {"en": "The direct edge 1,0–2,0 is saturated (3/2). Will the BFS cross it?", "fr": "L'arête directe 1,0–2,0 est saturée (3/2). Le BFS va-t-il la traverser ?", "zh": "直达边 1,0–2,0 已饱和（3/2）。BFS 会穿过它吗？"}, "hint": {"en": "One rule decides.", "fr": "Une seule règle décide.", "zh": "一条规则决定。"}, "options": [{"label": {"en": "Yes, at a high penalty", "fr": "Oui, avec une forte pénalité", "zh": "会，以很高的惩罚"}, "reply": {"en": "Only the legacy soft-penalty engine does that.", "fr": "Seul l'ancien moteur à pénalité douce fait ça.", "zh": "只有旧版软惩罚引擎会那样做。"}}, {"label": {"en": "No — it is skipped", "fr": "Non — elle est ignorée", "zh": "不——它会被跳过"}, "correct": true, "reply": {"en": "**Skipped.** Watch the red cross appear on that edge.", "fr": "**Ignorée.** Regardez la croix rouge sur cette arête.", "zh": "**已跳过。** 看那条边上出现红色十字。"}}, {"label": {"en": "The search stops", "fr": "La recherche s'arrête", "zh": "搜索停止"}, "reply": {"en": "No — the wavefront detours around it.", "fr": "Non — le front d'onde la contourne.", "zh": "不——波前会绕开它。"}}]}], "question": {"at": "@check", "text": {"en": "If every edge around the goal is at capacity, the maze router returns…", "fr": "Si toutes les arêtes autour du but sont à capacité, le labyrinthe renvoie…", "zh": "如果目标周围所有边都满了，迷宫布线器返回……"}, "hint": {"en": "Think about the queue emptying.", "fr": "Pensez à la file qui se vide.", "zh": "想想队列被排空的样子。"}, "options": [{"label": {"en": "A random path", "fr": "Un chemin au hasard", "zh": "随机路径"}, "reply": {"en": "No — maze never invents a path.", "fr": "Non — le labyrinthe n'invente jamais de chemin.", "zh": "不——迷宫从不凭空造路径。"}}, {"label": {"en": "A path through a full edge", "fr": "Un chemin par une arête pleine", "zh": "穿过满边的路径"}, "reply": {"en": "No — full edges are hard-skipped.", "fr": "Non — les arêtes pleines sont ignorées.", "zh": "不——满边会被硬跳过。"}}, {"label": {"en": "None — no feasible path", "fr": "None — aucun chemin faisable", "zh": "None——没有可行路径"}, "correct": true, "reply": {"en": "**None.** The queue empties; part 3 shows the fallback.", "fr": "**None.** La file se vide ; la partie 3 montre le repli.", "zh": "**None。** 队列排空；第3部分展示回退方案。"}}]}, "chapters": [{"at": "start", "title": {"en": "Maze routing", "fr": "Le labyrinthe", "zh": "迷宫布线"}}, {"at": "@skip", "title": {"en": "The hard-skip rule", "fr": "La règle du saut dur", "zh": "硬跳过规则"}}, {"at": "@wavefront", "title": {"en": "The wavefront", "fr": "Le front d'onde", "zh": "波前"}}, {"at": "@detour", "title": {"en": "The detour", "fr": "Le détour", "zh": "绕行"}}, {"at": "@sequential", "title": {"en": "Sequential totals", "fr": "Totaux séquentiels", "zh": "顺序总计"}}, {"at": "@check", "title": {"en": "Pause and predict", "fr": "Pause et prédiction", "zh": "暂停并预测"}}], "part": 2, "slides": [1, 6]}, "timing": {"lang": "zh", "slides": [1, 6], "source": "edge-tts", "voice": "zh-CN-YunxiNeural", "rate": "-4%", "words": "exact", "duration": 120.594, "sentences": [{"slide": 1, "text": "迷宫布线直接搜索 GCell 网格图。", "start": 0.102, "end": 2.954, "pause_after": 0.55, "words": [{"w": "迷宫", "t": 0.102}, {"w": "布线", "t": 0.415}, {"w": "直接", "t": 0.883}, {"w": "搜索", "t": 1.144}, {"w": "GCell", "t": 1.717}, {"w": "网格图", "t": 2.29}]}, {"slide": 1, "text": "它从起点 GCell 到目标 GCell 运行广度优先搜索。", "start": 4.516, "end": 9.008, "pause_after": 0.8, "words": [{"w": "它", "t": 4.516}, {"w": "从", "t": 4.711}, {"w": "起点", "t": 4.907}, {"w": "GCell", "t": 5.506}, {"w": "到", "t": 6.105}, {"w": "目标", "t": 6.235}, {"w": "GCell", "t": 6.808}, {"w": "运行", "t": 7.498}, {"w": "广度", "t": 7.849}, {"w": "优先", "t": 8.266}, {"w": "搜索", "t": 8.644}]}, {"slide": 1, "text": "搜索第一次到达目标时，找到的路径就是一条最短可行路径。", "start": 10.836, "end": 16.083, "pause_after": 1.4500000000000002, "words": [{"w": "搜索", "t": 10.836}, {"w": "第一次", "t": 11.383}, {"w": "到达", "t": 11.917}, {"w": "目标", "t": 12.19}, {"w": "时", "t": 12.516}, {"w": "找到", "t": 13.232}, {"w": "的", "t": 13.557}, {"w": "路径", "t": 13.662}, {"w": "就", "t": 14.274}, {"w": "是", "t": 14.469}, {"w": "一条", "t": 14.586}, {"w": "最", "t": 14.899}, {"w": "短", "t": 15.133}, {"w": "可行", "t": 15.367}, {"w": "路径", "t": 15.745}]}, {"slide": 2, "text": "关键的规则是跳过。", "start": 18.55, "end": 20.047, "pause_after": 0.9, "words": [{"w": "关键", "t": 18.55}, {"w": "的", "t": 18.928}, {"w": "规则", "t": 19.019}, {"w": "是", "t": 19.383}, {"w": "跳", "t": 19.501}, {"w": "过", "t": 19.813}]}, {"slide": 2, "text": "在跨过某条边之前，迷宫会读取该边当前的用量。", "start": 21.946, "end": 26.048, "pause_after": 0.55, "words": [{"w": "在", "t": 21.946}, {"w": "跨过", "t": 22.141}, {"w": "某", "t": 22.48}, {"w": "条", "t": 22.61}, {"w": "边", "t": 22.779}, {"w": "之前", "t": 22.949}, {"w": "迷宫", "t": 23.795}, {"w": "会", "t": 24.147}, {"w": "读取", "t": 24.303}, {"w": "该", "t": 24.85}, {"w": "边当前", "t": 25.058}, {"w": "的", "t": 25.553}, {"w": "用量", "t": 25.631}]}, {"slide": 2, "text": "如果用量大于等于容量，这条边就被跳过。", "start": 27.632, "end": 31.2, "pause_after": 0.55, "words": [{"w": "如果", "t": 27.632}, {"w": "用量", "t": 27.945}, {"w": "大于", "t": 28.348}, {"w": "等于", "t": 28.739}, {"w": "容量", "t": 28.973}, {"w": "这", "t": 29.794}, {"w": "条", "t": 29.976}, {"w": "边", "t": 30.145}, {"w": "就", "t": 30.458}, {"w": "被", "t": 30.614}, {"w": "跳", "t": 30.731}, {"w": "过", "t": 31.018}]}, {"slide": 2, "text": "它绝不被穿过，哪怕一次。", "start": 32.742, "end": 35.216, "pause_after": 1.4500000000000002, "words": [{"w": "它", "t": 32.742}, {"w": "绝不", "t": 32.911}, {"w": "被", "t": 33.289}, {"w": "穿过", "t": 33.406}, {"w": "哪怕", "t": 34.344}, {"w": "一次", "t": 34.838}]}, {"slide": 3, "text": "看波前从 GCell 1,0 里的 E 扩展到 2,0 里的 F。", "start": 37.696, "end": 42.983, "pause_after": 1.4, "words": [{"w": "看", "t": 37.696}, {"w": "波", "t": 37.956}, {"w": "前", "t": 38.1}, {"w": "从", "t": 38.438}, {"w": "GCell", "t": 38.985}, {"w": "1", "t": 39.519}, {"w": "0 里", "t": 40.053}, {"w": "的", "t": 40.417}, {"w": "E", "t": 40.782}, {"w": "扩展", "t": 40.925}, {"w": "到", "t": 41.264}, {"w": "2", "t": 41.472}, {"w": "0 里", "t": 42.006}, {"w": "的", "t": 42.384}, {"w": "F", "t": 42.501}]}, {"slide": 3, "text": "直达边已经饱和，所以广度优先搜索跳过它，从上方绕行。", "start": 45.384, "end": 50.293, "pause_after": 0.55, "words": [{"w": "直达", "t": 45.384}, {"w": "边", "t": 45.71}, {"w": "已经", "t": 45.944}, {"w": "饱和", "t": 46.178}, {"w": "所以", "t": 47.051}, {"w": "广度", "t": 47.35}, {"w": "优先", "t": 47.676}, {"w": "搜索", "t": 48.04}, {"w": "跳", "t": 48.353}, {"w": "过", "t": 48.548}, {"w": "它", "t": 48.652}, {"w": "从", "t": 49.186}, {"w": "上方", "t": 49.408}, {"w": "绕行", "t": 49.772}]}, {"slide": 3, "text": "绿色节点是已访问的；红色十字是被跳过的边。", "start": 51.862, "end": 56.068, "pause_after": 1.4500000000000002, "words": [{"w": "绿色", "t": 51.862}, {"w": "节点", "t": 52.227}, {"w": "是", "t": 52.643}, {"w": "已", "t": 52.787}, {"w": "访问", "t": 52.904}, {"w": "的", "t": 53.333}, {"w": "红色", "t": 53.945}, {"w": "十字", "t": 54.401}, {"w": "是", "t": 55.104}, {"w": "被", "t": 55.3}, {"w": "跳", "t": 55.417}, {"w": "过", "t": 55.625}, {"w": "的", "t": 55.716}, {"w": "边", "t": 55.794}]}, {"slide": 4, "text": "波前经过 1,1，再到 2,1，再到 3,1，向下到 3,0，最后回到 2,0 才到达目标。", "start": 58.52, "end": 68.234, "pause_after": 0.55, "words": [{"w": "波前", "t": 58.52}, {"w": "经过", "t": 58.963}, {"w": "1", "t": 59.262}, {"w": "1", "t": 59.913}, {"w": "再", "t": 60.499}, {"w": "到", "t": 60.669}, {"w": "2", "t": 60.812}, {"w": "1", "t": 61.359}, {"w": "再", "t": 62.01}, {"w": "到", "t": 62.179}, {"w": "3", "t": 62.335}, {"w": "1", "t": 62.895}, {"w": "向下", "t": 63.598}, {"w": "到", "t": 64.093}, {"w": "3", "t": 64.249}, {"w": "0", "t": 64.835}, {"w": "最后", "t": 65.59}, {"w": "回到", "t": 65.955}, {"w": "2", "t": 66.241}, {"w": "0", "t": 66.762}, {"w": "才", "t": 67.244}, {"w": "到达", "t": 67.504}, {"w": "目标", "t": 67.791}]}, {"slide": 4, "text": "这条绕行路径有 6 个 GCell，但每条边都可行。", "start": 69.798, "end": 74.16, "pause_after": 1.2, "words": [{"w": "这", "t": 69.798}, {"w": "条", "t": 69.993}, {"w": "绕行", "t": 70.202}, {"w": "路径", "t": 70.553}, {"w": "有", "t": 71.022}, {"w": "6 个", "t": 71.217}, {"w": "GCell", "t": 71.803}, {"w": "但", "t": 72.715}, {"w": "每", "t": 72.91}, {"w": "条", "t": 73.079}, {"w": "边", "t": 73.262}, {"w": "都", "t": 73.496}, {"w": "可行", "t": 73.652}]}, {"slide": 4, "text": "迷宫宁愿走更长的可行路径，也不要更短的溢出路径。", "start": 76.374, "end": 80.71, "pause_after": 1.4500000000000002, "words": [{"w": "迷宫", "t": 76.374}, {"w": "宁愿", "t": 76.791}, {"w": "走", "t": 77.273}, {"w": "更", "t": 77.481}, {"w": "长", "t": 77.65}, {"w": "的", "t": 77.845}, {"w": "可行", "t": 77.95}, {"w": "路径", "t": 78.301}, {"w": "也", "t": 79.017}, {"w": "不要", "t": 79.161}, {"w": "更", "t": 79.434}, {"w": "短", "t": 79.629}, {"w": "的", "t": 79.838}, {"w": "溢出", "t": 80.007}, {"w": "路径", "t": 80.332}]}, {"slide": 5, "text": "六条网按顺序用迷宫布线，用量随之累积。", "start": 83.176, "end": 87.121, "pause_after": 0.55, "words": [{"w": "六条", "t": 83.176}, {"w": "网", "t": 83.593}, {"w": "按", "t": 83.801}, {"w": "顺序", "t": 84.022}, {"w": "用", "t": 84.674}, {"w": "迷宫", "t": 84.856}, {"w": "布线", "t": 85.181}, {"w": "用量", "t": 85.819}, {"w": "随之", "t": 86.275}, {"w": "累积", "t": 86.653}]}, {"slide": 5, "text": "在展开布局上，结果是总溢出 2、最大 1，分布在 2 条边上。", "start": 88.694, "end": 94.632, "pause_after": 0.55, "words": [{"w": "在", "t": 88.694}, {"w": "展开", "t": 88.942}, {"w": "布局", "t": 89.306}, {"w": "上", "t": 89.645}, {"w": "结果", "t": 90.322}, {"w": "是", "t": 90.647}, {"w": "总", "t": 91.142}, {"w": "溢出", "t": 91.442}, {"w": "2", "t": 91.806}, {"w": "最大", "t": 92.314}, {"w": "1", "t": 92.731}, {"w": "分布", "t": 93.238}, {"w": "在", "t": 93.577}, {"w": "2 条", "t": 93.759}, {"w": "边", "t": 94.202}, {"w": "上", "t": 94.41}]}, {"slide": 5, "text": "L-HV 是 3。", "start": 96.204, "end": 97.558, "pause_after": 0.55, "words": [{"w": "L-HV", "t": 96.204}, {"w": "是", "t": 97.011}, {"w": "3", "t": 97.194}]}, {"slide": 5, "text": "迷宫不是魔法，但它尊重容量。", "start": 99.13, "end": 102.047, "pause_after": 1.4500000000000002, "words": [{"w": "迷宫", "t": 99.13}, {"w": "不是", "t": 99.573}, {"w": "魔法", "t": 99.911}, {"w": "但", "t": 100.888}, {"w": "它", "t": 101.044}, {"w": "尊重", "t": 101.174}, {"w": "容量", "t": 101.63}]}, {"slide": 6, "text": "快速检查。", "start": 104.516, "end": 105.493, "pause_after": 0.55, "words": [{"w": "快速", "t": 104.516}, {"w": "检查", "t": 104.933}]}, {"slide": 6, "text": "如果目标周围所有边都满了，迷宫布线器会返回什么？", "start": 107.058, "end": 111.394, "pause_after": 0.55, "words": [{"w": "如果", "t": 107.058}, {"w": "目标", "t": 107.345}, {"w": "周围", "t": 107.657}, {"w": "所有", "t": 107.97}, {"w": "边", "t": 108.334}, {"w": "都", "t": 108.503}, {"w": "满", "t": 108.647}, {"w": "了", "t": 108.855}, {"w": "迷宫", "t": 109.519}, {"w": "布线器", "t": 109.845}, {"w": "会", "t": 110.613}, {"w": "返回", "t": 110.795}, {"w": "什么", "t": 111.095}]}, {"slide": 6, "text": "一条随机路径、一条穿过满边的路径，还是什么都没有？", "start": 112.96, "end": 117.661, "pause_after": 2.0, "words": [{"w": "一条", "t": 112.96}, {"w": "随机", "t": 113.299}, {"w": "路径", "t": 113.676}, {"w": "一条", "t": 114.575}, {"w": "穿过", "t": 114.874}, {"w": "满边", "t": 115.226}, {"w": "的", "t": 115.538}, {"w": "路径", "t": 115.629}, {"w": "还是", "t": 116.567}, {"w": "什么都没有", "t": 116.931}]}]}, "lang": "zh", "subs": {"en": ["Maze routing searches the GCell graph directly.", "It runs a breadth-first search from the start GCell to the goal GCell.", "The first time the search reaches the goal, the path found is a shortest feasible path.", "The rule that matters is the skip.", "Before expanding across an edge, maze reads the current usage of that edge.", "If usage is greater than or equal to capacity, the edge is skipped.", "It is never crossed, not even once.", "Watch the wavefront expand from E in GCell 1,0 toward F in 2,0.", "The direct edge is saturated, so breadth-first search skips it and pours around the top.", "Green nodes are visited; red crosses are skipped edges.", "The wavefront reaches the goal through 1,1, then 2,1, then 3,1, down to 3,0, and back to 2,0.", "That detour is six GCells long, but every edge on it is feasible.", "Maze prefers a longer feasible path over a shorter overflowing one.", "Routing all six nets sequentially with maze deposits usage as it goes.", "On the spread placement the result is total overflow two, max one, over two edges.", "L-HV had three.", "Maze is not magic, but it respects capacity.", "Quick check.", "If every edge around the goal is at capacity, what does the maze router return?", "A random path, a path through a full edge, or nothing at all?"], "fr": ["Le routage labyrinthe explore directement le graphe de GCells.", "Il lance une recherche en largeur depuis la GCell de départ jusqu'à la GCell d'arrivée.", "La première fois que la recherche atteint le but, le chemin trouvé est un plus court chemin faisable.", "La règle qui compte est le saut.", "Avant de s'étendre sur une arête, le labyrinthe lit l'usage courant de cette arête.", "Si l'usage est supérieur ou égal à la capacité, l'arête est ignorée.", "Elle n'est jamais traversée, même une seule fois.", "Regardez le front d'onde s'étendre depuis E en GCell 1,0 vers F en 2,0.", "L'arête directe est saturée, donc la recherche en largeur l'ignore et passe par le haut.", "Les nœuds verts sont visités ; les croix rouges sont les arêtes ignorées.", "Le front d'onde atteint le but par 1,1, puis 2,1, puis 3,1, descend à 3,0, et revient à 2,0.", "Ce détour fait six GCells, mais chaque arête est faisable.", "Le labyrinthe préfère un chemin faisable plus long à un chemin plus court qui déborde.", "Router les six nets séquentiellement avec le labyrinthe dépose l'usage au fur et à mesure.", "Sur le placement étalé, le résultat est un débordement total de deux, max un, sur deux arêtes.", "L-HV avait trois.", "Le labyrinthe n'est pas magique, mais il respecte la capacité.", "Vérification rapide.", "Si toutes les arêtes autour du but sont à capacité, que renvoie le routeur labyrinthe ?", "Un chemin au hasard, un chemin par une arête pleine, ou rien du tout ?"]}, "storageKey": "gr06-lesson-speed"});
+</script>
+</body>
+</html>

@@ -40,3 +40,43 @@ Reference (read-only): `eda-learning/platform/assets/global-routing-core.js`,
 
 - `docs/index.html`: lesson player + lab iframes + theme toggle synced across all three via `localStorage["site-theme"]`.
 - `tests/test_site.py` (Playwright/Chromium): 0 console/page errors, part-1 auto-load, checkpoint centering/non-clipping/no-spoiler-markup/auto-resume, theme sync into both iframes, 10 edge labels, wavefront skip + exact detour path, 0/8 challenges pass on load/Start/Reset, real actions pass challenges, failure hints shown.
+
+---
+
+## 5. Engine v5.6 (`~/.vibe/skills/lesson-animator/`) + full EN/FR/ZH localization
+
+### Engine v5.6 (build_lesson.py VERSION 5.6, engine + css + I18N en/fr/zh)
+- **Questions toggle** in the lesson control bar ("Questions" / "Questions" / "提问", default ON),
+  persisted in `localStorage["lesson-questions"]`, synced across parts via `storage` events.
+  OFF skips all `questions[]`/final-question checkpoint pauses (nothing is marked asked, so they
+  re-arm if switched back on); toggling OFF while a card is open dismisses it and resumes
+  playback immediately. Test hook: `window.__lessonQuestions`.
+- **Logarithmic volume slider (0–150) + mute + louder boost** via Web Audio
+  (`MediaElementAudioSourceNode → GainNode → DynamicsCompressorNode` safety limiter):
+  0/muted ⇒ gain 0; 1..100 ⇒ −40..0 dB linear (50 ⇒ −20 dB ⇒ gain 0.10); 100..150 ⇒ 0..+8 dB
+  boost (150 ⇒ ≈2.51×). Persisted in `localStorage["lesson-volume"]` / `["lesson-muted"]`;
+  mute restores the last non-zero volume; dragging the slider above 0 auto-unmutes;
+  AudioContext created lazily and resumed on user gesture; graceful fallback to
+  `audio.volume` clamped 0..1 when Web Audio is unavailable. Test hook: `window.__lessonAudio`.
+
+### Trilingual repo
+- Site shells `docs/index.html` (EN), `docs/fr/`, `docs/zh/` with an **EN | FR | 中文** switcher
+  and Light/Dark toggle; theme syncs via `localStorage["site-theme"]` into the lesson player,
+  the nested part page and the lab iframe.
+- Lab fully localized (all headings, buttons, wavefront stepper, L-vs-maze readout, soft-penalty
+  toggle, all 8 challenges + failure hints) via a `STRINGS` table in `lab-src/lab.js`;
+  `scripts/sync_docs.sh` emits `docs/{,fr/,zh/}lab/` with `data-lang`. Engine untouched;
+  0/8 free-pass invariant verified in all 3 languages.
+- Lessons: FR transcripts + ZH transcripts (CJK anchors), storyboards now carry `en`+`fr`+`zh`
+  on every text/anchor/option (`lessons-src/gen_i18n_lessons.py`, per-slide sentence counts
+  verified equal across languages for the subtitle builds). Voices: EN
+  `en-US-AndrewMultilingualNeural`, FR `fr-FR-HenriNeural`, ZH `zh-CN-YunxiNeural`, all
+  `--rate=-4%` word-exact, resumable per-sentence caches in `lessons-src/build/voice/{fr,zh}/`.
+  9 pages built (3 parts × 3 langs), each with subtitles of the other two languages, plus 3
+  players with voice/language switcher (`scripts/build_lessons.sh`).
+- `check_lesson.py` now checks all 9 pages: **0 errors, 0 warnings**.
+- `tests/test_site.py` extended to 8 tests: 3 shells (switcher + part-1 autoload + 0 errors),
+  theme across iframes, 3 localized labs (0/8 free passes, real-action passes, localized hints),
+  wavefront detour, checkpoint centering/no-spoilers/auto-resume, questions toggle
+  (OFF skips, OFF-mid-card dismisses+resumes, persisted), volume (mute=0, 50⇒0.10<0.25,
+  150⇒GainNode>2.0, persistence), FR/ZH lesson pages — **8/8 OK**.

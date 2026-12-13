@@ -162,79 +162,95 @@
  },
  "pageTitle": {
   "en": "Lesson 06 · Part 1 — From patterns to maze",
-  "fr": "Leçon 06 · Partie 1 — Des motifs au labyrinthe"
+  "fr": "Leçon 06 · Partie 1 — Des motifs au labyrinthe",
+  "zh": "第06课 · 第1部分 — 从模式到迷宫"
  },
  "eyebrow": {
   "en": "Global routing · Lesson 06 · Part 1 of 3",
-  "fr": "Routage global · Leçon 06 · Partie 1 sur 3"
+  "fr": "Routage global · Leçon 06 · Partie 1 sur 3",
+  "zh": "全局布线 · 第06课 · 第 1/3 部分"
  },
  "title": {
   "en": "Patterns overflow",
-  "fr": "Les motifs débordent"
+  "fr": "Les motifs débordent",
+  "zh": "模式会溢出"
  },
  "lede": {
   "en": "The graph moves in time with the voice. Pause whenever you like, and click GCells to mark them visited.",
-  "fr": "Le graphe bouge au rythme de la voix. Mettez en pause quand vous voulez, cliquez sur les GCells pour les marquer."
+  "fr": "Le graphe bouge au rythme de la voix. Mettez en pause quand vous voulez, cliquez sur les GCells pour les marquer.",
+  "zh": "图形随语音移动。随时可暂停，点击 GCell 可标记为已访问。"
  },
  "note": {
   "en": "Bridge from Lesson 05 (L/Z pattern routing).",
-  "fr": "Pont depuis la leçon 05 (routage par motifs L/Z)."
+  "fr": "Pont depuis la leçon 05 (routage par motifs L/Z).",
+  "zh": "承接第05课（L/Z 模式布线）。"
  },
  "anchors": {
   "welcome": {
    "slide": 1,
    "en": "Welcome",
-   "fr": "Bienvenue"
+   "fr": "Bienvenue",
+   "zh": "欢迎"
   },
   "blind": {
    "slide": 1,
    "en": "blind",
-   "fr": "aveugles"
+   "fr": "aveugles",
+   "zh": "视而不见"
   },
   "gcells": {
    "slide": 2,
    "en": "GCells",
-   "fr": "GCells"
+   "fr": "GCells",
+   "zh": "GCell"
   },
   "capacity": {
    "slide": 2,
    "en": "capacity",
-   "fr": "capacité"
+   "fr": "capacité",
+   "zh": "容量"
   },
   "spread": {
    "slide": 3,
    "en": "spread",
-   "fr": "étalée"
+   "fr": "étalé",
+   "zh": "展开"
   },
   "corridors": {
    "slide": 4,
    "en": "corridors",
-   "fr": "couloirs"
+   "fr": "couloirs",
+   "zh": "走廊"
   },
   "usage": {
    "slide": 4,
    "en": "usage",
-   "fr": "usage"
+   "fr": "usage",
+   "zh": "用量"
   },
   "red": {
    "slide": 4,
    "en": "red",
-   "fr": "rouge"
+   "fr": "rouge",
+   "zh": "红色"
   },
   "three": {
    "slide": 5,
    "en": "three",
-   "fr": "trois"
+   "fr": "trois",
+   "zh": "3"
   },
   "saturated": {
    "slide": 6,
    "en": "saturated",
-   "fr": "saturée"
+   "fr": "saturée",
+   "zh": "饱和"
   },
   "maze": {
    "slide": 6,
    "en": "maze",
-   "fr": "labyrinthe"
+   "fr": "labyrinthe",
+   "zh": "迷宫"
   }
  },
  "pauses": [
@@ -305,7 +321,8 @@
    "type": "headline",
    "text": {
     "en": "L and Z patterns are **blind** to congestion",
-    "fr": "Les motifs L et Z sont **aveugles** à la congestion"
+    "fr": "Les motifs L et Z sont **aveugles** à la congestion",
+    "zh": "L 和 Z 模式对拥塞**视而不见**"
    }
   },
   {
@@ -316,11 +333,13 @@
    "type": "term",
    "text": {
     "en": "GCell graph",
-    "fr": "Graphe de GCells"
+    "fr": "Graphe de GCells",
+    "zh": "GCell 网格图"
    },
    "sub": {
     "en": "4×2 GCells, ten edges, capacity two each",
-    "fr": "4×2 GCells, dix arêtes, capacité deux chacune"
+    "fr": "4×2 GCells, dix arêtes, capacité deux chacune",
+    "zh": "4×2 个 GCell，10 条边，每条容量 2"
    }
   },
   {
@@ -331,7 +350,8 @@
    "type": "tag",
    "text": {
     "en": "capacity ##2## per edge",
-    "fr": "capacité ##2## par arête"
+    "fr": "capacité ##2## par arête",
+    "zh": "每条边容量 ##2##"
    }
   },
   {
@@ -342,7 +362,8 @@
    "type": "headline",
    "text": {
     "en": "Spread placement: six terminals",
-    "fr": "Placement étalé : six bornes"
+    "fr": "Placement étalé : six bornes",
+    "zh": "展开布局：六个引脚"
    }
   },
   {
@@ -353,7 +374,8 @@
    "type": "tag",
    "text": {
     "en": "L-route A–B along the bottom row",
-    "fr": "Route L de A–B le long de la rangée basse"
+    "fr": "Route L de A–B le long de la rangée basse",
+    "zh": "网 A–B 的 L 路线沿底行"
    }
   },
   {
@@ -364,7 +386,8 @@
    "type": "tag",
    "text": {
     "en": "!!3/2!! overflow on 1,0–2,0",
-    "fr": "!!3/2!! débordement sur 1,0–2,0"
+    "fr": "!!3/2!! débordement sur 1,0–2,0",
+    "zh": "!!3/2!! 1,0–2,0 边溢出"
    }
   },
   {
@@ -378,36 +401,42 @@
      "tone": "bad",
      "label": {
       "en": "L-HV total",
-      "fr": "Total L-HV"
+      "fr": "Total L-HV",
+      "zh": "L-HV 总计"
      },
      "value": "##3##",
      "note": {
       "en": "max 2 · 2 edges",
-      "fr": "max 2 · 2 arêtes"
+      "fr": "max 2 · 2 arêtes",
+      "zh": "最大 2 · 2 条边"
      }
     },
     {
      "tone": "good",
      "label": {
       "en": "L-VH total",
-      "fr": "Total L-VH"
+      "fr": "Total L-VH",
+      "zh": "L-VH 总计"
      },
      "value": "##1##",
      "note": {
       "en": "max 1",
-      "fr": "max 1"
+      "fr": "max 1",
+      "zh": "最大 1"
      }
     },
     {
      "tone": "good",
      "label": {
       "en": "maze total (preview)",
-      "fr": "Total labyrinthe (aperçu)"
+      "fr": "Total labyrinthe (aperçu)",
+      "zh": "迷宫总计（预览）"
      },
      "value": "##2##",
      "note": {
       "en": "part 2",
-      "fr": "partie 2"
+      "fr": "partie 2",
+      "zh": "第2部分"
      }
     }
    ]
@@ -433,42 +462,50 @@
    "at": "@usage",
    "text": {
     "en": "Edge 1,0–2,0 carries usage 3 over capacity 2. This is called…",
-    "fr": "L'arête 1,0–2,0 a un usage de 3 pour une capacité de 2. On appelle ça…"
+    "fr": "L'arête 1,0–2,0 a un usage de 3 pour une capacité de 2. On appelle ça…",
+    "zh": "边 1,0–2,0 的用量为 3，容量为 2。这叫做……"
    },
    "hint": {
     "en": "The metric name from the overflow lesson.",
-    "fr": "Le nom de la métrique de la leçon sur le débordement."
+    "fr": "Le nom de la métrique de la leçon sur le débordement.",
+    "zh": "来自溢出那一课的指标名称。"
    },
    "options": [
     {
      "label": {
       "en": "Overflow",
-      "fr": "Débordement"
+      "fr": "Débordement",
+      "zh": "溢出"
      },
      "correct": true,
      "reply": {
       "en": "**Overflow** — usage beyond capacity.",
-      "fr": "**Débordement** — usage au-delà de la capacité."
+      "fr": "**Débordement** — usage au-delà de la capacité.",
+      "zh": "**溢出**——用量超过容量。"
      }
     },
     {
      "label": {
       "en": "Underflow",
-      "fr": "Sous-remplissage"
+      "fr": "Sous-remplissage",
+      "zh": "欠载"
      },
      "reply": {
       "en": "Underflow would be spare capacity.",
-      "fr": "Le sous-remplissage, ce serait de la capacité libre."
+      "fr": "Le sous-remplissage, ce serait de la capacité libre.",
+      "zh": "欠载指的是空闲容量。"
      }
     },
     {
      "label": {
       "en": "Balance",
-      "fr": "Équilibre"
+      "fr": "Équilibre",
+      "zh": "平衡"
      },
      "reply": {
       "en": "Balance is about split sizes, not edges.",
-      "fr": "L'équilibre concerne les tailles de coupe."
+      "fr": "L'équilibre concerne les tailles de coupe.",
+      "zh": "平衡说的是划分大小，不是边。"
      }
     }
    ]
@@ -478,42 +515,50 @@
   "at": "@saturated",
   "text": {
    "en": "A saturated edge has usage above capacity. What does the maze router do with it?",
-   "fr": "Une arête saturée a un usage supérieur à la capacité. Que fait le routeur labyrinthe ?"
+   "fr": "Une arête saturée a un usage supérieur à la capacité. Que fait le routeur labyrinthe ?",
+   "zh": "一条饱和边的用量超过容量。迷宫布线器会怎么处理它？"
   },
   "hint": {
    "en": "Think about the search rule you are about to see.",
-   "fr": "Pensez à la règle de recherche que vous allez voir."
+   "fr": "Pensez à la règle de recherche que vous allez voir.",
+   "zh": "想想你即将看到的搜索规则。"
   },
   "options": [
    {
     "label": {
      "en": "Cross it at a penalty",
-     "fr": "La traverser avec une pénalité"
+     "fr": "La traverser avec une pénalité",
+     "zh": "以惩罚代价穿过"
     },
     "reply": {
      "en": "That is the legacy soft-penalty engine — ours never crosses a full edge.",
-     "fr": "C'est l'ancien moteur à pénalité douce — le nôtre ne traverse jamais une arête pleine."
+     "fr": "C'est l'ancien moteur à pénalité douce — le nôtre ne traverse jamais une arête pleine.",
+     "zh": "那是旧版软惩罚引擎——我们的标准版本绝不穿过满边。"
     }
    },
    {
     "label": {
      "en": "Skip it entirely",
-     "fr": "L'ignorer totalement"
+     "fr": "L'ignorer totalement",
+     "zh": "完全跳过它"
     },
     "correct": true,
     "reply": {
      "en": "**Skip it.** usage ≥ capacity means the edge is never expanded.",
-     "fr": "**On l'ignore.** usage ≥ capacité : l'arête n'est jamais empruntée."
+     "fr": "**On l'ignore.** usage ≥ capacité : l'arête n'est jamais empruntée.",
+     "zh": "**跳过它。** 用量 ≥ 容量意味着该边绝不会被扩展。"
     }
    },
    {
     "label": {
      "en": "Ignore usage completely",
-     "fr": "Ignorer l'usage"
+     "fr": "Ignorer l'usage",
+     "zh": "完全忽略用量"
     },
     "reply": {
      "en": "No — usage is exactly what the maze reads.",
-     "fr": "Non — l'usage est exactement ce que lit le labyrinthe."
+     "fr": "Non — l'usage est exactement ce que lit le labyrinthe.",
+     "zh": "不——用量正是迷宫读取的信息。"
     }
    }
   ]
@@ -523,42 +568,48 @@
    "at": "start",
    "title": {
     "en": "Patterns overflow",
-    "fr": "Les motifs débordent"
+    "fr": "Les motifs débordent",
+    "zh": "模式会溢出"
    }
   },
   {
    "at": "@gcells",
    "title": {
     "en": "The GCell graph",
-    "fr": "Le graphe de GCells"
+    "fr": "Le graphe de GCells",
+    "zh": "GCell 网格图"
    }
   },
   {
    "at": "@spread",
    "title": {
     "en": "Spread placement",
-    "fr": "Placement étalé"
+    "fr": "Placement étalé",
+    "zh": "展开布局"
    }
   },
   {
    "at": "@corridors",
    "title": {
     "en": "Shared corridors",
-    "fr": "Couloirs partagés"
+    "fr": "Couloirs partagés",
+    "zh": "共享走廊"
    }
   },
   {
    "at": "@three",
    "title": {
     "en": "Overflow totals",
-    "fr": "Totaux de débordement"
+    "fr": "Totaux de débordement",
+    "zh": "溢出总计"
    }
   },
   {
    "at": "@saturated",
    "title": {
     "en": "The question",
-    "fr": "La question"
+    "fr": "La question",
+    "zh": "问题"
    }
   }
  ],

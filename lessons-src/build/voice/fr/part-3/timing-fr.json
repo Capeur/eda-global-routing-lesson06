@@ -1,0 +1,1041 @@
+{
+ "lang": "fr",
+ "slides": [
+  1,
+  5
+ ],
+ "source": "edge-tts",
+ "voice": "fr-FR-HenriNeural",
+ "rate": "-4%",
+ "words": "exact",
+ "duration": 103.178,
+ "sentences": [
+  {
+   "slide": 1,
+   "text": "Parfois aucun chemin faisable n'existe.",
+   "start": 0.102,
+   "end": 2.264,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Parfois",
+     "t": 0.102
+    },
+    {
+     "w": "aucun",
+     "t": 0.519
+    },
+    {
+     "w": "chemin",
+     "t": 0.818
+    },
+    {
+     "w": "faisable",
+     "t": 1.157
+    },
+    {
+     "w": "n'existe",
+     "t": 1.613
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "text": "Si chaque arête vers le but est à capacité, la file se vide sans atteindre le but.",
+   "start": 3.82,
+   "end": 8.208,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Si",
+     "t": 3.82
+    },
+    {
+     "w": "chaque",
+     "t": 4.107
+    },
+    {
+     "w": "arête",
+     "t": 4.393
+    },
+    {
+     "w": "vers",
+     "t": 4.666
+    },
+    {
+     "w": "le",
+     "t": 4.836
+    },
+    {
+     "w": "but",
+     "t": 4.966
+    },
+    {
+     "w": "est",
+     "t": 5.161
+    },
+    {
+     "w": "à",
+     "t": 5.239
+    },
+    {
+     "w": "capacité",
+     "t": 5.383
+    },
+    {
+     "w": "la",
+     "t": 6.45
+    },
+    {
+     "w": "file",
+     "t": 6.62
+    },
+    {
+     "w": "se",
+     "t": 6.854
+    },
+    {
+     "w": "vide",
+     "t": 7.01
+    },
+    {
+     "w": "sans",
+     "t": 7.232
+    },
+    {
+     "w": "atteindre",
+     "t": 7.414
+    },
+    {
+     "w": "le",
+     "t": 7.857
+    },
+    {
+     "w": "but",
+     "t": 7.974
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "text": "Le labyrinthe renvoie alors None, c'est-à-dire aucun chemin.",
+   "start": 9.77,
+   "end": 12.752,
+   "pause_after": 1.2,
+   "words": [
+    {
+     "w": "Le",
+     "t": 9.77
+    },
+    {
+     "w": "labyrinthe",
+     "t": 9.952
+    },
+    {
+     "w": "renvoie",
+     "t": 10.434
+    },
+    {
+     "w": "alors",
+     "t": 10.747
+    },
+    {
+     "w": "None",
+     "t": 10.968
+    },
+    {
+     "w": "c'est-à-dire",
+     "t": 11.593
+    },
+    {
+     "w": "aucun",
+     "t": 12.088
+    },
+    {
+     "w": "chemin",
+     "t": 12.348
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "text": "Un routeur pratique retombe sur un motif et enregistre le débordement.",
+   "start": 14.954,
+   "end": 18.444,
+   "pause_after": 1.4500000000000002,
+   "words": [
+    {
+     "w": "Un",
+     "t": 14.954
+    },
+    {
+     "w": "routeur",
+     "t": 15.123
+    },
+    {
+     "w": "pratique",
+     "t": 15.488
+    },
+    {
+     "w": "retombe",
+     "t": 15.905
+    },
+    {
+     "w": "sur",
+     "t": 16.334
+    },
+    {
+     "w": "un",
+     "t": 16.543
+    },
+    {
+     "w": "motif",
+     "t": 16.595
+    },
+    {
+     "w": "et",
+     "t": 17.05
+    },
+    {
+     "w": "enregistre",
+     "t": 17.129
+    },
+    {
+     "w": "le",
+     "t": 17.688
+    },
+    {
+     "w": "débordement",
+     "t": 17.78
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "text": "Certains moteurs anciens utilisent une pénalité douce : une arête saturée coûte plus cher, mais elle peut quand même être traversée.",
+   "start": 20.916,
+   "end": 27.583,
+   "pause_after": 0.9,
+   "words": [
+    {
+     "w": "Certains",
+     "t": 20.916
+    },
+    {
+     "w": "moteurs",
+     "t": 21.359
+    },
+    {
+     "w": "anciens",
+     "t": 21.684
+    },
+    {
+     "w": "utilisent",
+     "t": 22.062
+    },
+    {
+     "w": "une",
+     "t": 22.518
+    },
+    {
+     "w": "pénalité",
+     "t": 22.661
+    },
+    {
+     "w": "douce",
+     "t": 23.182
+    },
+    {
+     "w": "une",
+     "t": 23.898
+    },
+    {
+     "w": "arête",
+     "t": 24.015
+    },
+    {
+     "w": "saturée",
+     "t": 24.275
+    },
+    {
+     "w": "coûte",
+     "t": 24.718
+    },
+    {
+     "w": "plus",
+     "t": 24.966
+    },
+    {
+     "w": "cher",
+     "t": 25.161
+    },
+    {
+     "w": "mais",
+     "t": 25.825
+    },
+    {
+     "w": "elle",
+     "t": 25.955
+    },
+    {
+     "w": "peut",
+     "t": 26.137
+    },
+    {
+     "w": "quand",
+     "t": 26.294
+    },
+    {
+     "w": "même",
+     "t": 26.463
+    },
+    {
+     "w": "être",
+     "t": 26.658
+    },
+    {
+     "w": "traversée",
+     "t": 26.88
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "text": "C'est l'ancien comportement, gardé seulement comme contraste.",
+   "start": 29.496,
+   "end": 32.777,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "C'est",
+     "t": 29.496
+    },
+    {
+     "w": "l'ancien",
+     "t": 29.743
+    },
+    {
+     "w": "comportement",
+     "t": 30.082
+    },
+    {
+     "w": "gardé",
+     "t": 31.085
+    },
+    {
+     "w": "seulement",
+     "t": 31.462
+    },
+    {
+     "w": "comme",
+     "t": 31.827
+    },
+    {
+     "w": "contraste",
+     "t": 32.074
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "text": "Notre labyrinthe canonique fait un saut dur, et c'est ce que demande le quiz.",
+   "start": 34.342,
+   "end": 38.3,
+   "pause_after": 1.4500000000000002,
+   "words": [
+    {
+     "w": "Notre",
+     "t": 34.342
+    },
+    {
+     "w": "labyrinthe",
+     "t": 34.746
+    },
+    {
+     "w": "canonique",
+     "t": 35.201
+    },
+    {
+     "w": "fait",
+     "t": 35.67
+    },
+    {
+     "w": "un",
+     "t": 35.839
+    },
+    {
+     "w": "saut",
+     "t": 35.97
+    },
+    {
+     "w": "dur",
+     "t": 36.139
+    },
+    {
+     "w": "et",
+     "t": 36.777
+    },
+    {
+     "w": "c'est",
+     "t": 36.855
+    },
+    {
+     "w": "ce",
+     "t": 37.024
+    },
+    {
+     "w": "que",
+     "t": 37.181
+    },
+    {
+     "w": "demande",
+     "t": 37.337
+    },
+    {
+     "w": "le",
+     "t": 37.662
+    },
+    {
+     "w": "quiz",
+     "t": 37.767
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "text": "Utilisez d'abord les motifs ; ils sont instantanés.",
+   "start": 40.784,
+   "end": 43.584,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Utilisez",
+     "t": 40.784
+    },
+    {
+     "w": "d'abord",
+     "t": 41.344
+    },
+    {
+     "w": "les",
+     "t": 41.709
+    },
+    {
+     "w": "motifs",
+     "t": 41.813
+    },
+    {
+     "w": "ils",
+     "t": 42.568
+    },
+    {
+     "w": "sont",
+     "t": 42.698
+    },
+    {
+     "w": "instantanés",
+     "t": 42.841
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "text": "Quand les couloirs saturent, lancez le labyrinthe pour les contourner.",
+   "start": 45.15,
+   "end": 48.575,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Quand",
+     "t": 45.15
+    },
+    {
+     "w": "les",
+     "t": 45.332
+    },
+    {
+     "w": "couloirs",
+     "t": 45.45
+    },
+    {
+     "w": "saturent",
+     "t": 45.814
+    },
+    {
+     "w": "lancez",
+     "t": 46.674
+    },
+    {
+     "w": "le",
+     "t": 47.038
+    },
+    {
+     "w": "labyrinthe",
+     "t": 47.129
+    },
+    {
+     "w": "pour",
+     "t": 47.702
+    },
+    {
+     "w": "les",
+     "t": 47.871
+    },
+    {
+     "w": "contourner",
+     "t": 47.95
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "text": "Le rip-up et reroute vient plus tard, dans sa propre leçon.",
+   "start": 50.14,
+   "end": 53.122,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Le",
+     "t": 50.14
+    },
+    {
+     "w": "rip-up",
+     "t": 50.348
+    },
+    {
+     "w": "et",
+     "t": 50.739
+    },
+    {
+     "w": "reroute",
+     "t": 50.804
+    },
+    {
+     "w": "vient",
+     "t": 51.143
+    },
+    {
+     "w": "plus",
+     "t": 51.338
+    },
+    {
+     "w": "tard",
+     "t": 51.533
+    },
+    {
+     "w": "dans",
+     "t": 52.093
+    },
+    {
+     "w": "sa",
+     "t": 52.236
+    },
+    {
+     "w": "propre",
+     "t": 52.393
+    },
+    {
+     "w": "leçon",
+     "t": 52.705
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "text": "Le labyrinthe appartient à l'étape globale.",
+   "start": 54.674,
+   "end": 56.823,
+   "pause_after": 1.4500000000000002,
+   "words": [
+    {
+     "w": "Le",
+     "t": 54.674
+    },
+    {
+     "w": "labyrinthe",
+     "t": 54.856
+    },
+    {
+     "w": "appartient",
+     "t": 55.338
+    },
+    {
+     "w": "à",
+     "t": 55.846
+    },
+    {
+     "w": "l'étape",
+     "t": 55.898
+    },
+    {
+     "w": "globale",
+     "t": 56.224
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "text": "Jusqu'ici chaque net de démo avait deux broches.",
+   "start": 59.292,
+   "end": 61.857,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Jusqu'ici",
+     "t": 59.292
+    },
+    {
+     "w": "chaque",
+     "t": 59.917
+    },
+    {
+     "w": "net",
+     "t": 60.217
+    },
+    {
+     "w": "de",
+     "t": 60.451
+    },
+    {
+     "w": "démo",
+     "t": 60.594
+    },
+    {
+     "w": "avait",
+     "t": 60.933
+    },
+    {
+     "w": "deux",
+     "t": 61.154
+    },
+    {
+     "w": "broches",
+     "t": 61.31
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "text": "Les vrais nets en ont plusieurs.",
+   "start": 63.418,
+   "end": 65.033,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Les",
+     "t": 63.418
+    },
+    {
+     "w": "vrais",
+     "t": 63.639
+    },
+    {
+     "w": "nets",
+     "t": 63.861
+    },
+    {
+     "w": "en",
+     "t": 64.108
+    },
+    {
+     "w": "ont",
+     "t": 64.186
+    },
+    {
+     "w": "plusieurs",
+     "t": 64.343
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "text": "La prochaine leçon construit un arbre en étoile depuis la GCell centrale de la boîte englobante.",
+   "start": 66.584,
+   "end": 71.428,
+   "pause_after": 0.9,
+   "words": [
+    {
+     "w": "La",
+     "t": 66.584
+    },
+    {
+     "w": "prochaine",
+     "t": 66.792
+    },
+    {
+     "w": "leçon",
+     "t": 67.196
+    },
+    {
+     "w": "construit",
+     "t": 67.522
+    },
+    {
+     "w": "un",
+     "t": 68.003
+    },
+    {
+     "w": "arbre",
+     "t": 68.094
+    },
+    {
+     "w": "en",
+     "t": 68.407
+    },
+    {
+     "w": "étoile",
+     "t": 68.459
+    },
+    {
+     "w": "depuis",
+     "t": 68.889
+    },
+    {
+     "w": "la",
+     "t": 69.175
+    },
+    {
+     "w": "GCell",
+     "t": 69.292
+    },
+    {
+     "w": "centrale",
+     "t": 69.735
+    },
+    {
+     "w": "de",
+     "t": 70.191
+    },
+    {
+     "w": "la",
+     "t": 70.308
+    },
+    {
+     "w": "boîte",
+     "t": 70.412
+    },
+    {
+     "w": "englobante",
+     "t": 70.686
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "text": "C'est la leçon sept, et le routage labyrinthe à deux broches n'en a pas besoin.",
+   "start": 73.364,
+   "end": 77.166,
+   "pause_after": 1.4500000000000002,
+   "words": [
+    {
+     "w": "C'est",
+     "t": 73.364
+    },
+    {
+     "w": "la",
+     "t": 73.598
+    },
+    {
+     "w": "leçon",
+     "t": 73.677
+    },
+    {
+     "w": "sept",
+     "t": 73.976
+    },
+    {
+     "w": "et",
+     "t": 74.653
+    },
+    {
+     "w": "le",
+     "t": 74.692
+    },
+    {
+     "w": "routage",
+     "t": 74.809
+    },
+    {
+     "w": "labyrinthe",
+     "t": 75.2
+    },
+    {
+     "w": "à",
+     "t": 75.695
+    },
+    {
+     "w": "deux",
+     "t": 75.773
+    },
+    {
+     "w": "broches",
+     "t": 75.942
+    },
+    {
+     "w": "n'en",
+     "t": 76.281
+    },
+    {
+     "w": "a",
+     "t": 76.424
+    },
+    {
+     "w": "pas",
+     "t": 76.554
+    },
+    {
+     "w": "besoin",
+     "t": 76.697
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "text": "Pour récapituler : le routage labyrinthe est une recherche en largeur sur le graphe de GCells avec une règle.",
+   "start": 79.638,
+   "end": 85.315,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Pour",
+     "t": 79.638
+    },
+    {
+     "w": "récapituler",
+     "t": 79.912
+    },
+    {
+     "w": "le",
+     "t": 81.044
+    },
+    {
+     "w": "routage",
+     "t": 81.148
+    },
+    {
+     "w": "labyrinthe",
+     "t": 81.539
+    },
+    {
+     "w": "est",
+     "t": 82.034
+    },
+    {
+     "w": "une",
+     "t": 82.086
+    },
+    {
+     "w": "recherche",
+     "t": 82.281
+    },
+    {
+     "w": "en",
+     "t": 82.763
+    },
+    {
+     "w": "largeur",
+     "t": 82.841
+    },
+    {
+     "w": "sur",
+     "t": 83.323
+    },
+    {
+     "w": "le",
+     "t": 83.492
+    },
+    {
+     "w": "graphe",
+     "t": 83.596
+    },
+    {
+     "w": "de",
+     "t": 83.87
+    },
+    {
+     "w": "GCells",
+     "t": 84.013
+    },
+    {
+     "w": "avec",
+     "t": 84.495
+    },
+    {
+     "w": "une",
+     "t": 84.742
+    },
+    {
+     "w": "règle",
+     "t": 84.872
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "text": "Ignorez toute arête dont l'usage est au moins égal à la capacité.",
+   "start": 86.884,
+   "end": 90.165,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "Ignorez",
+     "t": 86.884
+    },
+    {
+     "w": "toute",
+     "t": 87.366
+    },
+    {
+     "w": "arête",
+     "t": 87.613
+    },
+    {
+     "w": "dont",
+     "t": 87.861
+    },
+    {
+     "w": "l'usage",
+     "t": 88.017
+    },
+    {
+     "w": "est",
+     "t": 88.447
+    },
+    {
+     "w": "au",
+     "t": 88.499
+    },
+    {
+     "w": "moins",
+     "t": 88.642
+    },
+    {
+     "w": "égal",
+     "t": 88.85
+    },
+    {
+     "w": "à",
+     "t": 89.241
+    },
+    {
+     "w": "la",
+     "t": 89.28
+    },
+    {
+     "w": "capacité",
+     "t": 89.371
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "text": "On trouve un plus court chemin faisable, ou None quand il n'en existe pas.",
+   "start": 91.73,
+   "end": 95.402,
+   "pause_after": 0.55,
+   "words": [
+    {
+     "w": "On",
+     "t": 91.73
+    },
+    {
+     "w": "trouve",
+     "t": 91.912
+    },
+    {
+     "w": "un",
+     "t": 92.225
+    },
+    {
+     "w": "plus",
+     "t": 92.316
+    },
+    {
+     "w": "court",
+     "t": 92.511
+    },
+    {
+     "w": "chemin",
+     "t": 92.772
+    },
+    {
+     "w": "faisable",
+     "t": 93.058
+    },
+    {
+     "w": "ou",
+     "t": 93.892
+    },
+    {
+     "w": "None",
+     "t": 93.957
+    },
+    {
+     "w": "quand",
+     "t": 94.191
+    },
+    {
+     "w": "il",
+     "t": 94.36
+    },
+    {
+     "w": "n'en",
+     "t": 94.569
+    },
+    {
+     "w": "existe",
+     "t": 94.673
+    },
+    {
+     "w": "pas",
+     "t": 95.142
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "text": "Prochaine étape : les arbres multi-broches dans la leçon sept.",
+   "start": 96.984,
+   "end": 100.278,
+   "pause_after": 2.0,
+   "words": [
+    {
+     "w": "Prochaine",
+     "t": 96.984
+    },
+    {
+     "w": "étape",
+     "t": 97.44
+    },
+    {
+     "w": "les",
+     "t": 98.117
+    },
+    {
+     "w": "arbres",
+     "t": 98.273
+    },
+    {
+     "w": "multi-broches",
+     "t": 98.586
+    },
+    {
+     "w": "dans",
+     "t": 99.237
+    },
+    {
+     "w": "la",
+     "t": 99.367
+    },
+    {
+     "w": "leçon",
+     "t": 99.445
+    },
+    {
+     "w": "sept",
+     "t": 99.745
+    }
+   ]
+  }
+ ]
+}

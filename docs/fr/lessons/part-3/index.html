@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leçon 06 · Partie 3 — Échec, contraste, relais</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script>
+/* v5.3: follow the site-wide light/dark theme (localStorage "site-theme", written by the page that frames this
+   lesson). Same-origin pages hear the "storage" event, so a toggle on the site flips this page live too. */
+try { var __t = localStorage.getItem("site-theme"); if (__t === "dark" || __t === "light") document.documentElement.dataset.theme = __t; } catch (e) {}
+window.addEventListener("storage", function (e) { if (e.key === "site-theme") document.documentElement.dataset.theme = (e.newValue === "dark" || e.newValue === "light") ? e.newValue : ""; });
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&display=swap">
+<meta name="lesson:title" content="Quand le labyrinthe échoue — et la suite">
+<meta name="lesson:duration" content="103.2">
+<meta name="lesson:engine" content="5.6">
+<style>
+/* lesson.css — styles for the animated lesson player (lesson-engine.js).
+   Layout: one reading column. A 16:9 stage carries the lesson; captions and transport sit under it,
+   then chapters and the "your turn" bench. Group colours follow the course labs: the group holding
+   the first node name is blue, the next green, then amber and rose; cut edges are red. */
+:root {
+  --bg: #f3f5f2;
+  --surface: #ffffff;
+  --ink: #17201c;
+  --muted: #56625c;
+  --line: #d6ddd8;
+  --stage: #fbfcfa;
+  --edge: #7a8780;
+  --g0: #1d4ed8;
+  --g1: #0f6b5c;
+  --g2: #b45309;
+  --g3: #9f1239;
+  --cut: #dc2626;
+  --heavy: #b45309;
+  --copper: #a8662a;
+  --unplaced: #94a3b8;
+  --tint0: rgba(29, 78, 216, 0.07);
+  --tint1: rgba(15, 107, 92, 0.08);
+  --said: #17201c;
+  --unsaid: #9aa49f;
+  --mark: #fde68a;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1412; --surface: #151d1a; --ink: #e6ece9; --muted: #9ba7a1; --line: #2a3531;
+    --stage: #111916; --edge: #85938c; --g0: #6f8fff; --g1: #36b39b; --g2: #f59e0b; --g3: #fb7185;
+    --cut: #f87171; --heavy: #f59e0b; --copper: #d39a5c; --unplaced: #66758a;
+    --tint0: rgba(111, 143, 255, 0.10); --tint1: rgba(54, 179, 155, 0.10);
+    --said: #e6ece9; --unsaid: #5f6b66; --mark: #78350f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1412; --surface: #151d1a; --ink: #e6ece9; --muted: #9ba7a1; --line: #2a3531;
+  --stage: #111916; --edge: #85938c; --g0: #6f8fff; --g1: #36b39b; --g2: #f59e0b; --g3: #fb7185;
+  --cut: #f87171; --heavy: #f59e0b; --copper: #d39a5c; --unplaced: #66758a;
+  --tint0: rgba(111, 143, 255, 0.10); --tint1: rgba(54, 179, 155, 0.10);
+  --said: #e6ece9; --unsaid: #5f6b66; --mark: #78350f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }   /* v5.4: the canvas itself follows the theme — an embedded page never falls back to the default white in dark mode */
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 48px; margin: 0;
+}
+.wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 22px; }
+header { display: grid; gap: 6px; }
+.eyebrow { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 5vw, 46px); line-height: 1.05; margin: 0; text-wrap: balance; }
+.lede { margin: 0; color: var(--muted); max-width: 62ch; }
+.lede a, .note a { color: inherit; }
+
+/* ---------- player ---------- */
+.player { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.stage { position: relative; aspect-ratio: 16 / 9; max-width: 100%; background: var(--stage); container-type: inline-size; overflow: hidden; }
+.stage svg.scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.layer { position: absolute; inset: 0; pointer-events: none; }
+.ov { position: absolute; opacity: 0; will-change: opacity, transform; }
+.ov [data-a] { display: inline-block; opacity: 0; }
+
+.hl { font-family: var(--display); font-weight: 700; font-size: 4.3cqw; line-height: 1.08; letter-spacing: -0.01em; max-width: 60cqw; }
+.hl b, .tag b, .sub b, .qcard b { color: var(--g0); font-weight: 700; }
+.red { color: var(--cut); }
+.sub { font-family: var(--body); font-size: 2.1cqw; color: var(--muted); font-weight: 600; margin-top: .6cqw; }
+.term { display: grid; gap: .4cqw; background: var(--surface); border: 1px solid var(--line); border-radius: 1.2cqw; padding: 1.4cqw 1.8cqw; box-shadow: 0 .6cqw 2cqw rgba(0,0,0,.06); }
+.term .t { font-family: var(--display); font-size: 3.4cqw; font-weight: 700; }
+.term .d { font-size: 1.9cqw; color: var(--muted); }
+.chip { display: inline-block; font-family: var(--mono); font-size: 2.2cqw; font-weight: 500; padding: .5cqw 1.3cqw; border-radius: 99px; border: 2px solid var(--ink); background: var(--surface); }
+.tag { font-family: var(--body); font-weight: 700; font-size: 2.2cqw; background: var(--surface); border: 1px solid var(--line); border-radius: .9cqw; padding: .6cqw 1.2cqw; }
+.tags { display: grid; gap: 1cqw; justify-items: start; }
+.tag .n, .num { font-family: var(--mono); color: var(--heavy); }
+.label { font-family: var(--display); font-weight: 700; font-size: 2.8cqw; }
+.label.c0 { color: var(--g0); } .label.c1 { color: var(--g1); } .label.c2 { color: var(--g2); } .label.c3 { color: var(--g3); }
+.vocab { display: grid; gap: .8cqw; font-size: 2cqw; }
+.vocab div { background: var(--surface); border: 1px solid var(--line); border-radius: .8cqw; padding: .5cqw 1.1cqw; }
+.vocab b { font-family: var(--display); font-size: 2.3cqw; margin-right: .6cqw; }
+.eq { font-family: var(--mono); font-size: 3.4cqw; font-weight: 500; background: var(--surface); border: 1px solid var(--line); border-radius: 1cqw; padding: 1cqw 1.6cqw; white-space: nowrap; }
+.eq .red { font-weight: 700; }
+.stamp { font-family: var(--display); font-weight: 700; font-size: 6cqw; color: var(--cut); border: .45cqw solid var(--cut); border-radius: 1cqw; padding: .2cqw 1.6cqw; rotate: -9deg; letter-spacing: .06em; text-transform: uppercase; background: color-mix(in srgb, var(--stage) 80%, transparent); }
+.bigq { width: 100cqw; }
+.bigq .q { font-family: var(--display); font-size: 16cqw; font-weight: 700; line-height: 1; color: var(--muted); text-align: center; }
+.bigq .hl { max-width: none; text-align: center; font-size: 3.6cqw; }
+.cmp { display: grid; gap: 1cqw; background: var(--surface); border: 1px solid var(--line); border-radius: 1.4cqw; padding: 2cqw 2.4cqw; width: 62cqw; box-shadow: 0 .8cqw 3cqw rgba(0,0,0,.08); }
+.cmp .row { display: grid; grid-template-columns: 1.4fr .7fr 1.3fr; align-items: baseline; gap: 1.4cqw; font-size: 2.3cqw; }
+.cmp .row .k { font-family: var(--mono); font-size: 3cqw; font-weight: 500; }
+.cmp .bad .k { color: var(--cut); }
+.cmp .good .k { color: var(--g1); }
+/* v5.4 UX: the "Pause & Guess" card is centered in the stage by its overlay — .ov-question spans the whole stage
+   with 12px padding and flex-centers the card, so the storyboard's x/y can no longer push it off the frame. */
+.ov-question { inset: 0; display: flex; align-items: center; justify-content: center; padding: 12px; }
+/* while the auto-pause pins the card, ONLY the asked card (.live, set by the engine) paints above the other
+   checkpoint cards and catches the pointer (scroll a too-tall card, select text); every other card stays
+   click-through, exactly as before — before v5.5 the rule matched every .qcard, so the invisible (opacity-0)
+   later-DOM cards stacked on top of the pinned one and ate its clicks */
+.stage.asking .ov-question.live { z-index: 6; }
+.stage.asking .ov-question.live .qcard { pointer-events: auto; }
+/* v5.4 UX: the card can never be taller than the stage minus the overlay's 24px padding — it scrolls internally
+   (overflow-y) instead of clipping off the bottom edge; vertical spacing tightened a touch for 3-option cards */
+.qcard { background: var(--surface); border: 2px solid var(--ink); border-radius: 1.4cqw; padding: 1.3cqw 2cqw; width: 44cqw; display: grid; gap: .5cqw; max-height: calc(100% - 24px); overflow-y: auto; }
+.qcard .e { font-family: var(--mono); font-size: 1.7cqw; letter-spacing: .1em; text-transform: uppercase; color: var(--heavy); }
+.qcard .q { font-family: var(--display); font-size: 3.1cqw; font-weight: 700; line-height: 1.12; }
+.qcard .h { font-size: 1.8cqw; color: var(--muted); }
+.qbtns { display: none; gap: .8cqw; flex-wrap: wrap; }
+.stage.asking .ov-question.live .qbtns { display: flex; }
+.qbtns .btn { font-size: 1.8cqw; padding: .55cqw 1.2cqw; }
+.qans { color: var(--ink); font-size: 1.9cqw; }
+.qans:empty { display: none; }
+/* v5.4: after an answer the options fold away and Continue ▶ stands out — playback auto-resumes in 2.5 s */
+.qcard.answered .qbtns { display: none; }
+/* v5.4 UX: option buttons render in uniform neutral text before the guess — even if a storyboard label still
+   carried markup, nothing inside a .qbtns button may take the accent colour (the engine also escapes labels) */
+.qcard .qbtns .btn :is(b, strong, .red, .num) { color: inherit; font-weight: inherit; }
+.qrow { display: flex; gap: .9cqw; justify-content: flex-end; }
+.qcard.answered .qrow .qcont { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+/* v5.4 UX: crisp hover/focus on the checkpoint option & action buttons (Skip/Continue too, and the bench copy):
+   an ~11% accent-tinted background + accent border + 1px lift, 120ms — the vars swap, so both themes get it */
+.qbtns .btn, .qrow .btn, .bench-opts .btn { transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, transform 120ms ease; }
+.qbtns .btn:hover, .qbtns .btn:focus-visible,
+.qrow .btn:hover, .qrow .btn:focus-visible,
+.bench-opts .btn:hover, .bench-opts .btn:focus-visible {
+  background: color-mix(in srgb, var(--g0) 11%, var(--surface));
+  border-color: var(--g0); color: var(--ink); cursor: pointer; transform: translateY(-1px);
+}
+/* v5.5 UX: correct/wrong styling appears only AFTER a click (the picked option, plus the right one when the
+   pick is wrong) — before that all options are neutral; the tinted background makes the highlight unmistakable
+   and these rules sit after the hover rules, so they win the equal-specificity tie */
+.qbtns .btn.good { border-color: var(--g1); color: var(--g1); background: color-mix(in srgb, var(--g1) 14%, var(--surface)); }
+.qbtns .btn.bad { border-color: var(--cut); color: var(--cut); background: color-mix(in srgb, var(--cut) 12%, var(--surface)); }
+.thumbs { display: flex; gap: 2cqw; }
+.thumb { background: var(--surface); border: 1px solid var(--line); border-radius: 1.2cqw; padding: 1cqw; display: grid; gap: .4cqw; justify-items: center; width: 22cqw; position: relative; }
+.thumb svg { width: 100%; height: auto; display: block; }
+.thumb .c { font-family: var(--mono); font-size: 1.75cqw; font-weight: 500; white-space: nowrap; }
+.thumb.best { border: 2px solid var(--g1); }
+.thumb .ok { position: absolute; top: -1.6cqw; right: -1.2cqw; background: var(--g1); color: #fff; font-weight: 700; font-size: 1.7cqw; border-radius: 99px; padding: .3cqw 1cqw; }
+
+.counter { display: grid; justify-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 1.2cqw; padding: .9cqw 1.6cqw; min-width: 15cqw; }
+.counter .l, .balance .l { font-family: var(--mono); font-size: 1.6cqw; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.counter .v { font-family: var(--mono); font-size: 6.2cqw; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
+.counter.bad .v { color: var(--cut); }
+.counter.good .v { color: var(--g1); }
+.balance { display: grid; gap: .8cqw; background: var(--surface); border: 1px solid var(--line); border-radius: 1.2cqw; padding: 1.2cqw 1.6cqw; width: 19cqw; }
+.bars { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 1.6cqw; height: 15cqw; align-items: end; }
+.bar { background: var(--g0); border-radius: .5cqw .5cqw 0 0; height: 0; display: flex; justify-content: center; align-items: flex-start; color: #fff; font-family: var(--mono); font-size: 2cqw; padding-top: .3cqw; }
+.bar.c1 { background: var(--g1); } .bar.c2 { background: var(--g2); } .bar.c3 { background: var(--g3); }
+.cap { position: absolute; left: -.6cqw; right: -.6cqw; height: 0; border-top: .3cqw dashed var(--cut); opacity: 0; }
+.cap span { position: absolute; right: 0; top: -2.6cqw; font-family: var(--mono); font-size: 1.5cqw; color: var(--cut); }
+.verdict { font-weight: 700; font-size: 1.9cqw; min-height: 1.2em; }
+.verdict.no { color: var(--cut); }
+.verdict.yes { color: var(--g1); }
+.banner { position: absolute; left: 2cqw; top: 2cqw; display: none; gap: 1cqw; align-items: center; pointer-events: auto; font-size: 1.9cqw; }
+.stage.free .banner { display: flex; }
+.banner b { font-family: var(--display); font-size: 2.6cqw; }
+
+/* svg pieces */
+.node rect { transition: fill .45s, stroke .45s; }
+.g0 rect { fill: var(--g0); stroke: var(--g0); }
+.g1 rect { fill: var(--g1); stroke: var(--g1); }
+.g2 rect { fill: var(--g2); stroke: var(--g2); }
+.g3 rect { fill: var(--g3); stroke: var(--g3); }
+.nu rect { fill: var(--unplaced); stroke: var(--unplaced); }
+.ncell rect { fill: var(--surface); stroke: var(--copper); stroke-width: 3; }
+.node text { fill: #fff; font-family: var(--body); font-weight: 700; font-size: 21px; text-anchor: middle; dominant-baseline: central; }
+.ncell text { fill: var(--ink); }
+.node { cursor: pointer; }
+.node:focus-visible rect { stroke: var(--ink); stroke-width: 4; }
+.main { stroke: var(--edge); stroke-linecap: round; transition: stroke .35s; }
+.wire { stroke: var(--copper); stroke-width: 2.2; stroke-linecap: round; }
+.edge.cut .main { stroke: var(--cut); stroke-dasharray: 10 7; }
+.edge.heavy .main { stroke: var(--heavy); }
+.edge.pulse .main { animation: lesson-pulse 1s ease-in-out 2; }
+@keyframes lesson-pulse { 50% { stroke-width: 12; } }
+.wl rect { fill: var(--stage); stroke: var(--line); transition: fill .3s, stroke .3s; }
+.wl text { fill: var(--ink); font-family: var(--mono); font-size: 16px; font-weight: 500; text-anchor: middle; dominant-baseline: central; }
+.edge.cut .wl rect { stroke: var(--cut); }
+.edge.flash .wl rect { fill: var(--mark); stroke: var(--heavy); }
+.chipbody { fill: none; stroke: var(--copper); stroke-width: 3; }
+.pin { fill: var(--copper); }
+.divider { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 8 8; }
+.tint0 { fill: var(--tint0); }
+.tint1 { fill: var(--tint1); }
+
+/* captions */
+.captions { padding: 14px 18px; border-top: 1px solid var(--line); min-height: 3.6em; font-size: 19px; line-height: 1.45; }
+.captions span { color: var(--unsaid); transition: color .15s; }
+.captions span.said { color: var(--said); }
+.player.nocc .captions { display: none; }
+
+/* transport */
+.transport { display: grid; grid-template-columns: auto 1fr auto; gap: 10px 14px; align-items: center; padding: 12px 16px 14px; border-top: 1px solid var(--line); }
+.play { width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--ink); color: var(--bg); font-size: 18px; cursor: pointer; display: grid; place-items: center; }
+.scrub { display: grid; gap: 4px; min-width: 0; }
+.scrub input { width: 100%; accent-color: var(--g0); }
+.time { font-family: var(--mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.opts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button, .tbtn { font-family: var(--mono); font-size: 13px; padding: 6px 9px; border: 0; background: var(--surface); color: var(--ink); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.tbtn { border: 1px solid var(--line); border-radius: 8px; }
+.tbtn[aria-pressed="false"] { color: var(--muted); text-decoration: line-through; }
+/* v5.6: questions toggle + volume cluster */
+.qbtn[aria-pressed="false"] { color: var(--muted); text-decoration: line-through; }
+.volbox { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); border-radius: 8px; padding: 2px 8px; background: var(--surface); }
+.volbox .vbtn { border: 0; background: none; cursor: pointer; font-size: 14px; padding: 4px 2px; line-height: 1; }
+.volbox .vol { width: 90px; accent-color: var(--g0); }
+.volval { font-family: var(--mono); font-size: 12px; color: var(--muted); min-width: 3ch; text-align: right; font-variant-numeric: tabular-nums; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--g0); outline-offset: 2px; }
+@media (max-width: 620px) {
+  .transport { grid-template-columns: auto 1fr; }
+  .opts { grid-column: 1 / -1; justify-content: flex-start; }
+  .captions { font-size: 16px; }
+}
+
+/* chapters + bench */
+.chapters { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.chapters button { width: 100%; display: grid; grid-template-columns: 4.5em 1fr; gap: 10px; text-align: left; background: none; border: 0; border-left: 3px solid var(--line); padding: 6px 12px; font: inherit; color: var(--muted); cursor: pointer; }
+.chapters button .ts { font-family: var(--mono); font-size: 14px; font-variant-numeric: tabular-nums; }
+.chapters button[aria-current="true"] { border-left-color: var(--g0); color: var(--ink); font-weight: 600; }
+.cols { display: grid; grid-template-columns: 1fr 1.25fr; gap: 22px; align-items: start; }
+@media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+h2 { font-family: var(--display); font-size: 24px; margin: 0 0 8px; }
+.bench { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: grid; gap: 14px; min-width: 0; }
+.bench.pulse { animation: lesson-benchin 1.2s ease 2; }
+@keyframes lesson-benchin { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--g0) 35%, transparent); } }
+.bench p { margin: 0; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.btn { font: 600 15px var(--body); padding: 8px 14px; border-radius: 9px; border: 1px solid var(--ink); background: var(--surface); color: var(--ink); cursor: pointer; }
+.btn.primary { background: var(--ink); color: var(--bg); }
+.seedbox { width: 5.5em; font: 500 15px var(--mono); padding: 7px 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.feedback { border-left: 3px solid var(--g1); padding: 4px 0 4px 12px; }
+.feedback:empty { display: none; }
+.readout { font-family: var(--mono); font-size: 14.5px; background: var(--bg); border-radius: 8px; padding: 10px 12px; font-variant-numeric: tabular-nums; }
+.note { font-size: 14px; color: var(--muted); max-width: 70ch; }
+.ok { color: var(--g1); font-weight: 700; } .no { color: var(--cut); font-weight: 700; }
+.norec .node rect, .norec .main, .norec .wl rect { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .node rect, .main, .wl rect, .captions span { transition: none !important; }
+  .edge.pulse .main, .bench.pulse { animation: none; }
+}
+
+/* ---------- floorplan scene (B*-tree + floor of blocks) ----------
+   Block colours come from the lab (one fixed colour per block id, the course's paper palette) and are set inline.
+   Tree links: left child = solid ("next door"), right child = dashed ("upstairs"). The skyline is amber. */
+:root { --sky: #d97706; --waste: rgba(220, 38, 38, 0.10); --over: rgba(220, 38, 38, 0.13); --gridline: #e3e8e4; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sky: #fbbf24; --waste: rgba(248, 113, 113, 0.14); --over: rgba(248, 113, 113, 0.16); --gridline: #1f2a26; } }
+:root[data-theme="dark"] { --sky: #fbbf24; --waste: rgba(248, 113, 113, 0.14); --over: rgba(248, 113, 113, 0.16); --gridline: #1f2a26; }
+.fp-gridlines line { stroke: var(--gridline); stroke-width: 1; }
+.fp-outline { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 9 6; opacity: .55; }
+.fp-outline-lab { font-family: var(--mono); font-size: 14px; fill: var(--muted); text-anchor: end; }
+.fp-floorline { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.fp-axis text { font-family: var(--mono); font-size: 12.5px; fill: var(--muted); text-anchor: middle; dominant-baseline: central; }
+.fp-axis .fp-axis-y { text-anchor: end; }
+.fp-overzone { fill: url(#fp-over); stroke: none; transition: opacity .3s; }
+.fp-over-line { stroke: var(--cut); stroke-width: 2.4; opacity: .55; }
+.fp-hatch-bg { fill: var(--waste); }
+.fp-hatch-line { stroke: var(--cut); stroke-width: 2; opacity: .35; }
+.fp-waste { fill: url(#fp-hatch); }
+.fpb rect { stroke-width: 2; fill-opacity: .92; }
+.fpb .fp-bid { fill: #fff; font-family: var(--body); font-weight: 700; font-size: 21px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.fpb .fp-dim { fill: #fff; font-family: var(--mono); font-size: 12.5px; text-anchor: middle; dominant-baseline: central; opacity: .9; pointer-events: none; }
+.fpb.out rect { stroke: var(--cut); stroke-width: 4; stroke-dasharray: 7 4; }
+.fpb.hl rect, .fpn.hl circle:not(.fp-ring) { stroke: var(--ink); stroke-width: 4; }
+.fp-sky { fill: none; stroke: var(--sky); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.fp-bbox { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 10 6; }
+.fp-bboxlab rect { fill: var(--surface); stroke: var(--ink); stroke-width: 1.5; }
+.fp-bboxlab text { font-family: var(--mono); font-size: 15px; font-weight: 500; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+.fp-coords circle { fill: var(--ink); }
+.fp-coords text { font-family: var(--mono); font-size: 13px; font-weight: 500; fill: var(--ink); paint-order: stroke; stroke: var(--stage); stroke-width: 4px; }
+.fp-edge { stroke: var(--edge); stroke-width: 3; stroke-linecap: round; }
+.fp-edge.right { stroke-dasharray: 8 6; }
+.fpn circle { stroke-width: 3; }
+.fpn .fp-ring { fill: none; stroke: var(--ink); stroke-width: 3; opacity: 0; }
+.fpn.hl .fp-ring { opacity: 1; }
+.fpn text { font-family: var(--body); font-weight: 700; font-size: 20px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.fpk { cursor: pointer; }
+.fpk:focus-visible { outline: none; }
+.fpk:focus-visible rect, .fpk:focus-visible circle:not(.fp-ring) { stroke: var(--ink); stroke-width: 4; }
+.fp-badges circle { fill: var(--ink); }
+.fp-badges text { fill: var(--bg); font-family: var(--mono); font-size: 12.5px; font-weight: 500; text-anchor: middle; dominant-baseline: central; }
+.fp-link rect { fill: var(--surface); stroke: var(--line); }
+.fp-link text { font-family: var(--body); font-size: 13px; font-weight: 600; fill: var(--muted); text-anchor: middle; dominant-baseline: central; }
+.fp-legal { font-family: var(--body); font-weight: 700; font-size: 1.9cqw; background: var(--surface); border: 2px solid var(--line); border-radius: .9cqw; padding: .4cqw 1.1cqw; white-space: nowrap; }
+.fp-legal.yes { color: var(--g1); border-color: var(--g1); }
+.fp-legal.no { color: var(--cut); border-color: var(--cut); }
+.fp-counter { min-width: 17cqw; }
+.fp-thumb svg { max-height: 16cqw; }
+.fp-ops .btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.norec .fp-overzone { transition: none !important; }
+
+/* ---------- placement scene (v5) ---------- */
+.pl-chip { fill: var(--tint0); stroke: none; }
+.pl-gridlines line { stroke: var(--line); stroke-width: 1; opacity: .55; }
+/* v5.1 heat grid: the GCell lattice and one tile per GCell, painted from the deposit replay */
+.pl-glines line { stroke: var(--heavy); stroke-width: 1.4; stroke-dasharray: 6 4; opacity: .6; }
+.pl-tile { stroke: none; }
+.pl-tilering { fill: none; stroke: var(--ink); stroke-width: 3; opacity: 0; }
+.pl-tilering.hl { opacity: 1; }
+.pl-wall { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 10 6; opacity: .5; transition: stroke .15s, opacity .15s; }
+.pl-wall.hit { stroke: var(--cut); opacity: 1; }
+.pl-axis text { font-family: var(--mono); font-size: 12px; fill: var(--muted); text-anchor: middle; dominant-baseline: central; }
+.pl-axis .pl-axis-y { text-anchor: end; }
+.pl-net rect { fill: var(--edge); fill-opacity: .05; stroke: var(--edge); stroke-width: 1.6; }
+.pl-net line { stroke: var(--copper); stroke-width: 2.4; stroke-linecap: round; opacity: .8; }
+.pl-net text { font-family: var(--mono); font-size: 13px; font-weight: 500; fill: var(--ink); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--stage); stroke-width: 4px; }
+.pl-net.hot rect { stroke: var(--heavy); stroke-width: 2.6; fill: var(--heavy); fill-opacity: .08; }
+.pl-trial { fill: none; stroke: var(--heavy); stroke-width: 2; stroke-dasharray: 6 5; }
+.plk { cursor: grab; outline: none; touch-action: none; }
+.plk rect { stroke: var(--surface); stroke-width: 1.5; }
+.plk text, .pl-ghost text { fill: #fff; font-family: var(--body); font-weight: 700; font-size: 16px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.plk .pl-ring { fill: none; stroke: var(--ink); stroke-width: 2.5; opacity: 0; }
+.plk.hl .pl-ring, .plk:focus-visible .pl-ring { opacity: 1; }
+.plk.pad rect:not(.pl-ring) { stroke: var(--ink); stroke-width: 2.5; }
+.pl-ghost rect { fill: var(--heavy); fill-opacity: .35; stroke: var(--heavy); stroke-width: 2; stroke-dasharray: 5 4; }
+.pl-ghost.bad rect { fill: var(--cut); stroke: var(--cut); }
+.pl-ghost text { fill: var(--ink); }
+.pl-bestpos rect { fill: none; stroke-width: 2.2; stroke-dasharray: 4 4; }
+.pl-thermo .tube { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+.pl-thermo text { font-family: var(--mono); font-size: 13px; fill: var(--muted); text-anchor: middle; }
+.pl-thermo text.v { font-size: 14px; font-weight: 500; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.pl-card text { font-family: var(--body); font-size: 18px; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.pl-card .delta { font-family: var(--mono); font-size: 21px; font-weight: 500; }
+.pl-card .delta.worse, .pl-card .verdict.no { fill: var(--cut); }
+.pl-card .delta.better, .pl-card .verdict.yes { fill: var(--g1); }
+.pl-card .delta.free, .pl-card .verdict.free { fill: var(--muted); }
+.pl-card .verdict { font-weight: 700; font-size: 22px; text-anchor: end; }
+.pl-dice .track { fill: var(--line); fill-opacity: .55; stroke: var(--edge); stroke-width: 1.2; }
+.pl-dice .pfill { fill: var(--g1); opacity: .75; }
+.pl-dice .pfill.sure { opacity: .3; }
+.pl-dice text { font-family: var(--body); font-size: 15.5px; fill: var(--muted); }
+.pl-dice text.u { font-family: var(--mono); font-size: 13.5px; text-anchor: middle; fill: var(--ink); }
+.pl-dice .marker line { stroke: var(--ink); stroke-width: 2.5; }
+.pl-dice .marker circle { fill: var(--ink); stroke: var(--surface); stroke-width: 2; }
+.pl-dice .marker.yes circle { fill: var(--g1); } .pl-dice .marker.no circle { fill: var(--cut); }
+.pl-tally text { font-family: var(--body); font-size: 17px; font-weight: 600; fill: var(--ink); font-variant-numeric: tabular-nums; white-space: pre; }
+.pl-tally text.kinds { font-size: 15px; font-weight: 400; fill: var(--muted); }
+.pl-chart .axis, .pl-spread .axis { stroke: var(--edge); stroke-width: 1.5; }
+.pl-chart .cur { fill: none; stroke: var(--g0); stroke-width: 2.4; stroke-linejoin: round; }
+.pl-chart .best { fill: none; stroke: var(--g1); stroke-width: 2; stroke-dasharray: 5 4; }
+.pl-chart .dot { fill: var(--g0); stroke: var(--surface); stroke-width: 2; }
+.pl-chart .startline { stroke: var(--edge); stroke-width: 1; stroke-dasharray: 3 5; }
+.pl-chart text, .pl-spread text { font-family: var(--mono); font-size: 12.5px; fill: var(--muted); }
+.pl-chart .tick { text-anchor: end; dominant-baseline: central; }
+.pl-chart .tick.x, .pl-spread .tick.x { text-anchor: start; dominant-baseline: auto; }
+.pl-chart .tick.x.end { text-anchor: end; } .pl-spread .tick.x.mid { text-anchor: middle; }
+.pl-chart .lab.start { text-anchor: end; }
+.pl-chart .lab.bestl { fill: var(--g1); font-weight: 500; }
+.pl-spread .d { fill: var(--edge); }
+.pl-spread .d.hot { fill: var(--heavy); stroke: var(--surface); stroke-width: 1.5; }
+.pl-spread .median { stroke: var(--g0); stroke-width: 2; stroke-dasharray: 5 4; }
+.pl-spread .lab.med { fill: var(--g0); }
+.pl-spread .lab.hot { fill: var(--heavy); font-weight: 500; font-size: 13.5px; paint-order: stroke; stroke: var(--stage); stroke-width: 4px; }
+.pl-spread .lab.endl { text-anchor: end; }
+.pl-spread .lead { stroke: var(--heavy); stroke-width: 1.2; }
+.pl-spread .scap { font-family: var(--body); font-size: 15px; fill: var(--ink); }
+.pl-counter { min-width: 17cqw; }
+.pl-ops label { display: inline-flex; gap: 6px; align-items: center; font-size: 14.5px; }
+.pl-seed { width: 5.5em; font: inherit; padding: 5px 7px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.pl-thumb svg { width: 11cqw; }
+.pl-piles rect { fill: none; stroke: var(--cut); stroke-width: 3; }
+.pl-piles circle { fill: var(--cut); stroke: var(--surface); stroke-width: 2; }
+.pl-piles text { fill: #fff; font-family: var(--mono); font-weight: 500; font-size: 13px; text-anchor: middle; dominant-baseline: central; }
+.pl-land .ground { fill: var(--tint1); stroke: none; }
+.pl-land .line { fill: none; stroke: var(--g1); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pl-land .ball { fill: var(--heavy); stroke: var(--surface); stroke-width: 2.5; }
+.pl-land .lab { font-family: var(--body); font-size: 15.5px; font-weight: 600; fill: var(--ink); text-anchor: middle; }
+
+/* ---------- inside the all-parts player ---------- */
+html.embedded body { background: transparent; padding: 0; margin: 0; }
+html.embedded .wrap { padding: 14px 16px 6px; }   /* v5.4: clean padding when framed by the player (was 0) */
+/* v5.4: the part-title header is a surface card in BOTH themes, so dark mode keeps a readable heading on a
+   dark surface instead of pale text on the transparent (white-default) canvas */
+html.embedded .wrap > header { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+html.embedded .wrap > header .eyebrow { display: none; }
+html.embedded .wrap > header h1 { font-size: clamp(20px, 2.6vw, 28px); margin-top: 0; }
+
+/* ---------- subtitles menu ---------- */
+.subsel { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.subsel select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 5px 6px; }
+.captions:lang(zh) { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif; letter-spacing: .02em; }
+
+/* ---------- sounds button ---------- */
+.sbtn { font-family: var(--mono); font-size: 13px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.sbtn[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.sbtn[aria-pressed="false"] { color: var(--muted); }
+.opts { flex-wrap: wrap; }
+
+</style>
+</head>
+<body>
+<div id="lesson-root"></div>
+<audio id="lesson-audio" preload="metadata" src="lesson-fr.m4a"></audio>
+<script src="../lesson-engine.js"></script>
+<script>
+LessonEngine.mount({"sb": {"scene": "graph", "graph": {"nodes": ["00", "10", "20", "30", "01", "11", "21", "31"], "edges": [["00", "10", 2], ["10", "20", 2], ["20", "30", 2], ["01", "11", 2], ["11", "21", 2], ["21", "31", 2], ["00", "01", 2], ["10", "11", 2], ["20", "21", 2], ["30", "31", 2]], "groups": 2, "cap": 4}, "poses": {"base": {"00": [230, 375], "10": [385, 375], "20": [540, 375], "30": [695, 375], "01": [230, 215], "11": [385, 215], "21": [540, 215], "31": [695, 215]}}, "splits": {"all": "00,10,20,30,01,11,21,31"}, "chip": {"x": 150, "y": 150, "w": 620, "h": 300}, "cameras": {"grid": [462, 295, 680]}, "initial": {"pose": "base", "split": "00,10,20,30,01,11,21,31", "shape": "node", "wires": false, "dim": 1}, "bench": {}, "claims": [{"split": "all", "cut": 0}], "pausing": {"between": 0.55, "scene": 0.9, "question": 1.3, "tail": 2.0}, "strings": {"en": {"graph": "GCell graph", "cell": "GCell {n}: click to toggle visited", "clickHint": "Click a GCell on the stage to mark it visited (or unmark it).", "noSplitNoDeal": "No marks yet. Click a GCell on the stage to toggle it.", "noSplit": "No marks yet. Click a GCell.", "backMsg": "Back in the lesson. Click a GCell to try again.", "yourSplit": "Your marks", "cut": "frontier edges", "sides": "visited | unvisited", "cutsize": "frontier", "perSide": "per colour", "legal": "all marked", "notLegal": "unmarked remain", "verdictYes": "all marked", "verdictNo": "marks missing", "toPlace": "unmarked: {list}", "paused": "Paused — try it, then press play", "turn": "Your turn"}}, "pageTitle": {"en": "Lesson 06 · Part 3 — Failure, contrast, handoff", "fr": "Leçon 06 · Partie 3 — Échec, contraste, relais", "zh": "第06课 · 第3部分 — 失效、对比、交接"}, "eyebrow": {"en": "Global routing · Lesson 06 · Part 3 of 3", "fr": "Routage global · Leçon 06 · Partie 3 sur 3", "zh": "全局布线 · 第06课 · 第 3/3 部分"}, "title": {"en": "When maze fails — and what is next", "fr": "Quand le labyrinthe échoue — et la suite", "zh": "迷宫失效时——以及后续"}, "lede": {"en": "None means no feasible path. The handoff to Lesson 07 multi-pin trees is on the last slides.", "fr": "None signifie aucun chemin faisable. Le relais vers les arbres multi-broches de la leçon 07 est dans les dernières diapos.", "zh": "None 表示没有可行路径。交接给第07课多引脚树的内容在最后几页。"}, "note": {"en": "Handoff to Lesson 07 (multi-pin bbox-center star). Lessons 08-11 and detailed A*/via routing are not taught here.", "fr": "Relais vers la leçon 07 (étoile au centre de la boîte englobante). Les leçons 08-11 et le routage détaillé A*/vias ne sont pas enseignés ici.", "zh": "交接给第07课（多引脚包围盒中心星形树）。第08-11课和详细 A*/过孔布线不在此讲授。"}, "anchors": {"none": {"slide": 1, "en": "None", "fr": "None", "zh": "None"}, "falls": {"slide": 1, "en": "falls", "fr": "retombe", "zh": "回退"}, "soft": {"slide": 2, "en": "soft", "fr": "douce", "zh": "软"}, "legacy": {"slide": 2, "en": "legacy", "fr": "ancien", "zh": "旧版"}, "canonical": {"slide": 2, "en": "canonical", "fr": "canonique", "zh": "标准"}, "patterns": {"slide": 3, "en": "patterns", "fr": "motifs", "zh": "模式"}, "global3": {"slide": 3, "en": "global", "fr": "global", "zh": "全局"}, "star": {"slide": 4, "en": "star", "fr": "étoile", "zh": "星形"}, "seven": {"slide": 4, "en": "seven", "fr": "sept", "zh": "第七课"}, "recap": {"slide": 5, "en": "recap", "fr": "récap", "zh": "小结"}, "rule": {"slide": 5, "en": "rule", "fr": "règle", "zh": "规则"}}, "pauses": [{"after": "@none", "sec": 1.2}, {"after": "@soft", "sec": 0.9}, {"after": "@star", "sec": 0.9}], "timeline": [{"at": "@none", "dim": 0.12}], "show": [{"show": "labels", "from": "start", "to": "end", "stagger": 0.25}, {"show": "chip", "from": "start", "to": "end"}, {"show": "weights", "from": "start", "to": "end"}, {"show": "pulse", "from": "@none", "to": "@soft", "edges": ["10-20", "20-21", "30-20"]}], "overlays": [{"from": "start+0.2", "to": "@none", "x": 4, "y": 6, "type": "headline", "text": {"en": "When maze fails", "fr": "Quand le labyrinthe échoue", "zh": "迷宫失效时"}}, {"from": "@none", "to": "@soft", "x": 30, "y": 30, "type": "stamp", "text": {"en": "None", "fr": "None", "zh": "None"}}, {"from": "@falls", "to": "@soft+1", "x": 4, "y": 80, "type": "tag", "text": {"en": "fallback: L-route + record the overflow", "fr": "repli : route L + on enregistre le débordement", "zh": "回退：L 路线 + 记录溢出"}}, {"from": "@canonical+0.8", "to": "@patterns", "x": 4, "y": 28, "type": "compare", "rows": [{"tone": "good", "label": {"en": "hard-skip (canonical)", "fr": "saut dur (canonique)", "zh": "硬跳过（标准）"}, "value": {"en": "never crosses", "fr": "ne traverse jamais", "zh": "绝不穿过"}, "note": {"en": "usage ≥ cap ⇒ skip", "fr": "usage ≥ cap ⇒ ignorée", "zh": "用量 ≥ 容量 ⇒ 跳过"}}, {"tone": "bad", "label": {"en": "soft-penalty (legacy)", "fr": "pénalité douce (ancien)", "zh": "软惩罚（旧版）"}, "value": "cost ##11##", "note": {"en": "still crosses full edges", "fr": "traverse quand même", "zh": "仍会穿过满边"}}]}, {"from": "@patterns", "to": "@star", "x": 4, "y": 6, "type": "headline", "text": {"en": "Patterns first — maze when corridors saturate", "fr": "Les motifs d'abord — le labyrinthe quand ça sature", "zh": "先用模式——走廊饱和时用迷宫"}}, {"from": "@star", "to": "@recap", "x": 56, "y": 10, "type": "tag", "text": {"en": "Lesson 07: bbox-center **star** for multi-pin nets", "fr": "Leçon 07 : **étoile** au centre de la boîte pour les nets multi-broches", "zh": "第07课：多引脚网的包围盒中心**星形树**"}}, {"from": "@recap", "to": "end", "x": 4, "y": 6, "type": "headline", "text": {"en": "Maze = BFS + **hard capacity-skip**", "fr": "Labyrinthe = BFS + **saut dur de capacité**", "zh": "迷宫 = BFS + **容量硬跳过**"}}, {"from": "@soft", "to": "@canonical+1.0", "x": 32, "y": 20, "type": "question", "q": 0}, {"from": "@rule", "to": "end", "x": 32, "y": 20, "type": "question"}], "questions": [{"at": "@soft", "text": {"en": "A soft-penalty maze can still cross a saturated edge. True or false?", "fr": "Un labyrinthe à pénalité douce peut quand même traverser une arête saturée. Vrai ou faux ?", "zh": "软惩罚迷宫仍然可以穿过饱和边。对还是错？"}, "hint": {"en": "Compare the two engines.", "fr": "Comparez les deux moteurs.", "zh": "比较两种引擎。"}, "options": [{"label": {"en": "True — that is the legacy contrast", "fr": "Vrai — c'est le contraste ancien", "zh": "对——这就是旧版对比"}, "correct": true, "reply": {"en": "**True.** Cost 11, but crossable. Ours hard-skips.", "fr": "**Vrai.** Coût 11, mais traversable. Le nôtre ignore.", "zh": "**正确。** 代价 11，但可穿过。我们的标准版本硬跳过。"}}, {"label": {"en": "False — soft also skips", "fr": "Faux — la version douce ignore aussi", "zh": "错——软版本也会跳过"}, "reply": {"en": "No — soft only penalises; canonical skips.", "fr": "Non — la version douce pénalise seulement ; la version canonique ignore.", "zh": "不——软版本只惩罚；标准版本会跳过。"}}]}], "question": {"at": "@rule", "text": {"en": "Maze routing skips edges where…", "fr": "Le labyrinthe ignore les arêtes où…", "zh": "迷宫布线会跳过……的边"}, "hint": {"en": "The quiz question of this lesson.", "fr": "La question du quiz de cette leçon.", "zh": "本课的测验题。"}, "options": [{"label": {"en": "usage is at or above capacity", "fr": "l'usage est ≥ à la capacité", "zh": "用量大于等于容量"}, "correct": true, "reply": {"en": "**usage ≥ capacity.** Exactly quiz Q1.", "fr": "**usage ≥ capacité.** Exactement la question 1 du quiz.", "zh": "**用量 ≥ 容量。** 正是测验第1题。"}}, {"label": {"en": "usage is zero", "fr": "l'usage est nul", "zh": "用量为零"}, "reply": {"en": "Empty edges are the cheapest, never skipped.", "fr": "Les arêtes vides sont les moins chères, jamais ignorées.", "zh": "空边最便宜，绝不会被跳过。"}}, {"label": {"en": "the pins coincide", "fr": "les broches coïncident", "zh": "引脚重合"}, "reply": {"en": "Coincident pins need no edge at all.", "fr": "Des broches confondues n'ont besoin d'aucune arête.", "zh": "重合的引脚根本不需要边。"}}]}, "chapters": [{"at": "start", "title": {"en": "When maze fails", "fr": "Quand le labyrinthe échoue", "zh": "迷宫失效时"}}, {"at": "@soft", "title": {"en": "Hard skip vs soft penalty", "fr": "Saut dur vs pénalité douce", "zh": "硬跳过 vs 软惩罚"}}, {"at": "@patterns", "title": {"en": "When to use maze", "fr": "Quand utiliser le labyrinthe", "zh": "何时使用迷宫"}}, {"at": "@star", "title": {"en": "Multi-pin nets — Lesson 07", "fr": "Nets multi-broches — Leçon 07", "zh": "多引脚网——第07课"}}, {"at": "@recap", "title": {"en": "Wrap up", "fr": "Récapitulatif", "zh": "小结"}}], "part": 3, "slides": [1, 5]}, "timing": {"lang": "fr", "slides": [1, 5], "source": "edge-tts", "voice": "fr-FR-HenriNeural", "rate": "-4%", "words": "exact", "duration": 103.178, "sentences": [{"slide": 1, "text": "Parfois aucun chemin faisable n'existe.", "start": 0.102, "end": 2.264, "pause_after": 0.55, "words": [{"w": "Parfois", "t": 0.102}, {"w": "aucun", "t": 0.519}, {"w": "chemin", "t": 0.818}, {"w": "faisable", "t": 1.157}, {"w": "n'existe", "t": 1.613}]}, {"slide": 1, "text": "Si chaque arête vers le but est à capacité, la file se vide sans atteindre le but.", "start": 3.82, "end": 8.208, "pause_after": 0.55, "words": [{"w": "Si", "t": 3.82}, {"w": "chaque", "t": 4.107}, {"w": "arête", "t": 4.393}, {"w": "vers", "t": 4.666}, {"w": "le", "t": 4.836}, {"w": "but", "t": 4.966}, {"w": "est", "t": 5.161}, {"w": "à", "t": 5.239}, {"w": "capacité", "t": 5.383}, {"w": "la", "t": 6.45}, {"w": "file", "t": 6.62}, {"w": "se", "t": 6.854}, {"w": "vide", "t": 7.01}, {"w": "sans", "t": 7.232}, {"w": "atteindre", "t": 7.414}, {"w": "le", "t": 7.857}, {"w": "but", "t": 7.974}]}, {"slide": 1, "text": "Le labyrinthe renvoie alors None, c'est-à-dire aucun chemin.", "start": 9.77, "end": 12.752, "pause_after": 1.2, "words": [{"w": "Le", "t": 9.77}, {"w": "labyrinthe", "t": 9.952}, {"w": "renvoie", "t": 10.434}, {"w": "alors", "t": 10.747}, {"w": "None", "t": 10.968}, {"w": "c'est-à-dire", "t": 11.593}, {"w": "aucun", "t": 12.088}, {"w": "chemin", "t": 12.348}]}, {"slide": 1, "text": "Un routeur pratique retombe sur un motif et enregistre le débordement.", "start": 14.954, "end": 18.444, "pause_after": 1.4500000000000002, "words": [{"w": "Un", "t": 14.954}, {"w": "routeur", "t": 15.123}, {"w": "pratique", "t": 15.488}, {"w": "retombe", "t": 15.905}, {"w": "sur", "t": 16.334}, {"w": "un", "t": 16.543}, {"w": "motif", "t": 16.595}, {"w": "et", "t": 17.05}, {"w": "enregistre", "t": 17.129}, {"w": "le", "t": 17.688}, {"w": "débordement", "t": 17.78}]}, {"slide": 2, "text": "Certains moteurs anciens utilisent une pénalité douce : une arête saturée coûte plus cher, mais elle peut quand même être traversée.", "start": 20.916, "end": 27.583, "pause_after": 0.9, "words": [{"w": "Certains", "t": 20.916}, {"w": "moteurs", "t": 21.359}, {"w": "anciens", "t": 21.684}, {"w": "utilisent", "t": 22.062}, {"w": "une", "t": 22.518}, {"w": "pénalité", "t": 22.661}, {"w": "douce", "t": 23.182}, {"w": "une", "t": 23.898}, {"w": "arête", "t": 24.015}, {"w": "saturée", "t": 24.275}, {"w": "coûte", "t": 24.718}, {"w": "plus", "t": 24.966}, {"w": "cher", "t": 25.161}, {"w": "mais", "t": 25.825}, {"w": "elle", "t": 25.955}, {"w": "peut", "t": 26.137}, {"w": "quand", "t": 26.294}, {"w": "même", "t": 26.463}, {"w": "être", "t": 26.658}, {"w": "traversée", "t": 26.88}]}, {"slide": 2, "text": "C'est l'ancien comportement, gardé seulement comme contraste.", "start": 29.496, "end": 32.777, "pause_after": 0.55, "words": [{"w": "C'est", "t": 29.496}, {"w": "l'ancien", "t": 29.743}, {"w": "comportement", "t": 30.082}, {"w": "gardé", "t": 31.085}, {"w": "seulement", "t": 31.462}, {"w": "comme", "t": 31.827}, {"w": "contraste", "t": 32.074}]}, {"slide": 2, "text": "Notre labyrinthe canonique fait un saut dur, et c'est ce que demande le quiz.", "start": 34.342, "end": 38.3, "pause_after": 1.4500000000000002, "words": [{"w": "Notre", "t": 34.342}, {"w": "labyrinthe", "t": 34.746}, {"w": "canonique", "t": 35.201}, {"w": "fait", "t": 35.67}, {"w": "un", "t": 35.839}, {"w": "saut", "t": 35.97}, {"w": "dur", "t": 36.139}, {"w": "et", "t": 36.777}, {"w": "c'est", "t": 36.855}, {"w": "ce", "t": 37.024}, {"w": "que", "t": 37.181}, {"w": "demande", "t": 37.337}, {"w": "le", "t": 37.662}, {"w": "quiz", "t": 37.767}]}, {"slide": 3, "text": "Utilisez d'abord les motifs ; ils sont instantanés.", "start": 40.784, "end": 43.584, "pause_after": 0.55, "words": [{"w": "Utilisez", "t": 40.784}, {"w": "d'abord", "t": 41.344}, {"w": "les", "t": 41.709}, {"w": "motifs", "t": 41.813}, {"w": "ils", "t": 42.568}, {"w": "sont", "t": 42.698}, {"w": "instantanés", "t": 42.841}]}, {"slide": 3, "text": "Quand les couloirs saturent, lancez le labyrinthe pour les contourner.", "start": 45.15, "end": 48.575, "pause_after": 0.55, "words": [{"w": "Quand", "t": 45.15}, {"w": "les", "t": 45.332}, {"w": "couloirs", "t": 45.45}, {"w": "saturent", "t": 45.814}, {"w": "lancez", "t": 46.674}, {"w": "le", "t": 47.038}, {"w": "labyrinthe", "t": 47.129}, {"w": "pour", "t": 47.702}, {"w": "les", "t": 47.871}, {"w": "contourner", "t": 47.95}]}, {"slide": 3, "text": "Le rip-up et reroute vient plus tard, dans sa propre leçon.", "start": 50.14, "end": 53.122, "pause_after": 0.55, "words": [{"w": "Le", "t": 50.14}, {"w": "rip-up", "t": 50.348}, {"w": "et", "t": 50.739}, {"w": "reroute", "t": 50.804}, {"w": "vient", "t": 51.143}, {"w": "plus", "t": 51.338}, {"w": "tard", "t": 51.533}, {"w": "dans", "t": 52.093}, {"w": "sa", "t": 52.236}, {"w": "propre", "t": 52.393}, {"w": "leçon", "t": 52.705}]}, {"slide": 3, "text": "Le labyrinthe appartient à l'étape globale.", "start": 54.674, "end": 56.823, "pause_after": 1.4500000000000002, "words": [{"w": "Le", "t": 54.674}, {"w": "labyrinthe", "t": 54.856}, {"w": "appartient", "t": 55.338}, {"w": "à", "t": 55.846}, {"w": "l'étape", "t": 55.898}, {"w": "globale", "t": 56.224}]}, {"slide": 4, "text": "Jusqu'ici chaque net de démo avait deux broches.", "start": 59.292, "end": 61.857, "pause_after": 0.55, "words": [{"w": "Jusqu'ici", "t": 59.292}, {"w": "chaque", "t": 59.917}, {"w": "net", "t": 60.217}, {"w": "de", "t": 60.451}, {"w": "démo", "t": 60.594}, {"w": "avait", "t": 60.933}, {"w": "deux", "t": 61.154}, {"w": "broches", "t": 61.31}]}, {"slide": 4, "text": "Les vrais nets en ont plusieurs.", "start": 63.418, "end": 65.033, "pause_after": 0.55, "words": [{"w": "Les", "t": 63.418}, {"w": "vrais", "t": 63.639}, {"w": "nets", "t": 63.861}, {"w": "en", "t": 64.108}, {"w": "ont", "t": 64.186}, {"w": "plusieurs", "t": 64.343}]}, {"slide": 4, "text": "La prochaine leçon construit un arbre en étoile depuis la GCell centrale de la boîte englobante.", "start": 66.584, "end": 71.428, "pause_after": 0.9, "words": [{"w": "La", "t": 66.584}, {"w": "prochaine", "t": 66.792}, {"w": "leçon", "t": 67.196}, {"w": "construit", "t": 67.522}, {"w": "un", "t": 68.003}, {"w": "arbre", "t": 68.094}, {"w": "en", "t": 68.407}, {"w": "étoile", "t": 68.459}, {"w": "depuis", "t": 68.889}, {"w": "la", "t": 69.175}, {"w": "GCell", "t": 69.292}, {"w": "centrale", "t": 69.735}, {"w": "de", "t": 70.191}, {"w": "la", "t": 70.308}, {"w": "boîte", "t": 70.412}, {"w": "englobante", "t": 70.686}]}, {"slide": 4, "text": "C'est la leçon sept, et le routage labyrinthe à deux broches n'en a pas besoin.", "start": 73.364, "end": 77.166, "pause_after": 1.4500000000000002, "words": [{"w": "C'est", "t": 73.364}, {"w": "la", "t": 73.598}, {"w": "leçon", "t": 73.677}, {"w": "sept", "t": 73.976}, {"w": "et", "t": 74.653}, {"w": "le", "t": 74.692}, {"w": "routage", "t": 74.809}, {"w": "labyrinthe", "t": 75.2}, {"w": "à", "t": 75.695}, {"w": "deux", "t": 75.773}, {"w": "broches", "t": 75.942}, {"w": "n'en", "t": 76.281}, {"w": "a", "t": 76.424}, {"w": "pas", "t": 76.554}, {"w": "besoin", "t": 76.697}]}, {"slide": 5, "text": "Pour récapituler : le routage labyrinthe est une recherche en largeur sur le graphe de GCells avec une règle.", "start": 79.638, "end": 85.315, "pause_after": 0.55, "words": [{"w": "Pour", "t": 79.638}, {"w": "récapituler", "t": 79.912}, {"w": "le", "t": 81.044}, {"w": "routage", "t": 81.148}, {"w": "labyrinthe", "t": 81.539}, {"w": "est", "t": 82.034}, {"w": "une", "t": 82.086}, {"w": "recherche", "t": 82.281}, {"w": "en", "t": 82.763}, {"w": "largeur", "t": 82.841}, {"w": "sur", "t": 83.323}, {"w": "le", "t": 83.492}, {"w": "graphe", "t": 83.596}, {"w": "de", "t": 83.87}, {"w": "GCells", "t": 84.013}, {"w": "avec", "t": 84.495}, {"w": "une", "t": 84.742}, {"w": "règle", "t": 84.872}]}, {"slide": 5, "text": "Ignorez toute arête dont l'usage est au moins égal à la capacité.", "start": 86.884, "end": 90.165, "pause_after": 0.55, "words": [{"w": "Ignorez", "t": 86.884}, {"w": "toute", "t": 87.366}, {"w": "arête", "t": 87.613}, {"w": "dont", "t": 87.861}, {"w": "l'usage", "t": 88.017}, {"w": "est", "t": 88.447}, {"w": "au", "t": 88.499}, {"w": "moins", "t": 88.642}, {"w": "égal", "t": 88.85}, {"w": "à", "t": 89.241}, {"w": "la", "t": 89.28}, {"w": "capacité", "t": 89.371}]}, {"slide": 5, "text": "On trouve un plus court chemin faisable, ou None quand il n'en existe pas.", "start": 91.73, "end": 95.402, "pause_after": 0.55, "words": [{"w": "On", "t": 91.73}, {"w": "trouve", "t": 91.912}, {"w": "un", "t": 92.225}, {"w": "plus", "t": 92.316}, {"w": "court", "t": 92.511}, {"w": "chemin", "t": 92.772}, {"w": "faisable", "t": 93.058}, {"w": "ou", "t": 93.892}, {"w": "None", "t": 93.957}, {"w": "quand", "t": 94.191}, {"w": "il", "t": 94.36}, {"w": "n'en", "t": 94.569}, {"w": "existe", "t": 94.673}, {"w": "pas", "t": 95.142}]}, {"slide": 5, "text": "Prochaine étape : les arbres multi-broches dans la leçon sept.", "start": 96.984, "end": 100.278, "pause_after": 2.0, "words": [{"w": "Prochaine", "t": 96.984}, {"w": "étape", "t": 97.44}, {"w": "les", "t": 98.117}, {"w": "arbres", "t": 98.273}, {"w": "multi-broches", "t": 98.586}, {"w": "dans", "t": 99.237}, {"w": "la", "t": 99.367}, {"w": "leçon", "t": 99.445}, {"w": "sept", "t": 99.745}]}]}, "lang": "fr", "subs": {"en": ["Sometimes no feasible path exists.", "If every edge into the goal is at capacity, the queue empties without reaching the goal.", "Maze then returns None, meaning no path.", "A practical router falls back to a pattern route and records the overflow.", "Some older engines use a soft penalty instead: a saturated edge costs more, but it can still be crossed.", "That is the legacy behaviour, kept only as a contrast.", "Our canonical maze hard-skips, and that is what the quiz asks.", "Use patterns first; they are instant.", "When corridors saturate, run maze to detour around them.", "Rip-up and reroute comes later, in its own lesson.", "Maze belongs to the global stage.", "Every demo net so far had two pins.", "Real nets have many pins.", "The next lesson builds a star tree from the bounding-box center GCell.", "That is Lesson seven, and two-pin maze routing does not need it.", "To recap: maze routing is breadth-first search on the GCell graph with one rule.", "Skip any edge whose usage is at or above capacity.", "It finds a shortest feasible path, or None when none exists.", "Next stop: multi-pin trees in Lesson seven."], "zh": ["有时不存在可行路径。", "如果通向目标的每条边都满了，队列会排空却到不了目标。", "这时迷宫返回 None，也就是没有路径。", "实际布线器会回退到拐角模式，并记录下溢出。", "一些旧引擎使用软惩罚：饱和边代价更高，但仍然可以被穿过。", "那是旧版行为，只作为对比保留。", "我们的标准迷宫采用硬跳过，这也是测验所问的内容。", "先用模式，它们是瞬间完成的。", "当走廊饱和时，运行迷宫来绕行。", "拆除重布线在后面的课中单独讲。", "迷宫属于全局布线阶段。", "到目前为止每个演示网都只有两个引脚。", "真实的网有很多引脚。", "下一课会从包围盒中心 GCell 出发构建星形树。", "那是第七课的内容，两引脚迷宫布线不需要它。", "小结一下：迷宫布线就是在 GCell 网格图上做广度优先搜索，只有一条规则。", "跳过任何用量大于等于容量的边。", "它找到一条最短可行路径；如果不存在，就返回 None。", "下一步：第七课的多引脚树。"]}, "storageKey": "gr06-lesson-speed"});
+</script>
+</body>
+</html>

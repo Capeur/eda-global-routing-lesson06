@@ -162,99 +162,119 @@
  },
  "pageTitle": {
   "en": "Lesson 06 · Part 2 — BFS wavefront, hard skip",
-  "fr": "Leçon 06 · Partie 2 — Front d'onde BFS, saut dur"
+  "fr": "Leçon 06 · Partie 2 — Front d'onde BFS, saut dur",
+  "zh": "第06课 · 第2部分 — BFS 波前与硬跳过"
  },
  "eyebrow": {
   "en": "Global routing · Lesson 06 · Part 2 of 3",
-  "fr": "Routage global · Leçon 06 · Partie 2 sur 3"
+  "fr": "Routage global · Leçon 06 · Partie 2 sur 3",
+  "zh": "全局布线 · 第06课 · 第 2/3 部分"
  },
  "title": {
   "en": "Maze routing: BFS on the GCell graph",
-  "fr": "Le labyrinthe : BFS sur le graphe de GCells"
+  "fr": "Le labyrinthe : BFS sur le graphe de GCells",
+  "zh": "迷宫布线：GCell 网格上的 BFS"
  },
  "lede": {
   "en": "Watch the wavefront detour around the saturated edge. Click GCells to mark them visited.",
-  "fr": "Regardez le front d'onde contourner l'arête saturée. Cliquez sur les GCells pour les marquer."
+  "fr": "Regardez le front d'onde contourner l'arête saturée. Cliquez sur les GCells pour les marquer.",
+  "zh": "看波前绕开饱和边。点击 GCell 可标记为已访问。"
  },
  "note": {
   "en": "Core scope of Lesson 06.",
-  "fr": "Cœur de la leçon 06."
+  "fr": "Cœur de la leçon 06.",
+  "zh": "第06课的核心内容。"
  },
  "anchors": {
   "maze": {
    "slide": 1,
    "en": "Maze",
-   "fr": "Labyrinthe"
+   "fr": "Labyrinthe",
+   "zh": "迷宫"
   },
   "bfs": {
    "slide": 1,
    "en": "breadth",
-   "fr": "parcours"
+   "fr": "largeur",
+   "zh": "广度"
   },
   "shortest": {
    "slide": 1,
    "en": "shortest",
-   "fr": "plus court"
+   "fr": "plus court",
+   "zh": "最短"
   },
   "skip": {
    "slide": 2,
    "en": "skip",
-   "fr": "saut"
+   "fr": "saut",
+   "zh": "跳过"
   },
   "usage2": {
    "slide": 2,
    "en": "usage",
-   "fr": "usage"
+   "fr": "usage",
+   "zh": "用量"
   },
   "cap2": {
    "slide": 2,
    "en": "capacity",
-   "fr": "capacité"
+   "fr": "capacité",
+   "zh": "容量"
   },
   "never": {
    "slide": 2,
    "en": "never",
-   "fr": "jamais"
+   "fr": "jamais",
+   "zh": "绝不"
   },
   "wavefront": {
    "slide": 3,
    "en": "wavefront",
-   "fr": "front"
+   "fr": "front",
+   "zh": "波前"
   },
   "saturated2": {
    "slide": 3,
    "en": "saturated",
-   "fr": "saturée"
+   "fr": "saturée",
+   "zh": "饱和"
   },
   "green": {
    "slide": 3,
    "en": "Green",
-   "fr": "Verts"
+   "fr": "Verts",
+   "zh": "绿色"
   },
   "detour": {
    "slide": 4,
    "en": "detour",
-   "fr": "détour"
+   "fr": "détour",
+   "zh": "绕行"
   },
   "feasible": {
    "slide": 4,
    "en": "feasible",
-   "fr": "faisable"
+   "fr": "faisable",
+   "zh": "可行"
   },
   "sequential": {
    "slide": 5,
    "en": "sequentially",
-   "fr": "séquentiellement"
+   "fr": "séquentiellement",
+   "zh": "顺序"
   },
   "magic": {
    "slide": 5,
    "en": "magic",
-   "fr": "magie"
+   "fr": "magique",
+   "zh": "魔法"
   },
   "check": {
    "slide": 6,
    "en": "check",
-   "fr": "vérif"
+   "fr": "vérif",
+   "zh": "检查"
   }
  },
  "pauses": [
@@ -298,7 +318,7 @@
   },
   {
    "at": "@detour",
-   "split": "00|10,11,01,20,21,30,31"
+   "split": "00,20|10,11,01,21,30,31"
   },
   {
    "at": "@sequential",
@@ -382,7 +402,8 @@
    "type": "headline",
    "text": {
     "en": "Maze = **BFS** on the GCell graph",
-    "fr": "Labyrinthe = **BFS** sur le graphe de GCells"
+    "fr": "Labyrinthe = **BFS** sur le graphe de GCells",
+    "zh": "迷宫 = GCell 网格上的 **BFS**"
    }
   },
   {
@@ -393,11 +414,13 @@
    "type": "term",
    "text": {
     "en": "Hard skip",
-    "fr": "Saut dur"
+    "fr": "Saut dur",
+    "zh": "硬跳过"
    },
    "sub": {
     "en": "usage ≥ capacity ⇒ the edge is never crossed",
-    "fr": "usage ≥ capacité ⇒ l'arête n'est jamais empruntée"
+    "fr": "usage ≥ capacité ⇒ l'arête n'est jamais empruntée",
+    "zh": "用量 ≥ 容量 ⇒ 该边绝不被穿过"
    }
   },
   {
@@ -408,7 +431,8 @@
    "type": "headline",
    "text": {
     "en": "The wavefront pours around the top",
-    "fr": "Le front d'onde passe par le haut"
+    "fr": "Le front d'onde passe par le haut",
+    "zh": "波前从上方绕行"
    }
   },
   {
@@ -419,7 +443,8 @@
    "type": "tag",
    "text": {
     "en": "!!skipped!! 3/2 on 1,0–2,0",
-    "fr": "!!ignorée!! 3/2 sur 1,0–2,0"
+    "fr": "!!ignorée!! 3/2 sur 1,0–2,0",
+    "zh": "!!已跳过!! 1,0–2,0 边为 3/2"
    }
   },
   {
@@ -430,7 +455,8 @@
    "type": "headline",
    "text": {
     "en": "The detour: 6 GCells, **all feasible**",
-    "fr": "Le détour : 6 GCells, **toutes faisables**"
+    "fr": "Le détour : 6 GCells, **toutes faisables**",
+    "zh": "绕行路径：6 个 GCell，**全部可行**"
    }
   },
   {
@@ -444,24 +470,28 @@
      "tone": "bad",
      "label": {
       "en": "L-HV total",
-      "fr": "Total L-HV"
+      "fr": "Total L-HV",
+      "zh": "L-HV 总计"
      },
      "value": "##3##",
      "note": {
       "en": "max 2 · 2 edges",
-      "fr": "max 2 · 2 arêtes"
+      "fr": "max 2 · 2 arêtes",
+      "zh": "最大 2 · 2 条边"
      }
     },
     {
      "tone": "good",
      "label": {
       "en": "maze total",
-      "fr": "Total labyrinthe"
+      "fr": "Total labyrinthe",
+      "zh": "迷宫总计"
      },
      "value": "##2##",
      "note": {
       "en": "max 1 · 2 edges",
-      "fr": "max 1 · 2 arêtes"
+      "fr": "max 1 · 2 arêtes",
+      "zh": "最大 1 · 2 条边"
      }
     }
    ]
@@ -487,42 +517,50 @@
    "at": "@wavefront+0.1",
    "text": {
     "en": "The direct edge 1,0–2,0 is saturated (3/2). Will the BFS cross it?",
-    "fr": "L'arête directe 1,0–2,0 est saturée (3/2). Le BFS va-t-il la traverser ?"
+    "fr": "L'arête directe 1,0–2,0 est saturée (3/2). Le BFS va-t-il la traverser ?",
+    "zh": "直达边 1,0–2,0 已饱和（3/2）。BFS 会穿过它吗？"
    },
    "hint": {
     "en": "One rule decides.",
-    "fr": "Une seule règle décide."
+    "fr": "Une seule règle décide.",
+    "zh": "一条规则决定。"
    },
    "options": [
     {
      "label": {
       "en": "Yes, at a high penalty",
-      "fr": "Oui, avec une forte pénalité"
+      "fr": "Oui, avec une forte pénalité",
+      "zh": "会，以很高的惩罚"
      },
      "reply": {
       "en": "Only the legacy soft-penalty engine does that.",
-      "fr": "Seul l'ancien moteur à pénalité douce fait ça."
+      "fr": "Seul l'ancien moteur à pénalité douce fait ça.",
+      "zh": "只有旧版软惩罚引擎会那样做。"
      }
     },
     {
      "label": {
       "en": "No — it is skipped",
-      "fr": "Non — elle est ignorée"
+      "fr": "Non — elle est ignorée",
+      "zh": "不——它会被跳过"
      },
      "correct": true,
      "reply": {
       "en": "**Skipped.** Watch the red cross appear on that edge.",
-      "fr": "**Ignorée.** Regardez la croix rouge sur cette arête."
+      "fr": "**Ignorée.** Regardez la croix rouge sur cette arête.",
+      "zh": "**已跳过。** 看那条边上出现红色十字。"
      }
     },
     {
      "label": {
       "en": "The search stops",
-      "fr": "La recherche s'arrête"
+      "fr": "La recherche s'arrête",
+      "zh": "搜索停止"
      },
      "reply": {
       "en": "No — the wavefront detours around it.",
-      "fr": "Non — le front d'onde la contourne."
+      "fr": "Non — le front d'onde la contourne.",
+      "zh": "不——波前会绕开它。"
      }
     }
    ]
@@ -532,42 +570,50 @@
   "at": "@check",
   "text": {
    "en": "If every edge around the goal is at capacity, the maze router returns…",
-   "fr": "Si toutes les arêtes autour du but sont à capacité, le labyrinthe renvoie…"
+   "fr": "Si toutes les arêtes autour du but sont à capacité, le labyrinthe renvoie…",
+   "zh": "如果目标周围所有边都满了，迷宫布线器返回……"
   },
   "hint": {
    "en": "Think about the queue emptying.",
-   "fr": "Pensez à la file qui se vide."
+   "fr": "Pensez à la file qui se vide.",
+   "zh": "想想队列被排空的样子。"
   },
   "options": [
    {
     "label": {
      "en": "A random path",
-     "fr": "Un chemin au hasard"
+     "fr": "Un chemin au hasard",
+     "zh": "随机路径"
     },
     "reply": {
      "en": "No — maze never invents a path.",
-     "fr": "Non — le labyrinthe n'invente jamais de chemin."
+     "fr": "Non — le labyrinthe n'invente jamais de chemin.",
+     "zh": "不——迷宫从不凭空造路径。"
     }
    },
    {
     "label": {
      "en": "A path through a full edge",
-     "fr": "Un chemin par une arête pleine"
+     "fr": "Un chemin par une arête pleine",
+     "zh": "穿过满边的路径"
     },
     "reply": {
      "en": "No — full edges are hard-skipped.",
-     "fr": "Non — les arêtes pleines sont ignorées."
+     "fr": "Non — les arêtes pleines sont ignorées.",
+     "zh": "不——满边会被硬跳过。"
     }
    },
    {
     "label": {
      "en": "None — no feasible path",
-     "fr": "None — aucun chemin faisable"
+     "fr": "None — aucun chemin faisable",
+     "zh": "None——没有可行路径"
     },
     "correct": true,
     "reply": {
      "en": "**None.** The queue empties; part 3 shows the fallback.",
-     "fr": "**None.** La file se vide ; la partie 3 montre le repli."
+     "fr": "**None.** La file se vide ; la partie 3 montre le repli.",
+     "zh": "**None。** 队列排空；第3部分展示回退方案。"
     }
    }
   ]
@@ -577,42 +623,48 @@
    "at": "start",
    "title": {
     "en": "Maze routing",
-    "fr": "Le labyrinthe"
+    "fr": "Le labyrinthe",
+    "zh": "迷宫布线"
    }
   },
   {
    "at": "@skip",
    "title": {
     "en": "The hard-skip rule",
-    "fr": "La règle du saut dur"
+    "fr": "La règle du saut dur",
+    "zh": "硬跳过规则"
    }
   },
   {
    "at": "@wavefront",
    "title": {
     "en": "The wavefront",
-    "fr": "Le front d'onde"
+    "fr": "Le front d'onde",
+    "zh": "波前"
    }
   },
   {
    "at": "@detour",
    "title": {
     "en": "The detour",
-    "fr": "Le détour"
+    "fr": "Le détour",
+    "zh": "绕行"
    }
   },
   {
    "at": "@sequential",
    "title": {
     "en": "Sequential totals",
-    "fr": "Totaux séquentiels"
+    "fr": "Totaux séquentiels",
+    "zh": "顺序总计"
    }
   },
   {
    "at": "@check",
    "title": {
     "en": "Pause and predict",
-    "fr": "Pause et prédiction"
+    "fr": "Pause et prédiction",
+    "zh": "暂停并预测"
    }
   }
  ],

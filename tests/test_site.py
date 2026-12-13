@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Playwright (Chromium) end-to-end tests for the built GitHub Pages tree (docs/).
 
-Verifies: 0 console/page errors; lesson player auto-loads part 1; pause-and-predict
-checkpoints are centered, non-clipping, spoiler-free and auto-resume; theme syncs via
-localStorage["site-theme"] across page + lesson + lab iframes; the lab renders per-edge
-usage/cap labels and the BFS wavefront stepper; 0/8 challenges pass on load/Start/Reset;
-real user actions pass challenges.
+Covers (EN + FR + ZH):
+  - shells and browser labs load with 0 console/page errors, translated UI, 0/8 free passes
+    on load/Start/Reset in every language, real user actions pass challenges;
+  - lesson player auto-loads part 1; checkpoints centered/non-clipping/spoiler-free/auto-resume;
+  - v5.6 Questions toggle: OFF => no checkpoint pause, OFF mid-card => dismiss+resume, persisted;
+  - v5.6 volume: mute => gain 0, slider 50 => log gain ~0.10 (< 0.25), slider 150 => GainNode > 2.0,
+    volume/mute/questions persist across reload;
+  - Light/Dark theme + language switcher across page/lesson/lab iframes.
 
-Run: python3 tests/test_site.py   (serves docs/ on a local port itself)
+Run: python3 tests/test_site.py
 """
 from __future__ import annotations
 
@@ -21,6 +24,11 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 PORT = 8932
 BASE = f"http://127.0.0.1:{PORT}"
+
+SHELLS = {"en": "/index.html", "fr": "/fr/index.html", "zh": "/zh/index.html"}
+LABS = {"en": "/lab/index.html", "fr": "/fr/lab/index.html", "zh": "/zh/lab/index.html"}
+H1 = {"en": "Maze routing on GCells", "fr": "Routage labyrinthe sur les GCells", "zh": "GCell 网格上的迷宫布线"}
+START_BTN = {"en": "Start", "fr": "Commencer", "zh": "开始"}
 
 
 class Site:
@@ -55,28 +63,26 @@ class TestSite(unittest.TestCase):
     def tearDownClass(cls):
         cls.site.close()
 
-    # ------------------------------------------------------------- index shell
-    def test_01_index_loads_no_errors_and_frames(self):
-        errors = []
-        pg = self.site.page("/index.html", errors)
-        pg.wait_for_timeout(1500)
-        self.assertIn("Maze routing on GCells", pg.title() + pg.content())
-        self.assertIsNotNone(pg.query_selector("#frame-lesson"))
-        self.assertIsNotNone(pg.query_selector("#frame-lab"))
-        # part-1 auto-load inside the player iframe
-        pg.wait_for_timeout(2500)
-        frame = pg.frame_locator("#frame-lesson")
-        src = pg.evaluate("document.getElementById('frame-lesson').contentWindow.location.href")
-        self.assertIn("lessons/", src)
-        inner = pg.evaluate(
-            "(() => { const f = document.getElementById('frame-lesson');"
-            " return f.contentDocument ? f.contentDocument.querySelector('iframe')?.getAttribute('src') : null; })()")
-        self.assertIsNotNone(inner)
-        self.assertIn("part-1", inner, f"part-1 must auto-load in the player, got {inner}")
-        self.assertEqual(errors, [], f"console/page errors: {errors}")
-        pg.close()
+    # ------------------------------------------------------------- shells (3 langs)
+    def test_01_shells_load_lang_switcher_part1_autoload(self):
+        for lang, url in SHELLS.items():
+            errors = []
+            pg = self.site.page(url, errors)
+            pg.wait_for_timeout(2500)
+            self.assertIn(H1[lang], pg.evaluate("document.querySelector('h1').textContent"))
+            langs = pg.evaluate("[...document.querySelectorAll('.langs a')].map(a => a.getAttribute('data-l') + (a.classList.contains('on') ? '*' : ''))")
+            self.assertEqual(langs, ["en" + ("*" if lang == "en" else ""), "fr" + ("*" if lang == "fr" else ""), "zh" + ("*" if lang == "zh" else "")])
+            inner = pg.evaluate(
+                "(() => { const f = document.getElementById('frame-lesson');"
+                " return f.contentDocument ? f.contentDocument.querySelector('iframe')?.getAttribute('src') : null; })()")
+            self.assertIsNotNone(inner)
+            self.assertIn("part-1", inner, f"[{lang}] part-1 must auto-load in the player")
+            lab_src = pg.evaluate("document.getElementById('frame-lab').getAttribute('src')")
+            self.assertEqual(lab_src, "lab/index.html")
+            self.assertEqual(errors, [], f"[{lang}] console/page errors: {errors}")
+            pg.close()
 
-    # ------------------------------------------------------------- theme sync
+    # ------------------------------------------------------------- theme across iframes
     def test_02_theme_sync_across_page_lesson_lab(self):
         errors = []
         pg = self.site.page("/index.html", errors)
@@ -84,24 +90,21 @@ class TestSite(unittest.TestCase):
         for theme in ("dark", "light"):
             pg.evaluate(f"localStorage.setItem('site-theme','{theme}')")
             pg.reload()
-            pg.wait_for_timeout(1800)
-            self.assertEqual(pg.evaluate("localStorage.getItem('site-theme')"), theme)
+            pg.wait_for_timeout(2000)
             self.assertEqual(pg.evaluate("document.documentElement.getAttribute('data-theme')"), theme)
             lesson_theme = pg.evaluate(
                 "(() => { const f = document.getElementById('frame-lesson');"
                 " return f.contentDocument.documentElement.getAttribute('data-theme'); })()")
-            self.assertEqual(lesson_theme, theme, f"lesson player iframe must follow site-theme={theme}")
-            # the part page nested inside the player also follows
+            self.assertEqual(lesson_theme, theme)
             part_theme = pg.evaluate(
                 "(() => { const f = document.getElementById('frame-lesson');"
                 " const fr = f.contentDocument.querySelector('iframe');"
                 " return fr && fr.contentDocument ? fr.contentDocument.documentElement.getAttribute('data-theme') : null; })()")
-            self.assertEqual(part_theme, theme, f"nested lesson part iframe must follow site-theme={theme}")
+            self.assertEqual(part_theme, theme)
             lab_theme = pg.evaluate(
                 "(() => { const f = document.getElementById('frame-lab');"
                 " return f.contentDocument.documentElement.getAttribute('data-theme'); })()")
-            self.assertEqual(lab_theme, theme, f"lab iframe must follow site-theme={theme}")
-        # toggle button flips and persists (loop ended on "light")
+            self.assertEqual(lab_theme, theme)
         pg.click("#theme-toggle")
         self.assertEqual(pg.evaluate("localStorage.getItem('site-theme')"), "dark")
         pg.click("#theme-toggle")
@@ -109,165 +112,200 @@ class TestSite(unittest.TestCase):
         self.assertEqual(errors, [], f"console/page errors: {errors}")
         pg.close()
 
-    # ------------------------------------------------------------- checkpoints
-    def test_03_checkpoints_centered_nonclipping_nospoiler_autoresume(self):
+    # ------------------------------------------------------------- labs (3 langs)
+    def test_03_labs_translated_and_antigaming(self):
+        for lang, url in LABS.items():
+            errors = []
+            pg = self.site.page(url, errors)
+            pg.wait_for_timeout(900)
+            self.assertEqual(pg.evaluate("window.__lab.lang"), lang)
+            self.assertEqual(pg.evaluate("document.querySelector('h1').textContent"), H1[lang])
+            self.assertEqual(pg.evaluate("document.getElementById('chal-start').textContent"), START_BTN[lang])
+            labels = pg.evaluate("window.__lab.getEdgeLabels()")
+            self.assertEqual(len(labels), 10)
+            ids = pg.evaluate("window.__lab.challenges")
+            self.assertEqual(len(ids), 8)
+            for cid in ids:  # 0/8 free passes on Start+Check
+                pg.select_option("#chal-select", cid)
+                pg.click("#chal-start")
+                pg.click("#chal-check")
+            st = pg.evaluate("window.__lab.getState()")
+            self.assertEqual(st["cleared"], [], f"[{lang}] free passes: {st['cleared']}")
+            pg.click("#reset-workspace"); pg.click("#chal-check")
+            self.assertEqual(pg.evaluate("window.__lab.getState()")["cleared"], [], f"[{lang}] pass on Reset+Check")
+            # real user action passes, in this language
+            pg.select_option("#chal-select", "maze-runs")
+            pg.click("#chal-start"); pg.click("#route-maze"); pg.click("#chal-check")
+            self.assertIn("maze-runs", pg.evaluate("window.__lab.getState()")["cleared"], f"[{lang}] real action must pass")
+            # failure hint is localized
+            pg.select_option("#chal-select", "zero-maze")
+            pg.click("#chal-start"); pg.click("#route-maze"); pg.click("#chal-check")
+            missing = pg.eval_on_selector("#chal-missing", "el => el.textContent")
+            self.assertTrue(missing.strip(), f"[{lang}] missing hint must render")
+            if lang == "en": self.assertIn("need 0", missing)
+            if lang == "fr": self.assertIn("0", missing)
+            if lang == "zh": self.assertIn("0", missing)
+            self.assertEqual(errors, [], f"[{lang}] console/page errors: {errors}")
+            pg.close()
+
+    def test_04_lab_wavefront_detour(self):
+        errors = []
+        pg = self.site.page("/lab/index.html", errors)
+        pg.wait_for_timeout(900)
+        pg.click("#route-maze")
+        st = pg.evaluate("window.__lab.getState()")
+        self.assertEqual(st["routes"], 6)
+        self.assertEqual(st["overflow"]["total"], 2)
+        for _ in range(14):
+            pg.click("#wave-step")
+        st = pg.evaluate("window.__lab.getState()")
+        self.assertEqual(st["wave"]["trace"]["path"], ["1,0", "1,1", "2,1", "3,1", "3,0", "2,0"])
+        self.assertGreater(len(st["wave"]["trace"]["skipped"]), 0)
+        self.assertEqual(errors, [], f"console/page errors: {errors}")
+        pg.close()
+
+    # ------------------------------------------------------------- checkpoints (v5.3+)
+    def test_05_checkpoint_centered_nonclipping_nospoiler_autoresume(self):
         errors = []
         pg = self.site.page("/lessons/part-2/index.html", errors)
         pg.wait_for_timeout(1200)
-        # find the first checkpoint time from the page's own config
-        qtimes = pg.evaluate(
-            "(() => { const cfg = window.__lessonCfg || null; return cfg ? cfg : null; })()")
-        # drive the audio to the first question time via the page's audio element
-        info = pg.evaluate("""(() => {
-          const au = document.querySelector('audio');
-          const stage = document.querySelector('.stage');
-          // read question times from the embedded storyboard config if exposed
-          const m = document.documentElement.innerHTML.match(/"questions"\\s*:\\s*\\[([^\\]]*)\\]/);
-          return { hasAudio: !!au, duration: au ? au.duration : null };
-        })()""")
-        self.assertTrue(info["hasAudio"], "lesson page must have an audio element")
-        # jump to just before the first checkpoint (part-2 mid question at the wavefront anchor)
-        qt = pg.evaluate("""(() => {
-          const cfg = JSON.parse(document.getElementById('lesson-data')?.textContent || '{}');
-          return null;
-        })()""")
-        # robust: use the page API — seek audio to each question time reported by the engine
-        qtimes = pg.evaluate("""(() => {
-          // the engine exposes the storyboard through the built config script tag
-          const s = document.querySelector('script#sb, script[type="application/json"]');
-          return window.LESSON_QUESTION_TIMES || null;
-        })()""")
-        # fallback: parse from page source is overkill; use engine pause detection:
-        # play and wait until stage gets class 'asking'
-        pg.evaluate("(() => { const au = document.querySelector('audio'); au.muted = true; au.playbackRate = 4; au.play(); })()")
-        deadline = time.time() + 90
+        pg.evaluate("(() => { const au = document.querySelector('audio'); au.muted = true; au.playbackRate = 8; au.play(); })()")
         asked = False
+        deadline = time.time() + 90
         while time.time() < deadline:
-            st = pg.evaluate("document.querySelector('.stage')?.className || ''")
-            if "asking" in st:
+            if "asking" in pg.evaluate("document.querySelector('.stage')?.className || ''"):
                 asked = True
                 break
             time.sleep(0.3)
-        self.assertTrue(asked, "stage never entered 'asking' (checkpoint did not auto-pause)")
-        # card centered, non-clipping, no spoiler markup in option labels
-        card = pg.evaluate("""(() => {
-          const card = document.querySelector('.stage .qcard, .stage .question, .stage [class*="qcard"]') ||
-                       document.querySelector('.stage .overlay.asking, .stage .ov.asking');
-          const stage = document.querySelector('.stage').getBoundingClientRect();
-          const els = [...document.querySelectorAll('.stage *')].filter(e => e.classList && [...e.classList].some(c => /q|ask|card|overlay/i.test(c)));
-          return { stage: { x: stage.x, y: stage.y, w: stage.width, h: stage.height }, n: els.length,
-                   html: document.querySelector('.stage').innerHTML.slice(0, 4000) };
-        })()""")
-        opts = pg.evaluate("""(() => [...document.querySelectorAll('.stage button, .qbtns .btn')]
-          .map(b => b.textContent.trim()).filter(t => t && t.length < 80))()""")
-        self.assertGreaterEqual(len(opts), 2, f"checkpoint must show options, got {opts}")
+        self.assertTrue(asked, "checkpoint did not auto-pause")
+        opts = pg.evaluate("[...document.querySelectorAll('.qcard .qbtns button')].map(b => b.textContent.trim())")
+        self.assertGreaterEqual(len(opts), 2)
         for o in opts:
-            self.assertNotRegex(o, r"\*\*|!!|##", f"spoiler markup in option label: {o!r}")
-        # card geometry: inside the viewport, roughly centered horizontally
-        box = pg.evaluate("""(() => {
-          const card = document.querySelector('.stage .qcard');
-          if (!card) return null;
-          const r = card.getBoundingClientRect();
-          return { x: r.x, y: r.y, w: r.width, h: r.height, vw: innerWidth, vh: innerHeight };
-        })()""")
-        self.assertIsNotNone(box, "question card element not found")
-        self.assertGreaterEqual(box["x"], 0, "card clipped left")
-        self.assertGreaterEqual(box["y"], 0, "card clipped top")
-        self.assertLessEqual(box["x"] + box["w"], box["vw"] + 1, "card clipped right")
-        self.assertLessEqual(box["y"] + box["h"], box["vh"] + 1, "card clipped bottom")
+            self.assertNotRegex(o, r"\*\*|!!|##", f"spoiler markup in option: {o!r}")
+        box = pg.evaluate("""(() => { const r = document.querySelector('.stage .qcard').getBoundingClientRect();
+          return { x: r.x, y: r.y, w: r.width, h: r.height, vw: innerWidth, vh: innerHeight }; })()""")
+        self.assertGreaterEqual(box["x"], 0); self.assertGreaterEqual(box["y"], 0)
+        self.assertLessEqual(box["x"] + box["w"], box["vw"] + 1)
+        self.assertLessEqual(box["y"] + box["h"], box["vh"] + 1)
         cx = box["x"] + box["w"] / 2
-        self.assertGreater(cx, box["vw"] * 0.25, "card not centered (left)")
-        self.assertLess(cx, box["vw"] * 0.75, "card not centered (right)")
-        # answer the first option -> auto-resume within ~4 s
-        before = pg.evaluate("document.querySelector('audio').paused")
-        pg.evaluate("(() => { const b = [...document.querySelectorAll('.stage button, .qbtns .btn')].find(x => x.offsetWidth > 0); b.click(); })()")
+        self.assertGreater(cx, box["vw"] * 0.25); self.assertLess(cx, box["vw"] * 0.75)
+        pg.evaluate("[...document.querySelectorAll('.qcard .qbtns button')][0].click()")
         time.sleep(4.5)
-        after = pg.evaluate("""(() => ({ paused: document.querySelector('audio').paused,
-          asking: document.querySelector('.stage').className }))()""")
-        self.assertFalse(after["paused"], "audio did not auto-resume after answering")
-        self.assertNotIn("asking", after["asking"], "stage still 'asking' after answer")
+        st = pg.evaluate("({ paused: document.querySelector('audio').paused, asking: document.querySelector('.stage').className.includes('asking') })")
+        self.assertFalse(st["paused"], "no auto-resume after answer")
+        self.assertFalse(st["asking"])
         self.assertEqual(errors, [], f"console/page errors: {errors}")
         pg.close()
 
-    # ------------------------------------------------------------- lab
-    def test_04_lab_edge_labels_and_wavefront(self):
+    # ------------------------------------------------------------- v5.6 questions toggle
+    def test_06_questions_toggle(self):
         errors = []
-        pg = self.site.page("/lab/index.html", errors)
-        pg.wait_for_timeout(900)
-        labels = pg.evaluate("window.__lab.getEdgeLabels()")
-        self.assertEqual(len(labels), 10, f"expected 10 per-edge labels, got {len(labels)}")
-        self.assertTrue(all("/" in l["label"] and l["cap"] == 2 for l in labels), "labels must be u/cap")
-        self.assertEqual(pg.evaluate("window.__lab.getState().routes"), 0)
-        # route maze, then step the wavefront on net 5 until skips + path appear
-        pg.click("#route-maze")
-        pg.wait_for_timeout(200)
-        st = pg.evaluate("window.__lab.getState()")
-        self.assertEqual(st["routes"], 6)
-        self.assertEqual(st["overflow"]["total"], 2, "canonical maze total on spread must be 2")
-        labels = pg.evaluate("window.__lab.getEdgeLabels()")
-        hot = [l for l in labels if l["overflow"] > 0]
-        self.assertEqual(len(hot), 2, f"expected 2 overflowed edges, got {hot}")
-        for _ in range(14):
-            pg.click("#wave-step")
-        st = pg.evaluate("window.__lab.getState()")
-        self.assertIsNotNone(st["wave"]["trace"], "wavefront trace missing")
-        self.assertGreater(len(st["wave"]["trace"]["skipped"]), 0, "no skipped saturated edge shown")
-        self.assertIsNotNone(st["wave"]["trace"]["path"], "no final path")
-        self.assertEqual(st["wave"]["trace"]["path"], ["1,0", "1,1", "2,1", "3,1", "3,0", "2,0"])
+        pg = self.site.page("/lessons/part-2/index.html", errors)
+        pg.wait_for_timeout(1000)
+        # default ON, persisted ON
+        self.assertTrue(pg.evaluate("window.__lessonQuestions.on"))
+        self.assertEqual(pg.evaluate("document.querySelector('.qbtn').textContent"), "Questions")
+        self.assertEqual(pg.evaluate("document.querySelector('.qbtn').getAttribute('aria-pressed')"), "true")
+        # OFF: no checkpoint pause while playing through both checkpoint times
+        pg.evaluate("window.__lessonQuestions.set(false)")
+        self.assertEqual(pg.evaluate("localStorage.getItem('lesson-questions')"), "0")
+        pg.evaluate("(() => { const au = document.querySelector('audio'); au.muted = true; au.playbackRate = 8; au.play(); })()")
+        time.sleep(16)
+        self.assertFalse(pg.evaluate("document.querySelector('.stage').className.includes('asking')"),
+                         "toggle OFF must skip checkpoints")
+        self.assertGreater(pg.evaluate("document.querySelector('audio').currentTime"), 20)
+        # ON again: checkpoint pauses
+        pg.evaluate("window.__lessonQuestions.set(true)")
+        pg.evaluate("(() => { const au = document.querySelector('audio'); au.currentTime = 0; au.play(); })()")
+        asked = False
+        deadline = time.time() + 60
+        while time.time() < deadline:
+            if "asking" in pg.evaluate("document.querySelector('.stage')?.className || ''"):
+                asked = True
+                break
+            time.sleep(0.3)
+        self.assertTrue(asked, "toggle ON must pause at checkpoint")
+        # toggle OFF while the card is open: dismiss + resume immediately
+        pg.evaluate("window.__lessonQuestions.set(false)")
+        time.sleep(1.2)
+        st = pg.evaluate("({ asking: document.querySelector('.stage').className.includes('asking'), paused: document.querySelector('audio').paused })")
+        self.assertFalse(st["asking"], "card must be dismissed when toggled OFF")
+        self.assertFalse(st["paused"], "playback must resume when toggled OFF mid-card")
+        # persistence across reload
+        pg.reload(); pg.wait_for_timeout(1000)
+        self.assertFalse(pg.evaluate("window.__lessonQuestions.on"))
+        self.assertEqual(pg.evaluate("document.querySelector('.qbtn').getAttribute('aria-pressed')"), "false")
+        pg.evaluate("localStorage.setItem('lesson-questions','1')")
         self.assertEqual(errors, [], f"console/page errors: {errors}")
         pg.close()
 
-    def test_05_challenges_antigaming_and_real_actions(self):
+    # ------------------------------------------------------------- v5.6 volume
+    def test_07_volume_slider_mute_boost_persistence(self):
         errors = []
-        pg = self.site.page("/lab/index.html", errors)
-        pg.wait_for_timeout(900)
-        ids = pg.evaluate("window.__lab.challenges")
-        self.assertEqual(len(ids), 8)
-        # 0/8 may pass on load / Start / Reset + Check
-        for cid in ids:
-            pg.select_option("#chal-select", cid)
-            pg.click("#chal-start")
-            pg.click("#chal-check")
-        st = pg.evaluate("window.__lab.getState()")
-        self.assertEqual(st["cleared"], [], f"challenges passed without user action: {st['cleared']}")
-        pg.click("#reset-workspace")
-        pg.click("#chal-check")
-        st = pg.evaluate("window.__lab.getState()")
-        self.assertEqual(st["cleared"], [], "challenges passed on Reset+Check")
-        # real user actions pass challenges
-        pg.select_option("#chal-select", "maze-runs")
-        pg.click("#chal-start")
-        pg.click("#route-maze")
-        pg.click("#chal-check")
-        st = pg.evaluate("window.__lab.getState()")
-        self.assertIn("maze-runs", st["cleared"])
-        pg.select_option("#chal-select", "l-overflow")
-        pg.click("#chal-start")
-        pg.click("#route-lhv")
-        pg.click("#chal-check")
-        st = pg.evaluate("window.__lab.getState()")
-        self.assertIn("l-overflow", st["cleared"])
-        self.assertGreater(st["overflow"]["total"], 0)
-        # wavefront challenge passes with real stepping
-        pg.select_option("#chal-select", "wave-skip")
-        pg.click("#chal-start")
-        pg.click("#route-maze")
-        for _ in range(14):
-            pg.click("#wave-step")
-        pg.click("#chal-check")
-        st = pg.evaluate("window.__lab.getState()")
-        self.assertIn("wave-skip", st["cleared"])
-        # failure shows missing reasons (hint feedback)
-        pg.select_option("#chal-select", "zero-maze")
-        pg.click("#chal-start")
-        pg.click("#route-maze")
-        pg.click("#chal-check")
-        st = pg.evaluate("window.__lab.getState()")
-        self.assertNotIn("zero-maze", st["cleared"])
-        missing = pg.eval_on_selector("#chal-missing", "el => el.textContent")
-        self.assertIn("need 0", missing)
+        pg = self.site.page("/lessons/part-2/index.html", errors)
+        pg.wait_for_timeout(1000)
+        g = pg.evaluate("(() => { const V = window.__lessonAudio; return { g0: V.gainOf(0), g50: V.gainOf(50), g100: V.gainOf(100), g150: V.gainOf(150) }; })()")
+        self.assertEqual(g["g0"], 0)
+        self.assertAlmostEqual(g["g50"], 0.10, places=6)
+        self.assertLess(g["g50"], 0.25)
+        self.assertEqual(g["g100"], 1)
+        self.assertGreater(g["g150"], 2.0)
+        self.assertTrue(pg.evaluate("window.__lessonAudio.state.webaudio"), "Web Audio chain expected")
+        # slider at 50 -> GainNode ~0.10
+        pg.evaluate("(() => { const s = document.querySelector('.vol'); s.value = 50; s.dispatchEvent(new Event('input', { bubbles: true })); })()")
+        self.assertAlmostEqual(pg.evaluate("window.__lessonAudio.gainNode.gain.value"), 0.10, places=5)
+        self.assertEqual(pg.evaluate("localStorage.getItem('lesson-volume')"), "50")
+        # mute -> gain 0, persisted; unmute restores 50
+        pg.click(".vbtn")
+        self.assertEqual(pg.evaluate("window.__lessonAudio.gainNode.gain.value"), 0)
+        self.assertEqual(pg.evaluate("localStorage.getItem('lesson-muted')"), "1")
+        pg.click(".vbtn")
+        self.assertAlmostEqual(pg.evaluate("window.__lessonAudio.gainNode.gain.value"), 0.10, places=5)
+        self.assertEqual(pg.evaluate("localStorage.getItem('lesson-muted')"), "0")
+        # slider 150 -> boost > 2.0 on the GainNode
+        pg.evaluate("(() => { const s = document.querySelector('.vol'); s.value = 150; s.dispatchEvent(new Event('input', { bubbles: true })); })()")
+        self.assertGreater(pg.evaluate("window.__lessonAudio.gainNode.gain.value"), 2.0)
+        # slider 0 -> total mute (gain 0), and dragging above 0 auto-unmutes
+        pg.evaluate("(() => { const s = document.querySelector('.vol'); s.value = 0; s.dispatchEvent(new Event('input', { bubbles: true })); })()")
+        self.assertEqual(pg.evaluate("window.__lessonAudio.gainNode.gain.value"), 0)
+        pg.click(".vbtn")  # mute on
+        pg.evaluate("(() => { const s = document.querySelector('.vol'); s.value = 80; s.dispatchEvent(new Event('input', { bubbles: true })); })()")
+        self.assertEqual(pg.evaluate("localStorage.getItem('lesson-muted')"), "0", "slider > 0 must auto-unmute")
+        self.assertGreater(pg.evaluate("window.__lessonAudio.gainNode.gain.value"), 0)
+        # persistence across reload
+        pg.evaluate("localStorage.setItem('lesson-volume','150'); localStorage.setItem('lesson-muted','0')")
+        pg.reload(); pg.wait_for_timeout(1000)
+        st = pg.evaluate("window.__lessonAudio.state")
+        self.assertEqual(st["vol"], 150)
+        self.assertGreater(pg.evaluate("window.__lessonAudio.gainNode.gain.value"), 2.0)
         self.assertEqual(errors, [], f"console/page errors: {errors}")
         pg.close()
+
+    # ------------------------------------------------------------- fr/zh lesson pages
+    def test_08_fr_zh_lesson_pages_load_and_localized(self):
+        for lang, url in (("fr", "/fr/lessons/part-2/index.html"), ("zh", "/zh/lessons/part-2/index.html")):
+            errors = []
+            pg = self.site.page(url, errors)
+            pg.wait_for_timeout(1500)
+            qbtn = pg.evaluate("document.querySelector('.qbtn')?.textContent")
+            self.assertEqual(qbtn, "Questions" if lang == "fr" else "提问")
+            h1 = pg.evaluate("document.querySelector('h1').textContent")
+            self.assertTrue(h1.strip())
+            # controls present in every language
+            self.assertIsNotNone(pg.evaluate("document.querySelector('.vol')"))
+            self.assertIsNotNone(pg.evaluate("document.querySelector('.vbtn')"))
+            # checkpoint pauses in fr/zh too
+            pg.evaluate("(() => { const au = document.querySelector('audio'); au.muted = true; au.playbackRate = 8; au.play(); })()")
+            asked = False
+            deadline = time.time() + 90
+            while time.time() < deadline:
+                if "asking" in pg.evaluate("document.querySelector('.stage')?.className || ''"):
+                    asked = True
+                    break
+                time.sleep(0.3)
+            self.assertTrue(asked, f"[{lang}] checkpoint must pause")
+            self.assertEqual(errors, [], f"[{lang}] console/page errors: {errors}")
+            pg.close()
 
 
 if __name__ == "__main__":

@@ -121,7 +121,7 @@ sb1 = {
         "blind": {"slide": 1, "en": "blind", "fr": "aveugles"},
         "gcells": {"slide": 2, "en": "GCells", "fr": "GCells"},
         "capacity": {"slide": 2, "en": "capacity", "fr": "capacité"},
-        "spread": {"slide": 3, "en": "spread", "fr": "étalée"},
+        "spread": {"slide": 3, "en": "spread", "fr": "étalé"},
         "corridors": {"slide": 4, "en": "corridors", "fr": "couloirs"},
         "usage": {"slide": 4, "en": "usage", "fr": "usage"},
         "red": {"slide": 4, "en": "red", "fr": "rouge"},
@@ -226,7 +226,7 @@ sb2 = {
     "note": T("Core scope of Lesson 06.", "Cœur de la leçon 06."),
     "anchors": {
         "maze": {"slide": 1, "en": "Maze", "fr": "Labyrinthe"},
-        "bfs": {"slide": 1, "en": "breadth", "fr": "parcours"},
+        "bfs": {"slide": 1, "en": "breadth", "fr": "largeur"},
         "shortest": {"slide": 1, "en": "shortest", "fr": "plus court"},
         "skip": {"slide": 2, "en": "skip", "fr": "saut"},
         "usage2": {"slide": 2, "en": "usage", "fr": "usage"},
@@ -238,7 +238,7 @@ sb2 = {
         "detour": {"slide": 4, "en": "detour", "fr": "détour"},
         "feasible": {"slide": 4, "en": "feasible", "fr": "faisable"},
         "sequential": {"slide": 5, "en": "sequentially", "fr": "séquentiellement"},
-        "magic": {"slide": 5, "en": "magic", "fr": "magie"},
+        "magic": {"slide": 5, "en": "magic", "fr": "magique"},
         "check": {"slide": 6, "en": "check", "fr": "vérif"},
     },
     "pauses": [
@@ -253,7 +253,7 @@ sb2 = {
         {"at": "@wavefront+0.1", "dim": 0.12},
         {"at": "@saturated2+0.6", "dim": 1},
         {"at": "@green", "split": "00,20|10,11,01,21,30,31"},
-        {"at": "@detour", "split": "00|10,11,01,20,21,30,31"},
+        {"at": "@detour", "split": "00,20|10,11,01,21,30,31"},  # comma in every group: lone multi-char names parse as chars
         {"at": "@sequential", "dim": 0.12},
     ],
     "show": [
@@ -343,7 +343,7 @@ sb3 = {
               "Relais vers la leçon 07 (étoile au centre de la boîte englobante). Les leçons 08-11 et le routage détaillé A*/vias ne sont pas enseignés ici."),
     "anchors": {
         "none": {"slide": 1, "en": "None", "fr": "None"},
-        "falls": {"slide": 1, "en": "falls", "fr": "revient"},
+        "falls": {"slide": 1, "en": "falls", "fr": "retombe"},
         "soft": {"slide": 2, "en": "soft", "fr": "douce"},
         "legacy": {"slide": 2, "en": "legacy", "fr": "ancien"},
         "canonical": {"slide": 2, "en": "canonical", "fr": "canonique"},
@@ -384,7 +384,7 @@ sb3 = {
          "text": T("Lesson 07: bbox-center **star** for multi-pin nets", "Leçon 07 : **étoile** au centre de la boîte pour les nets multi-broches")},
         {"from": "@recap", "to": "end", "x": 4, "y": 6, "type": "headline",
          "text": T("Maze = BFS + **hard capacity-skip**", "Labyrinthe = BFS + **saut dur de capacité**")},
-        {"from": "@soft", "to": "@legacy+0.6", "x": 32, "y": 20, "type": "question", "q": 0},
+        {"from": "@soft", "to": "@canonical+1.0", "x": 32, "y": 20, "type": "question", "q": 0},
         {"from": "@rule", "to": "end", "x": 32, "y": 20, "type": "question"},
     ],
     "questions": [
