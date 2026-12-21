@@ -80,3 +80,43 @@ Reference (read-only): `eda-learning/platform/assets/global-routing-core.js`,
   wavefront detour, checkpoint centering/no-spoilers/auto-resume, questions toggle
   (OFF skips, OFF-mid-card dismisses+resumes, persisted), volume (mute=0, 50⇒0.10<0.25,
   150⇒GainNode>2.0, persistence), FR/ZH lesson pages — **8/8 OK**.
+
+## 2026-12-21 (late) — lesson-animator v5.9.1 rollout: "last question jumps to the next video" fix
+
+**Root cause** (reproduced with Playwright before fixing — on eda-pattern_matching-module-lab3,
+eda-detailed-routing-lesson03 and eda-congestion-module-lab6, non-final Part 1, wrong and right
+branches; the same regression gate fails pre-patch on every affected engine generation): the
+all-parts player armed its next-part countdown on the engine's `answered` postMessage — sent at the
+instant an answer is validated — and the `play` handler deliberately kept that countdown
+(`if (armedBy !== "answered") cancel()`). With auto-resume (v5.4+) and adaptive reaction clips (v5.7+)
+the main audio stays paused through the reaction, so the fixed 7 s countdown fired `load(cur+1)`
+mid-reaction / mid-tail, cutting the remaining video and skipping to the next part. Secondary defect:
+the engine's `play()` restarted the part from 0 whenever `au.ended || currentTime >= DUR - 0.05`, so an
+automatic resume landing at/after EOF replayed the whole part instead of finishing.
+
+**Fix applied** (zero TTS — no `.m4a`, timing or storyboard file touched; patched with
+`tools/patch_last_question.py`, count-verified and idempotent):
+- player `index.html`: `answered` is informational only — the next-part countdown arms **only** on the
+  lesson's genuine `ended`; any `play` (including an explicit replay) cancels a pending countdown.
+- engine `lesson-engine.js` (auto-resume engines): `play(fromTimer)` — automatic resumes (answer 2.5 s
+  timer, reaction-end + 0.6 s beat, 9 s safety) pass `fromTimer=true` and never restart the part or
+  skip past EOF (`au.ended && fromTimer` → dismiss the card only); only explicit user replays
+  (transport Play / Space / Continue / chapter) restart from 0.
+- freeze-flow engines (v5.1/v5.2, manual resume): player-only fix with the same unified guard —
+  `answered` never arms (a mid-card timer must never navigate), `play` cancels; the genuine `ended`
+  still arms the designed auto-advance and the manual prev/next part buttons remain.
+
+**Files changed in this repo**: docs/{,fr,zh}/lessons/lesson-engine.js + index.html (6 files) (engine flow: auto (v5.6)).
+
+**Verification** — new mandatory Gate 5 regression gate
+`~/.vibe/skills/auto-lab/scripts/test_last_question.py` (non-final Part 1, LAST Pause & Predict
+question, wrong AND right answer branches; asserts no navigation before the genuine `ended`, countdown
+never armed early, reaction clip plays to ~full duration and completes before the main resumes, tail
+plays without EOF overshoot or restart-from-0, and the designed auto-advance still fires after genuine
+`ended`):
+
+- `global-routing 'en'`: **PASS**
+- `global-routing 'fr/'`: **PASS**
+- `global-routing 'zh/'`: **PASS**
+
+Skills commits: lesson-animator v5.9.1 fix `acf32e79db2e8d88f99ab22e4e63369bb2557393`; auto-lab Gate 5 regression gate `a5e57d265c1ebfcfd3499cc97e445115284da40d`.
